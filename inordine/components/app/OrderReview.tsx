@@ -91,19 +91,33 @@ export function OrderReview({ order, catalog, customers }: { order: Order; catal
                   <tr key={i} className={warn ? "is-warn" : ""}>
                     <td>
                       <span className="small">{l.raw || <em className="muted">Riga aggiunta</em>}</span>
-                      <div className="mt-4">
-                        <span className={`conf ${CONF_CLASS[l.confidence]}`} title={l.reason}>
-                          {l.confidence === "alta" ? "Sicuro" : l.confidence === "media" ? "Da controllare" : "Da scegliere"}
-                        </span>
-                        {l.reason && <span className="field-hint"> · {l.reason}</span>}
-                      </div>
+                      {!locked && (
+                        <div className="mt-4">
+                          <span className={`conf ${CONF_CLASS[l.confidence]}`} title={l.reason}>
+                            {l.confidence === "alta" ? "Sicuro" : l.confidence === "media" ? "Da controllare" : "Da scegliere"}
+                          </span>
+                          {l.reason && <span className="field-hint"> · {l.reason}</span>}
+                        </div>
+                      )}
                       {!locked && l.alternatives.length > 0 && l.confidence !== "alta" && (
                         <div className="row-actions mt-4">
-                          {l.alternatives.map((a) => (
-                            <button key={a} type="button" className="pill" onClick={() => setCode(i, a)} title={byCode.get(a)?.description}>
-                              {a}
-                            </button>
-                          ))}
+                          <span className="alt-label">Oppure intendeva:</span>
+                          {l.alternatives.map((a) => {
+                            const desc = byCode.get(a)?.description;
+                            return (
+                              <button
+                                key={a}
+                                type="button"
+                                className="pill"
+                                onClick={() => setCode(i, a)}
+                                title={desc ? `${a} · ${desc}` : a}
+                                aria-label={`Usa ${a}${desc ? `, ${desc}` : ""}`}
+                              >
+                                <span className="pill-code">{a}</span>
+                                {desc && <span className="pill-desc">{desc}</span>}
+                              </button>
+                            );
+                          })}
                         </div>
                       )}
                     </td>
