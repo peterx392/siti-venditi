@@ -1,0 +1,795 @@
+/* Dichiaro · documentale e affidabile. Carta calda, inchiostro scuro, accento kraft. */
+:root {
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-text: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --display-weight: 430;
+  --display-tracking: -0.025em;
+  --accent-style: italic;
+
+  --bg: #f7f3ec;
+  --bg-tint: #efe8dc;
+  --surface: #fffdf9;
+  --surface-hover: #ece4d6;
+  --fg: #211a14;
+  --fg-muted: #5e5246;
+  --fg-subtle: #6c6054;
+  --border: rgb(33 26 20 / 0.1);
+  --border-strong: rgb(33 26 20 / 0.18);
+  --shadow-rgb: 60 40 20;
+
+  --accent: #9a4a1c;
+  --accent-strong: #7e3c16;
+  --accent-ink: #8a4219;
+  --accent-fg: #fffaf3;
+  --accent-soft: rgb(154 74 28 / 0.09);
+  --hero-glow: transparent;
+
+  --ok: #3f6b2d;
+  --ok-soft: rgb(63 107 45 / 0.11);
+  --warn: #855b06;
+  --warn-soft: rgb(200 150 40 / 0.16);
+  --err: #9e2f22;
+  --err-soft: rgb(158 47 34 / 0.09);
+}
+
+.display,
+.h1 {
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+}
+
+.h2,
+.h2-article,
+.fsc-title,
+.stat-value,
+.plan-amount {
+  font-variation-settings: "opsz" 96, "SOFT" 0, "WONK" 0;
+}
+
+.display {
+  font-size: clamp(2.6rem, 1.5rem + 4vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+}
+
+.accent-text {
+  font-weight: 400;
+}
+
+body {
+  font-size: 1.0625rem;
+}
+
+.section-tint {
+  background: transparent;
+  border-block: 0;
+}
+
+/* ---------- Visual dell'hero: il fascicolo ---------- */
+
+.fsc {
+  position: relative;
+  padding: var(--space-6) var(--space-5) var(--space-5);
+}
+
+.fsc-sheet {
+  position: absolute;
+  inset: 0 var(--space-6) var(--space-7) var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.fsc-sheet:nth-child(1) {
+  transform: rotate(-4deg) translate(-8px, 10px);
+  background: #f3ece0;
+}
+
+.fsc-sheet:nth-child(2) {
+  transform: rotate(2.5deg) translate(14px, 4px);
+  background: #f8f2e8;
+}
+
+.fsc-main {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-6);
+}
+
+.fsc-tab {
+  position: absolute;
+  top: -14px;
+  left: var(--space-6);
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  padding: 4px 10px;
+  border-radius: 6px 6px 6px 0;
+}
+
+.fsc-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: var(--space-2) 0 var(--space-1);
+}
+
+.fsc-list {
+  list-style: none;
+  margin-top: var(--space-5);
+  display: grid;
+}
+
+.fsc-list li {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: var(--space-3);
+  align-items: center;
+  padding: 11px 0;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+  opacity: 0;
+  transform: translateY(6px);
+  animation: fscIn 600ms var(--ease-out) forwards;
+}
+
+.fsc-list li:nth-child(1) { animation-delay: 500ms; }
+.fsc-list li:nth-child(2) { animation-delay: 650ms; }
+.fsc-list li:nth-child(3) { animation-delay: 800ms; }
+.fsc-list li:nth-child(4) { animation-delay: 950ms; }
+.fsc-list li:nth-child(5) { animation-delay: 1100ms; }
+
+.fsc-list svg {
+  color: var(--fg-subtle);
+}
+
+.fsc-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--border-strong);
+  font-size: var(--text-sm);
+}
+
+.fsc-qr {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+@keyframes fscIn {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Scadenze e test fabbricante ---------- */
+
+.timeline {
+  list-style: none;
+  display: grid;
+  gap: 0;
+  margin-top: var(--space-6);
+  border-left: 1px solid var(--border-strong);
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 var(--space-5) var(--space-5);
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 2px solid var(--fg-subtle);
+}
+
+.timeline li.is-now::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.timeline-date {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent-ink);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.timeline p {
+  margin: 2px 0 0;
+}
+
+.extra-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.quiz-q {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border);
+}
+
+.quiz-q p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.quiz-result {
+  margin-top: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.quiz-result p {
+  margin: 0 0 6px;
+}
+
+@media (max-width: 880px) {
+  .extra-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   Redesign (contratto §2): scheda catalografica, vuoto dichiarato, riferimenti in mono.
+   ========================================================================== */
+
+:root {
+  --rule: rgb(33 26 20 / 0.14);
+  --rule-strong: rgb(33 26 20 / 0.3);
+  --dur-enter: 700ms;
+}
+
+.fsc-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--fg-subtle);
+  margin: 0;
+}
+
+.fsc-meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fg-subtle);
+  margin-top: 2px;
+}
+
+.fsc-gap {
+  border-top: 1px dashed var(--accent) !important;
+  border-bottom: 1px dashed var(--accent);
+  background: repeating-linear-gradient(-45deg, transparent 0 8px, rgb(154 74 28 / 0.04) 8px 9px);
+}
+
+.fsc-gap-dot {
+  width: 14px;
+  height: 14px;
+  border: 1.5px dashed var(--accent);
+  border-radius: 999px;
+  justify-self: center;
+}
+
+.badge-gap {
+  background: transparent;
+  color: var(--accent-ink);
+  border: 1px dashed var(--accent);
+}
+
+/* Fogli che si posano una volta sola. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-visible .fsc-sheet:nth-child(1) {
+    animation: settleA var(--dur-enter) var(--ease-out) both 200ms;
+  }
+  .is-visible .fsc-sheet:nth-child(2) {
+    animation: settleB var(--dur-enter) var(--ease-out) both 280ms;
+  }
+  .js .reveal:not(.is-visible) .fsc-list li {
+    opacity: 0;
+  }
+  .is-visible .fsc-list li.fsc-gap {
+    animation: fscIn 600ms var(--ease-out) both 1400ms;
+  }
+}
+
+@keyframes settleA {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes settleB {
+  from {
+    transform: none;
+  }
+}
+
+.fsc-list li:nth-child(5) {
+  animation-delay: 1250ms;
+}
+
+/* ---------- Intestazione di sezione: etichetta di cartella ---------- */
+
+.sheet {
+  padding: var(--space-8) 0 var(--space-9);
+}
+
+.sheet-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: var(--space-6);
+  align-items: end;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule-strong);
+  margin-bottom: var(--space-7);
+}
+
+.sheet-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: var(--space-3);
+}
+
+.sheet-head .h2 {
+  margin: 0;
+}
+
+.sheet-head p {
+  margin: 0;
+  color: var(--fg-muted);
+  max-width: 48ch;
+}
+
+/* ---------- Bivio a linguette ---------- */
+
+.bivio {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: calc(-1 * var(--space-5));
+}
+
+.cartella {
+  position: relative;
+  display: block;
+  padding: var(--space-6) var(--space-6) var(--space-5);
+  margin-top: 22px;
+  background: var(--bg-tint);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0 var(--radius-md) var(--radius-md) var(--radius-md);
+  color: var(--fg);
+  text-decoration: none;
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+
+.cartella::before {
+  content: attr(data-tab);
+  position: absolute;
+  left: -1px;
+  top: -23px;
+  height: 23px;
+  padding: 3px 14px 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--bg-tint);
+  border: 1px solid var(--rule-strong);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  color: var(--accent-ink);
+}
+
+.cartella:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  background: #f3ede2;
+  text-decoration: none;
+}
+
+.cartella:hover::before {
+  background: #f3ede2;
+}
+
+.cartella-title {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 96, "SOFT" 0;
+  font-size: var(--text-xl);
+  font-weight: 440;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin: 0 0 var(--space-2);
+}
+
+.cartella p {
+  color: var(--fg-muted);
+  margin: 0 0 var(--space-4);
+}
+
+/* ---------- Regole del PPWR ---------- */
+
+.regole {
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+  counter-reset: reg;
+}
+
+.regola {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 260px;
+  gap: var(--space-5);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+
+.regola-n {
+  font-family: var(--font-mono);
+  color: var(--accent-ink);
+  font-size: 0.8125rem;
+}
+
+.regola-text {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 48, "SOFT" 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.regola-ref {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fg-subtle);
+  line-height: 1.5;
+}
+
+.regola-ref strong {
+  display: block;
+  color: var(--fg);
+  font-weight: 500;
+}
+
+/* ---------- Dal mucchio di PDF al fascicolo ---------- */
+
+.trasforma {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) 48px minmax(0, 1.2fr);
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.mucchio {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.mucchio li {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  color: var(--fg-muted);
+  box-shadow: var(--shadow-sm);
+}
+
+.mucchio li:nth-child(odd) {
+  transform: rotate(-0.8deg) translateX(-4px);
+}
+
+.mucchio li:nth-child(even) {
+  transform: rotate(0.6deg) translateX(6px);
+}
+
+.freccia {
+  color: var(--accent);
+  justify-self: center;
+}
+
+.fasi {
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+  background: var(--surface);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+.fasi li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--rule);
+}
+
+.fasi .fase-n {
+  font-family: var(--font-mono);
+  color: var(--accent-ink);
+  font-size: 0.8125rem;
+  padding-top: 2px;
+}
+
+.fasi p {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Fa / Non fa ---------- */
+
+.registro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.registro > div {
+  padding: var(--space-6);
+}
+
+.registro > div + div {
+  border-left: 1px solid var(--rule-strong);
+  background: var(--bg-tint);
+}
+
+.registro h3 {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: var(--space-4);
+}
+
+.registro ul {
+  list-style: none;
+}
+
+.registro li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.registro li svg {
+  margin-top: 4px;
+}
+
+.registro .fa svg {
+  color: var(--ok);
+}
+
+.registro .nonfa svg {
+  color: var(--accent);
+}
+
+/* ---------- Prezzi come schede ---------- */
+
+.plan {
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  border-color: var(--rule-strong);
+}
+
+.plan-highlighted {
+  box-shadow: var(--shadow-md), inset 0 3px 0 var(--accent);
+  border-color: var(--rule-strong);
+}
+
+.plan-badge {
+  border-radius: 6px 6px 6px 0;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.pricing-lead {
+  border-left: 2px solid var(--accent);
+  padding: var(--space-2) 0 var(--space-2) var(--space-4);
+  color: var(--fg-muted);
+  max-width: 72ch;
+  margin-bottom: var(--space-2);
+}
+
+/* ---------- Indice delle guide ---------- */
+
+.idx {
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.idx a {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 150px 24px;
+  gap: var(--space-4);
+  align-items: baseline;
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--fg);
+  text-decoration: none;
+  transition: background-color 160ms var(--ease-out), padding 280ms var(--ease-out);
+}
+
+.idx a:hover {
+  background: var(--surface);
+  padding-left: var(--space-3);
+}
+
+.idx .idx-n,
+.idx .idx-meta {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--fg-subtle);
+}
+
+.idx .idx-title {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 48, "SOFT" 0;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.idx .idx-desc {
+  display: block;
+  font-family: var(--font-text);
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+  margin-top: 4px;
+  letter-spacing: 0;
+}
+
+/* Demo: il segmentato del ruolo va a capo in modo ordinato. */
+.segmented {
+  display: inline-grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, auto));
+}
+
+@media (max-width: 1024px) {
+  .regola {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  .regola-ref {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 880px) {
+  .bivio,
+  .registro,
+  .sheet-head {
+    grid-template-columns: 1fr;
+  }
+  .registro > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .trasforma {
+    grid-template-columns: 1fr;
+  }
+  .freccia {
+    transform: rotate(90deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .idx a {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+  .idx .idx-meta,
+  .idx a > svg {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .fsc-sheet:nth-child(1) {
+    transform: rotate(-1.5deg) translate(-4px, 8px);
+  }
+  .fsc-sheet:nth-child(2) {
+    transform: rotate(1.5deg) translate(6px, 4px);
+  }
+  .regola-text {
+    font-size: 1.1875rem;
+  }
+}
+
+/* ---------- Correzioni dopo la critica (giro 1) ---------- */
+
+/* CTA secondaria riconoscibile come pulsante. */
+.hero-ctas .btn-ghost,
+.cta-final .btn-ghost {
+  border-color: var(--border-strong);
+}
+
+@media (max-width: 600px) {
+  .sheet {
+    padding: var(--space-7) 0;
+  }
+  .sheet-head {
+    margin-bottom: var(--space-5);
+  }
+}
+
+/* Bivio: le due cartelle alla stessa altezza. */
+.bivio {
+  align-items: stretch;
+}
+
+.bivio > .reveal {
+  display: flex;
+}
+
+.bivio .cartella {
+  flex: 1;
+}
+
+/* Scelte del quiz e della demo: lo stato attivo si vede. */
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.segmented button {
+  padding: 8px 12px;
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+/* Demo: fascicolo vuoto al posto dell'icona. */
+.fsc-empty .fsc-list li {
+  opacity: 1;
+  animation: none;
+  color: var(--fg-subtle);
+}
+
+.fsc-empty .line {
+  display: block;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--bg-tint);
+}

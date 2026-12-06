@@ -1,0 +1,821 @@
+/* ==========================================================================
+   Inordine · "Il modulo d'ordine che si compila da solo, con il visto finale".
+   Contratto: design-team/contratto.md. Carta e inchiostro, petrolio per il visto.
+   ========================================================================== */
+:root {
+  --font-display: "Archivo Variable", var(--font-geist-sans), sans-serif;
+  --font-text: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --display-weight: 600;
+  --display-tracking: -0.02em;
+  --display-stretch: 82%;
+  --accent-style: normal;
+  --grain-opacity: 0.03;
+
+  --bg: #f4f2ec;
+  --bg-tint: #ebe8df;
+  --surface: #fffefa;
+  --surface-hover: #e6e2d8;
+  --fg: #141c1a;
+  --fg-muted: #4b5552;
+  --fg-subtle: #5d6663;
+  --border: rgb(20 28 26 / 0.12);
+  --border-strong: rgb(20 28 26 / 0.2);
+  --rule: rgb(20 28 26 / 0.14);
+  --rule-strong: rgb(20 28 26 / 0.32);
+  --shadow-rgb: 40 36 24;
+
+  --accent: #0f6e66;
+  --accent-strong: #0b5a53;
+  --accent-ink: #0b5c55;
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(15 110 102 / 0.09);
+  --hero-glow: transparent;
+
+  --ok: #1d6b45;
+  --ok-soft: #dbeadf;
+  --warn: #7a4f05;
+  --warn-soft: #f4e2ba;
+  --err: #a6342b;
+  --err-soft: rgb(166 52 43 / 0.09);
+  --panel: #13201d;
+
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-enter: 600ms;
+}
+
+/* ---------- Tipografia: voce da listino per i titoli ---------- */
+
+.display,
+.h1,
+.h2,
+.h2-article,
+.stat-value,
+.plan-amount {
+  font-stretch: var(--display-stretch);
+}
+
+.display {
+  font-size: clamp(2.6rem, 1.3rem + 3.9vw, 4.6rem);
+  line-height: 0.98;
+}
+
+.h1 {
+  font-size: clamp(2.3rem, 1.5rem + 2.8vw, 3.6rem);
+  line-height: 1.02;
+}
+
+.h2 {
+  font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.85rem);
+  line-height: 1.04;
+  font-stretch: 85%;
+}
+
+body {
+  font-size: 1.0625rem;
+}
+
+/* Il mono è "documento": intestazioni di colonna, non decorazione. */
+.eyebrow,
+.colhead {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+/* Niente alternanza chiaro/tinto: le sezioni sono fogli separati da un filetto forte. */
+.section-tint {
+  background: transparent;
+  border-block: 0;
+}
+
+.hero {
+  padding-bottom: var(--space-8);
+}
+
+/* ---------- Intestazione di foglio ---------- */
+
+.sheet {
+  padding: var(--space-8) 0 var(--space-9);
+}
+
+.sheet-head {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: var(--space-5);
+  align-items: end;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule-strong);
+  margin-bottom: var(--space-7);
+}
+
+.sheet-num {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--accent-ink);
+  align-self: start;
+  padding-top: 6px;
+}
+
+.sheet-head .h2 {
+  margin: 0;
+}
+
+.sheet-head p {
+  margin: 0;
+  color: var(--fg-muted);
+  max-width: 46ch;
+}
+
+/* ---------- Hero: il modulo d'ordine ---------- */
+
+.mod {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--text-sm);
+  overflow: hidden;
+}
+
+.mod-mail {
+  padding: var(--space-5);
+  border-bottom: 1px dashed var(--rule-strong);
+  background: var(--bg);
+}
+
+.mod-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fg-subtle);
+  margin-bottom: var(--space-3);
+}
+
+.mod-mail p {
+  margin: 0 0 4px;
+  color: var(--fg-muted);
+}
+
+.mod-mail mark {
+  background: transparent;
+  color: var(--fg);
+  box-shadow: inset 0 -0.45em 0 var(--accent-soft);
+}
+
+.mod-sheet {
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.mod-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.mod-title strong {
+  font-family: var(--font-display);
+  font-stretch: 85%;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.mod-row {
+  display: grid;
+  grid-template-columns: 22px 92px minmax(0, 1fr) 40px 74px;
+  gap: var(--space-3);
+  align-items: center;
+  padding: 9px 0;
+  border-top: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+
+.mod-row.mod-cols {
+  border-top: 0;
+  padding: 0 0 6px;
+}
+
+.mod-n {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fg-subtle);
+}
+
+.mod-code {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--accent-ink);
+  height: 1.2em;
+}
+
+.mod-code span {
+  position: absolute;
+  inset: 0;
+}
+
+.mod-qty {
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+.mod-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.mod-foot .mono {
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+}
+
+/* Il visto: il segno del marchio. */
+.visto {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border: 1.5px solid var(--accent);
+  border-radius: 6px;
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  background: var(--surface);
+  white-space: nowrap;
+  flex: none;
+}
+
+.visto svg {
+  color: var(--accent);
+}
+
+/* Gesto firma (contratto §6): righe → codici → visto. Solo se il JS ha attivato l'animazione. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal:not(.is-visible) .mod-row:not(.mod-cols),
+  .js .reveal:not(.is-visible) .visto {
+    opacity: 0;
+  }
+  .is-visible .mod-row:not(.mod-cols) {
+    animation: rowIn var(--dur-enter) var(--ease-out) both;
+    animation-delay: calc(300ms + var(--i, 0) * 90ms);
+  }
+  .is-visible .mod-code .code-wait {
+    animation: fadeOut var(--dur-base) var(--ease-out) both;
+    animation-delay: calc(1000ms + var(--i, 0) * 90ms);
+  }
+  .is-visible .mod-code .code-ok,
+  .is-visible .mod-row .badge {
+    animation: fadeIn var(--dur-base) var(--ease-out) both;
+    animation-delay: calc(1000ms + var(--i, 0) * 90ms);
+  }
+  .is-visible .visto {
+    animation: stamp 360ms var(--ease-out) both;
+    animation-delay: 1700ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-wait {
+    display: none;
+  }
+}
+
+.code-wait {
+  color: var(--fg-subtle);
+  opacity: 0;
+}
+
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-4deg) scale(1.12);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-4deg) scale(1);
+  }
+}
+
+/* ---------- Registro: come funziona ---------- */
+
+.reg {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.reg th {
+  text-align: left;
+  padding: 0 var(--space-4) var(--space-3) 0;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.reg td {
+  padding: var(--space-5) var(--space-4) var(--space-5) 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.reg td:first-child {
+  font-family: var(--font-mono);
+  color: var(--accent-ink);
+  width: 64px;
+}
+
+.reg .reg-step {
+  font-family: var(--font-display);
+  font-stretch: 85%;
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  width: 22%;
+}
+
+.reg .reg-ex {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.reg td.muted {
+  width: 36%;
+}
+
+/* ---------- Scheda tecnica: le funzionalità ---------- */
+
+.spec {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-7);
+  margin: 0;
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.spec dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg);
+  font-weight: 500;
+  padding-top: 3px;
+}
+
+.spec dd {
+  margin: 0;
+  color: var(--fg-muted);
+}
+
+/* ---------- Listino ---------- */
+
+.listino-pre {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--rule-strong);
+  border-bottom: 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--surface);
+}
+
+.listino-pre div {
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  align-items: baseline;
+}
+
+.listino-pre div + div {
+  border-left: 1px solid var(--rule);
+}
+
+.listino-pre strong {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.listino {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--rule-strong);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.listino-col {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6) var(--space-5);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.listino-col + .listino-col {
+  border-left: 1px solid var(--rule);
+}
+
+.listino-col.is-hl {
+  background: var(--bg);
+  box-shadow: inset 0 3px 0 var(--accent);
+}
+
+.listino-col .plan-badge {
+  position: static;
+  align-self: flex-start;
+  margin-bottom: var(--space-3);
+}
+
+.listino-price {
+  font-family: var(--font-display);
+  font-stretch: 82%;
+  font-weight: 600;
+  font-size: var(--text-3xl);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin: var(--space-4) 0 var(--space-5);
+  font-variant-numeric: tabular-nums;
+}
+
+.listino-price small {
+  font-family: var(--font-text);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--fg-muted);
+  letter-spacing: 0;
+}
+
+.listino-col ul {
+  list-style: none;
+  flex: 1;
+  margin-bottom: var(--space-6);
+}
+
+.listino-col li {
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-sm);
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 8px;
+}
+
+.listino-col li svg {
+  margin-top: 3px;
+  color: var(--accent);
+}
+
+/* ---------- Indice delle guide ---------- */
+
+.idx {
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.idx a {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 140px 24px;
+  gap: var(--space-4);
+  align-items: baseline;
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--fg);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out), padding var(--dur-base) var(--ease-out);
+}
+
+.idx a:hover {
+  background: var(--surface);
+  padding-left: var(--space-3);
+}
+
+.idx .idx-n,
+.idx .idx-meta {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--fg-subtle);
+}
+
+.idx .idx-title {
+  font-family: var(--font-display);
+  font-stretch: 85%;
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.idx .idx-desc {
+  display: block;
+  font-family: var(--font-text);
+  font-stretch: 100%;
+  font-weight: 400;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+  margin-top: 4px;
+  letter-spacing: 0;
+}
+
+/* ---------- Calcolatore ---------- */
+
+.roi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.roi-inputs {
+  display: grid;
+  gap: var(--space-5);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  border-color: var(--rule-strong);
+}
+
+.range-field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.range-field label {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.range-field output {
+  font-family: var(--font-mono);
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.range-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  min-height: 28px;
+}
+
+.roi-result {
+  background: var(--panel);
+  color: #e8efed;
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  display: grid;
+  gap: var(--space-5);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+.roi-big {
+  font-family: var(--font-display);
+  font-stretch: 82%;
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.roi-result .muted {
+  color: #a9bab6;
+}
+
+.roi-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+  padding-top: var(--space-5);
+}
+
+.roi-split p {
+  margin: 0;
+}
+
+.roi-small {
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Demo: modulo vuoto ---------- */
+
+.mod-empty .mod-row {
+  color: var(--fg-subtle);
+}
+
+.mod-empty .mod-line {
+  height: 10px;
+  border-radius: 3px;
+  background: var(--bg-tint);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
+  .listino {
+    grid-template-columns: 1fr;
+  }
+  .listino-col + .listino-col {
+    border-left: 0;
+  }
+  .spec {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 880px) {
+  .roi {
+    grid-template-columns: 1fr;
+  }
+  .sheet-head {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+}
+
+@media (max-width: 720px) {
+  .reg thead {
+    display: none;
+  }
+  .reg,
+  .reg tbody,
+  .reg tr,
+  .reg td {
+    display: block;
+    width: 100% !important;
+  }
+  .reg tr {
+    border-bottom: 1px solid var(--rule);
+    padding: var(--space-4) 0;
+  }
+  .reg td {
+    border: 0;
+    padding: 2px 0;
+  }
+  .reg td.muted {
+    margin: 4px 0 8px;
+  }
+  .listino-pre {
+    grid-template-columns: 1fr;
+  }
+  .listino-pre div + div {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .idx a {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .idx .idx-meta,
+  .idx a > svg {
+    display: none;
+  }
+  .spec-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mod-row {
+    grid-template-columns: 18px minmax(0, 1fr) 36px 70px;
+    row-gap: 2px;
+  }
+  .mod-row .mod-code {
+    grid-column: 2 / -1;
+    order: -1;
+  }
+  .mod-row.mod-cols {
+    display: none;
+  }
+  .mod-n {
+    grid-row: span 2;
+  }
+}
+
+/* ---------- Correzioni dopo la critica (giro 1) ---------- */
+
+/* CTA secondaria riconoscibile come pulsante. */
+.hero-ctas .btn-ghost,
+.cta-final .btn-ghost {
+  border-color: var(--border-strong);
+}
+
+@media (max-width: 600px) {
+  .sheet {
+    padding: var(--space-7) 0;
+  }
+  .sheet-head {
+    margin-bottom: var(--space-5);
+  }
+}
+
+.display {
+  letter-spacing: -0.01em;
+}
+
+/* Il calcolatore non è una statistica: stesso foglio dell'input, numeri in colonna. */
+.roi-result {
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--rule-strong);
+  box-shadow: inset 0 3px 0 var(--accent);
+}
+
+.roi-result .muted {
+  color: var(--fg-muted);
+}
+
+.roi-big,
+.roi-small {
+  color: var(--fg);
+}
+
+.roi-big {
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.6rem);
+}
+
+.roi-split {
+  border-top-color: var(--rule);
+}
+
+.listino-col {
+  position: relative;
+  padding-top: var(--space-7);
+}
+
+.listino-col .plan-badge {
+  position: absolute;
+  top: 14px;
+  left: var(--space-5);
+  margin: 0;
+}
+
+.listino-pre strong {
+  white-space: nowrap;
+  flex: none;
+}
+
+@media (max-width: 560px) {
+  .mod-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .mod-foot .visto {
+    margin-left: 4px;
+  }
+}

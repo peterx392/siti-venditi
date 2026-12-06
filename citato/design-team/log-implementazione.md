@@ -1,0 +1,4 @@
+# Log implementazione — citato
+
+- theme.css (fondo quasi-nero caldo, ritagli carta, evidenziatore, sezioni editoriali), HeroVisual (ritaglio), page.tsx nuova struttura (per chi, indice di esempio, come funziona, metodo, dati di terzi con fonte, prezzi, FAQ, guide, CTA senza form), site.ts (CTA unica, Locale in evidenza con badge vero), brand.ts, opengraph-image con evidenziatore. Scostamenti: i dati di terzi restano con link alla fonte secondaria (fonti originali non verificate in sessione).
+- Giro di correzione 1 (critica): indice e metodo su carta a tutta larghezza (ritmo chiaro/scuro), inclinazioni dei ritagli ridotte, badge 72 in flusso su mobile, piano Locale su carta, demo con report d'esempio al posto dell'icona, CTA secondaria con bordo. Non corretto: la 'banda' nello screenshot è un artefatto della grana fissa nelle catture a pagina intera, non visibile nel browser.
