@@ -1,0 +1,235 @@
+"use client";
+
+import { Check, Download, LoaderCircle, Plus, RotateCcw, Trash2, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
+import type { Order, OrderLine } from "@/lib/orders";
+
+type Item = { code: string; description: string; unit: string | null };
+
+const CONF_CLASS = { alta: "", media: "is-mid", bassa: "is-low" } as const;
+
+export function OrderReview({ order, catalog, customers }: { order: Order; catalog: Item[]; customers: { id: string; name: string }[] }) {
+  const router = useRouter();
+  const byCode = useMemo(() => new Map(catalog.map((c) => [c.code, c])), [catalog]);
+  const [lines, setLines] = useState<OrderLine[]>(order.lines);
+  const [customerId, setCustomerId] = useState(order.customer_id ?? "");
+  const [newCustomer, setNewCustomer] = useState(order.customer_id ? "" : order.customer_name ?? "");
+  const [reference, setReference] = useState(order.reference ?? "");
+  const [delivery, setDelivery] = useState(order.delivery ?? "");
+  const [notes, setNotes] = useState(order.notes ?? "");
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const locked = order.status !== "da_verificare";
+  const doubts = lines.filter((l) => !l.code || !l.qty || l.confidence !== "alta").length;
+
+  function setLine(i: number, patch: Partial<OrderLine>) {
+    setLines((ls) => ls.map((l, j) => (j === i ? { ...l, ...patch } : l)));
+  }
+
+  function setCode(i: number, code: string) {
+    const item = byCode.get(code.trim());
+    setLine(i, {
+      code: item ? item.code : code.trim() || null,
+      description: item?.description ?? null,
+      unit: item?.unit ?? lines[i].unit,
+      confidence: item ? "alta" : "bassa",
+      reason: item ? (item.code === lines[i].ai_code ? lines[i].reason : "Scelto da te.") : "Codice non presente nel catalogo.",
+    });
+  }
+
+  async function send(action: "save" | "confirm" | "discard" | "reopen") {
+    setBusy(action);
+    setError(null);
+    const customer = customers.find((c) => c.id === customerId);
+    const res = await fetch(`/api/app/ordini/${order.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action,
+        lines,
+        customer_id: customerId || null,
+        customer_name: customer?.name ?? (newCustomer.trim() || order.customer_name),
+        new_customer_name: !customerId && newCustomer.trim() ? newCustomer.trim() : null,
+        reference: reference || null,
+        delivery: delivery || null,
+        notes: notes || null,
+      }),
+    });
+    const data = (await res.json().catch(() => ({}))) as { error?: string };
+    setBusy(null);
+    if (!res.ok) return setError(data.error ?? "Non riuscito.");
+    if (action === "discard") return router.push("/app/ordini");
+    router.refresh();
+  }
+
+  return (
+    <div className="app-grid-main">
+      <div className="stack">
+        {!locked && (
+          <p className={`alert ${doubts ? "alert-warn" : "alert-info"}`}>
+            {doubts
+              ? `${doubts} ${doubts === 1 ? "riga da controllare" : "righe da controllare"}: sono evidenziate. Le correzioni vengono ricordate per questo cliente.`
+              : "Tutte le righe sono abbinate con sicurezza. Dai un'occhiata e conferma."}
+          </p>
+        )}
+        <div className="table-wrap">
+          <table className="tbl tbl-cards">
+            <thead>
+              <tr>
+                <th>Scritto dal cliente</th>
+                <th style={{ minWidth: 150 }}>Codice</th>
+                <th className="num" style={{ width: 90 }}>Q.tà</th>
+                <th style={{ width: 90 }}>Unità</th>
+                {!locked && <th aria-label="Azioni" />}
+              </tr>
+            </thead>
+            <tbody>
+              {lines.map((l, i) => {
+                const warn = !locked && (!l.code || !l.qty || l.confidence !== "alta");
+                return (
+                  <tr key={i} className={warn ? "is-warn" : ""}>
+                    <td>
+                      <span className="small">{l.raw || <em className="muted">Riga aggiunta</em>}</span>
+                      <div className="mt-4">
+                        <span className={`conf ${CONF_CLASS[l.confidence]}`} title={l.reason}>
+                          {l.confidence === "alta" ? "Sicuro" : l.confidence === "media" ? "Da controllare" : "Da scegliere"}
+                        </span>
+                        {l.reason && <span className="field-hint"> · {l.reason}</span>}
+                      </div>
+                      {!locked && l.alternatives.length > 0 && l.confidence !== "alta" && (
+                        <div className="row-actions mt-4">
+                          {l.alternatives.map((a) => (
+                            <button key={a} type="button" className="pill" onClick={() => setCode(i, a)} title={byCode.get(a)?.description}>
+                              {a}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </td>
+                    <td className="wide" data-label="Codice">
+                      {locked ? (
+                        <strong className="mono">{l.code}</strong>
+                      ) : (
+                        <input list="catalogo-codici" value={l.code ?? ""} onChange={(e) => setCode(i, e.target.value)} aria-label="Codice articolo" />
+                      )}
+                      <div className="field-hint">{l.description ?? "—"}</div>
+                    </td>
+                    <td className="num" data-label="Quantità">
+                      {locked ? (
+                        l.qty
+                      ) : (
+                        <input
+                          type="number"
+                          step="any"
+                          min={0}
+                          value={l.qty ?? ""}
+                          onChange={(e) => setLine(i, { qty: e.target.value === "" ? null : Number(e.target.value) })}
+                          aria-label="Quantità"
+                        />
+                      )}
+                    </td>
+                    <td data-label="Unità">{locked ? l.unit : <input value={l.unit ?? ""} onChange={(e) => setLine(i, { unit: e.target.value })} aria-label="Unità" />}</td>
+                    {!locked && (
+                      <td>
+                        <button type="button" className="icon-btn" aria-label="Elimina la riga" onClick={() => setLines((ls) => ls.filter((_, j) => j !== i))}>
+                          <Trash2 size={16} />
+                        </button>
+                      </td>
+                    )}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <datalist id="catalogo-codici">
+          {catalog.map((c) => (
+            <option key={c.code} value={c.code}>{c.description}</option>
+          ))}
+        </datalist>
+        {!locked && (
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            style={{ justifySelf: "start" }}
+            onClick={() => setLines((ls) => [...ls, { raw: "", code: null, description: null, qty: null, unit: null, confidence: "bassa", reason: "", alternatives: [], ai_code: null }])}
+          >
+            <Plus size={16} aria-hidden="true" /> Aggiungi una riga
+          </button>
+        )}
+      </div>
+
+      <aside className="stack">
+        <section className="card stack-sm">
+          <label className="field">
+            Cliente
+            <select value={customerId} onChange={(e) => setCustomerId(e.target.value)} disabled={locked}>
+              <option value="">Nuovo cliente</option>
+              {customers.map((c) => (
+                <option key={c.id} value={c.id}>{c.name}</option>
+              ))}
+            </select>
+          </label>
+          {!customerId && !locked && (
+            <label className="field">
+              Nome del nuovo cliente
+              <input value={newCustomer} onChange={(e) => setNewCustomer(e.target.value)} placeholder="Es. Officine Rossi Srl" />
+              <span className="field-hint">Lo salviamo alla conferma, con le correzioni di questo ordine.</span>
+            </label>
+          )}
+          <label className="field">
+            Riferimento del cliente
+            <input value={reference} onChange={(e) => setReference(e.target.value)} disabled={locked} />
+          </label>
+          <label className="field">
+            Consegna
+            <input value={delivery} onChange={(e) => setDelivery(e.target.value)} disabled={locked} placeholder="AAAA-MM-GG o testo" />
+          </label>
+          <label className="field">
+            Note
+            <textarea value={notes} onChange={(e) => setNotes(e.target.value)} disabled={locked} rows={3} />
+          </label>
+          {error && <p className="form-error" role="alert">{error}</p>}
+          {!locked ? (
+            <div className="stack-sm">
+              <button type="button" className="btn btn-primary btn-block" disabled={!!busy} onClick={() => send("confirm")}>
+                {busy === "confirm" ? <LoaderCircle size={18} className="spin" aria-hidden="true" /> : <Check size={18} aria-hidden="true" />} Conferma ordine
+              </button>
+              <div className="row-actions">
+                <button type="button" className="btn btn-ghost btn-sm" disabled={!!busy} onClick={() => send("save")}>
+                  {busy === "save" ? "Salvo…" : "Salva bozza"}
+                </button>
+                <button type="button" className="btn btn-ghost btn-sm" disabled={!!busy} onClick={() => send("discard")}>
+                  <X size={16} aria-hidden="true" /> Scarta
+                </button>
+              </div>
+            </div>
+          ) : order.status === "scartato" ? (
+            <button type="button" className="btn btn-secondary" onClick={() => send("reopen")}>
+              <RotateCcw size={16} aria-hidden="true" /> Ripristina
+            </button>
+          ) : (
+            <div className="stack-sm">
+              <a className="btn btn-primary btn-block" href={`/api/app/ordini/${order.id}/export`} onClick={() => setTimeout(() => router.refresh(), 800)}>
+                <Download size={18} aria-hidden="true" /> Scarica CSV
+              </a>
+              <a className="btn btn-secondary btn-block" href={`/api/app/ordini/${order.id}/export?formato=easyfatt`} onClick={() => setTimeout(() => router.refresh(), 800)}>
+                Scarica XML per Easyfatt
+              </a>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => send("reopen")}>
+                <RotateCcw size={16} aria-hidden="true" /> Riapri per modificare
+              </button>
+            </div>
+          )}
+        </section>
+        {order.raw_excerpt && (
+          <details className="card" open={!locked}>
+            <summary className="strong small">Testo originale</summary>
+            <pre className="raw-text">{order.raw_excerpt}</pre>
+          </details>
+        )}
+      </aside>
+    </div>
+  );
+}

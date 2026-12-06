@@ -74,8 +74,8 @@ export const site: SiteConfig = {
   },
   pricing: {
     title: "Paghi in base agli ordini, non ai posti utente",
-    intro: "Si parte con un pilota di 30 giorni sui tuoi ordini veri. Se non ti fa risparmiare tempo, non continui.",
-    note: "Prezzi IVA esclusa. Setup una tantum da 990 € con collegamento casella, import del catalogo e taratura sui tuoi ordini.",
+    intro: "Ti abboni online e parti subito: carichi il catalogo, incolli il primo ordine e vedi la bozza. Disdici quando vuoi.",
+    note: "Prezzi IVA esclusa. Avvio assistito facoltativo da 990 €: colleghiamo la casella, importiamo il catalogo e tariamo l'abbinamento sui tuoi ordini.",
     plans: [
       {
         name: "Start",
@@ -132,11 +132,11 @@ export const site: SiteConfig = {
     },
     {
       q: "Quanto ci vuole per partire?",
-      a: "Di solito una o due settimane: colleghiamo la casella, importiamo il catalogo, tariamo l'abbinamento su un campione dei tuoi ordini reali e poi parte il pilota di 30 giorni.",
+      a: "Da soli bastano pochi minuti: carichi il catalogo in CSV e incolli il primo ordine. Con l'avvio assistito colleghiamo noi la casella e tariamo l'abbinamento sui tuoi ordini reali in una o due settimane.",
     },
     {
       q: "Quanto costa davvero?",
-      a: "Un setup una tantum da 990 € più un canone da 149 € al mese, in base al numero di ordini. Il calcolatore in questa pagina ti mostra in pochi secondi se il risparmio di tempo copre il costo.",
+      a: "Da 149 € al mese, senza vincoli, in base al numero di ordini. L'avvio assistito da 990 € è facoltativo. Il calcolatore in questa pagina ti mostra in pochi secondi se il risparmio di tempo copre il costo.",
     },
   ],
   finalCta: {
@@ -162,5 +162,5 @@ export const site: SiteConfig = {
     email: "ciao@inordine.it",
   },
   llmsSummary:
-    "Inordine è un software italiano per grossisti e distributori B2B che automatizza l'inserimento degli ordini dei clienti: legge email, PDF, foto e messaggi, estrae le righe d'ordine, abbina i codici articolo del catalogo e prepara l'ordine per il gestionale (Danea Easyfatt, TeamSystem, Zucchetti e altri) con conferma di un operatore. Prezzi da 149 € al mese più setup da 990 €.",
+    "Inordine è un software italiano per grossisti e distributori B2B che automatizza l'inserimento degli ordini dei clienti: legge email, PDF, foto e messaggi, estrae le righe d'ordine, abbina i codici articolo del catalogo e prepara l'ordine per il gestionale (Danea Easyfatt, TeamSystem, Zucchetti e altri) con conferma di un operatore. Prezzi da 149 € al mese; avvio assistito facoltativo da 990 €.",
 };

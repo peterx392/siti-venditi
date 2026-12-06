@@ -25,8 +25,8 @@ const aiAndSearchBots = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      ...aiAndSearchBots.map((userAgent) => ({ userAgent, allow: "/", disallow: ["/api/"] })),
-      { userAgent: "*", allow: "/", disallow: ["/api/"] },
+      ...aiAndSearchBots.map((userAgent) => ({ userAgent, allow: "/", disallow: ["/api/", "/app", "/accedi", "/abbonati"] })),
+      { userAgent: "*", allow: "/", disallow: ["/api/", "/app", "/accedi", "/abbonati"] },
     ],
     sitemap: absoluteUrl("/sitemap.xml"),
   };

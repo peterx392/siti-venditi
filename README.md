@@ -15,3 +15,26 @@ Passi rapidi:
 3. Sostituisci i dati legali segnaposto in `lib/site.ts` e fai verificare privacy e termini.
 
 Dettagli in ogni `README.md`.
+
+## App per abbonati (dicembre 2026)
+
+Ogni sito ora ha un'area clienti su `/app`, aperta solo a chi ha un abbonamento attivo:
+
+| Sito | App | Cosa fa |
+|---|---|---|
+| Inordine | `/app` | Catalogo in CSV, lettura AI degli ordini (testo, PDF, foto), revisione riga per riga, memoria delle correzioni per cliente, export CSV ed Easyfatt, inoltro email (piano Pro) |
+| Dichiaro | `/app` | Fascicolo PPWR per articolo, analisi AI delle schede dei fornitori, checklist con riferimenti, richieste ai fornitori con solleciti, link per i clienti (piano Pro) |
+| Citato | `/app` | Profilo attività, domande dei clienti, controlli con Claude/ChatGPT/Perplexity/Gemini e ricerca web, punteggio, concorrenti, fonti, piano d'azione, controllo automatico mensile |
+
+Il progetto di ogni app (problemi, soluzioni, schermate) è in `<sito>/docs/prodotto.md`.
+
+### Come attivarle
+1. **Supabase**: esegui `supabase/migrations/0001_init.sql` e poi `0002_app.sql` nel SQL Editor. In *Authentication → Email Templates → Magic Link* aggiungi il codice `{{ .Token }}` al testo dell'email (l'accesso usa un codice di 6 cifre).
+2. **Stripe**: crea un endpoint webhook per ogni sito verso `https://<dominio>/api/stripe/webhook` con gli eventi `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`. Attiva il portale clienti in *Settings → Billing → Customer portal*. I prezzi sono definiti nel codice (`lib/app-config.ts`), IVA esclusa.
+3. **Vercel**: per ogni progetto imposta `SESSION_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `ANTHROPIC_API_KEY`. Per Citato anche `CRON_SECRET` e, se vuoi più assistenti, `OPENAI_API_KEY`, `PERPLEXITY_API_KEY`, `GEMINI_API_KEY`.
+
+### Provarle in locale senza servizi esterni
+`LOCAL_DB=1 npm run build && LOCAL_DB=1 npm start`, poi accedi con qualsiasi email e codice `000000`: l'abbonamento si attiva senza pagamento e i dati finiscono in `.data/`.
+
+### Costi da tenere d'occhio
+Ogni ordine letto (Inordine) e ogni scheda analizzata (Dichiaro) è una chiamata AI. Un controllo di Citato fa una chiamata con ricerca web per ogni domanda e per ogni assistente: i limiti dei piani in `lib/app-config.ts` tengono il costo sotto il prezzo.

@@ -38,6 +38,9 @@ export function Header() {
           ))}
         </nav>
         <div className="header-actions">
+          <Link href="/accedi" className="nav-link nav-desktop-only">
+            Accedi
+          </Link>
           <Link href="/contatti" className="btn btn-ghost btn-sm nav-desktop-only">
             {site.header.secondary}
           </Link>
@@ -57,7 +60,7 @@ export function Header() {
       </div>
       {open && (
         <nav className="nav-mobile container" aria-label="Navigazione mobile">
-          {[...nav, { href: "/contatti", label: "Contatti" }].map((n) => (
+          {[...nav, { href: "/contatti", label: "Contatti" }, { href: "/accedi", label: "Accedi" }].map((n) => (
             <Link key={n.href} href={n.href} className="nav-mobile-link" onClick={() => setOpen(false)}>
               {n.label}
             </Link>

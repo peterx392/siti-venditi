@@ -1,3 +1,4 @@
+import { appConfig } from "@/lib/app-config";
 import { Check } from "lucide-react";
 import Link from "next/link";
 import { site } from "@/lib/site";
@@ -8,7 +9,8 @@ export function Pricing() {
     <div className="pricing-grid">
       {site.pricing.plans.map((p, i) => {
         const checkout = p.checkoutEnv ? process.env[p.checkoutEnv] : undefined;
-        const href = checkout || `/contatti?piano=${encodeURIComponent(p.name)}`;
+        const appPlan = appConfig.plans.find((a) => a.name === p.name);
+          const href = appPlan ? `/abbonati?piano=${appPlan.id}` : checkout || `/contatti?piano=${encodeURIComponent(p.name)}`;
         return (
           <Reveal key={p.name} delay={i * 70}>
             <div className={`plan ${p.highlighted ? "plan-highlighted" : ""}`}>
@@ -28,7 +30,7 @@ export function Pricing() {
                 ))}
               </ul>
               <Link href={href} className={`btn ${p.highlighted ? "btn-primary" : "btn-secondary"} btn-block`}>
-                {p.cta}
+                {appPlan ? `Attiva ${p.name}` : p.cta}
               </Link>
             </div>
           </Reveal>

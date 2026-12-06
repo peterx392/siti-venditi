@@ -6,7 +6,7 @@ import { useState } from "react";
 
 const WORKING_DAYS = 220;
 const TIME_SAVED = 0.7; // ipotesi prudente: si risparmia il 70% del tempo di inserimento
-const SETUP = 990;
+const SETUP = 0;
 
 function planFor(monthlyOrders: number) {
   if (monthlyOrders <= 300) return { name: "Start", monthly: 149 };
@@ -51,7 +51,7 @@ export function RoiCalculator() {
         </div>
         <p className="small muted">
           Ipotesi: {WORKING_DAYS} giorni lavorativi l&apos;anno; Inordine riduce del {Math.round(TIME_SAVED * 100)}% il tempo di
-          inserimento (resta il tempo di controllo e conferma). Il primo anno include il setup da {eur(SETUP)}.
+          inserimento (resta il tempo di controllo e conferma). Calcolo senza avvio assistito (facoltativo).
         </p>
       </div>
       <div className="roi-result" aria-live="polite">
