@@ -47,6 +47,13 @@ Tassi di lavoro (ipotesi, uguali per i tre finché non ci sono dati): visita →
 - Metrica: risposte, chiamate fissate, prove su 10 schede (foglio Pipeline); visite con `utm_campaign=e2` (Vercel, se attivo). Successo: ≥1 chiamata; fallimento: 0 risposte su 6 → cambiare messaggio o segmento (piccoli fabbricanti).
 - Inviate il 7/12/2026 dopo la conferma di Pietro; `ANTHROPIC_API_KEY` risulta impostata nel progetto Vercel dichiaro (produzione). Chi risponde "no" va segnato "Non ricontattare" nella scheda Pipeline. Un solo sollecito, non prima del 14/12. Pagina o prezzo non toccati: nessun conflitto con E1.
 
+**E3 · Inordine e E4 · Citato, contatti uno a uno** (bozze preparate il 7/12/2026 su richiesta di Pietro; la misura parte dall'invio e dura 2 settimane)
+- Ipotesi: come E2, almeno 1 risposta su 6 e 1 chiamata (Inordine) o 1 audit fatto dal link (Citato) entro 2 settimane dall'invio.
+- E3 Inordine: 6 distributori B2B non di imballaggi (Viglietta Guido, Utensileria Modenese, ETV Morello, Vitale Sud, F.I.M. Bari, Hygien Tech), offerta "10 ordini veri letti e abbinati ai vostri codici", link `utm_campaign=e3`.
+- E4 Citato: 6 attività della provincia di Bergamo con sito curato (studio dentistico, fisioterapia, agriturismo, scuola di inglese, traduzioni B2B, ristorante), audit gratuito con `utm_campaign=e4`; il testo dice che il controllo gratuito usa Claude con ricerca web (gli altri assistenti richiedono chiavi non ancora attive) e che non promettiamo posizioni.
+- Metrica: risposte e chiamate nella scheda Pipeline; demo con `utm_campaign` (Vercel, se attivo) e righe in Supabase `demo_runs` nei giorni dopo l'invio.
+- Stato: 12 bozze in Gmail e nella scheda "Da approvare", in attesa del via di Pietro.
+
 ## Cambiamenti collegati (non esperimenti)
 - 7/12/2026 · Inordine: guida "Primi passi" e catalogo/ordine d'esempio per arrivare al primo ordine confermato senza preparare un CSV (attivazione). Da misurare quando ci saranno abbonati: tempo tra abbonamento e primo ordine confermato.
 - 7/12/2026 · Inordine: elenchi dei piani sul sito allineati a quello che l'app fa davvero (niente funzioni promesse e assenti).
@@ -58,6 +65,7 @@ Tassi di lavoro (ipotesi, uguali per i tre finché non ci sono dati): visita →
 |---|---|---|---|---|---|
 | 2026-12-07 | E1 Misura | con visite ed eventi si trova la leva più debole | Vercel Analytics + 2 eventi sui tre siti | visite e tasso visita → demo per prodotto | in misura fino al 21/12/2026 (bloccato: Web Analytics non attivo) |
 | 2026-12-07 | E2 Contatti Dichiaro | 1 risposta su 6 email mirate | 6 email inviate il 7/12, contatti nella scheda Pipeline | risposte e chiamate in 2 settimane | in misura fino al 21/12/2026 |
+| 2026-12-07 | E3 Contatti Inordine · E4 Contatti Citato | 1 risposta su 6 per prodotto | 12 bozze Gmail + scheda "Da approvare" | risposte, chiamate, audit in 2 settimane dall'invio | bozze in attesa del via di Pietro |
 
 ## Cosa serve da Pietro (in ordine di effetto)
 1. Inserire in Vercel `ANTHROPIC_API_KEY` e `SUPABASE_SERVICE_ROLE_KEY` nei tre progetti; collegare Stripe (chiavi, webhook, portale clienti).
