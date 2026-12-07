@@ -1,6 +1,6 @@
 # Dichiaro · Stato SEO e GEO
 
-Aggiornato il 7 dicembre 2026 · sito: https://dichiaro.vercel.app · metodo: plugin claude-seo v2.7.1 (commit f317970), sotto-skill seo-technical, seo-schema, seo-sitemap, seo-content, seo-geo, seo-agentic, seo-page. Gli script del plugin non sono stati usati (la rete di questo ambiente non raggiunge i siti): controlli fatti sul codice, sull'HTML generato in locale e sulla home pubblicata letta con WebFetch.
+Aggiornato il 7 dicembre 2026 (3° giro) · sito: https://dichiaro.vercel.app · metodo: plugin claude-seo v2.7.1 (commit f317970), sotto-skill seo-technical, seo-schema, seo-sitemap, seo-content, seo-geo, seo-agentic, seo-page. Gli script del plugin non sono stati usati (la rete di questo ambiente non raggiunge i siti): controlli fatti sul codice, sull'HTML generato in locale e sulla home pubblicata letta con WebFetch.
 
 ## Cosa è già in ordine (verificato sull'HTML generato e sul codice)
 - Pagine pubbliche generate in statico (SSG), contenuto presente senza JavaScript, un solo H1 per pagina, canonical per ogni pagina.
@@ -26,7 +26,7 @@ Aggiornato il 7 dicembre 2026 · sito: https://dichiaro.vercel.app · metodo: pl
 - *Corretto il 7/12*: titoli delle guide oltre 60 caratteri.
 
 ### Basso
-- `lastmod` della sitemap uguale per tutte le pagine statiche (data della build). Correzione: date reali di modifica per home e demo.
+- *Corretto il 7/12 (3° giro)*: `lastmod` della sitemap uguale per tutte le pagine statiche (data della build).
 - Nessun `Content-Signal` nel robots.txt (informativo per il metodo seo-agentic; non serve finché le scelte sui bot sono quelle attuali).
 - La pagina `/demo` ha poco testo (377 parole) e nessun dato strutturato proprio.
 - *Corretto il 7/12*: pagina 404 con meta robots doppi e canonical verso la home.
@@ -42,6 +42,12 @@ Aggiornato il 7 dicembre 2026 · sito: https://dichiaro.vercel.app · metodo: pl
 3. **Verifica di Search Console e Bing pronta** (`metadata.verification` da `GOOGLE_SITE_VERIFICATION` e `BING_SITE_VERIFICATION`; sul sottodominio `vercel.app` la verifica DNS non è possibile).
 
 Nota per il prossimo giro: `articleSchema` usa `updated` anche come `datePublished`, quindi aggiornando una guida cambia anche la data di pubblicazione (Basso: aggiungere un campo `published`).
+
+## Correzioni applicate il 7 dicembre 2026 (3° giro, dopo il nuovo design "Archivio")
+1. **Date reali nella sitemap** (`app/sitemap.ts`): home e pagine statiche con la data dell'ultima modifica vera, `/guide` con la data della guida più recente; prima tutte avevano la data della build.
+2. **Colori dell'immagine Open Graph e della barra del browser** allineati al nuovo design (`lib/brand.ts`: carta #EEF0EA, inchiostro #14231D, ruggine #8A4219).
+
+Controllato sul nuovo design (HTML generato in locale): un solo H1 leggibile come testo continuo, JSON-LD e canonical presenti, /demo, /guide, /contatti, robots, sitemap e `llms.txt` rispondono 200; il testo sotto la dimostrazione ripete che Dichiaro non certifica la conformità.
 
 ## Prossimi passi e cosa ricontrollare tra 30 giorni (6 gennaio 2027)
 - Visite e pagine di ingresso da Vercel Web Analytics; query e impressioni da Search Console (se verificata).

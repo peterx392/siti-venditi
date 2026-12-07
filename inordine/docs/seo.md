@@ -1,6 +1,6 @@
 # Inordine · Stato SEO e GEO
 
-Aggiornato il 7 dicembre 2026 · sito: https://inordine.vercel.app · metodo: plugin claude-seo v2.7.1 (commit f317970), sotto-skill seo-technical, seo-schema, seo-sitemap, seo-content, seo-geo, seo-agentic, seo-page. Gli script del plugin non sono stati usati (la rete di questo ambiente non raggiunge i siti): controlli fatti sul codice, sull'HTML generato in locale e sulla home pubblicata letta con WebFetch.
+Aggiornato il 7 dicembre 2026 (3° giro) · sito: https://inordine.vercel.app · metodo: plugin claude-seo v2.7.1 (commit f317970), sotto-skill seo-technical, seo-schema, seo-sitemap, seo-content, seo-geo, seo-agentic, seo-page. Gli script del plugin non sono stati usati (la rete di questo ambiente non raggiunge i siti): controlli fatti sul codice, sull'HTML generato in locale e sulla home pubblicata letta con WebFetch.
 
 ## Cosa è già in ordine (verificato sull'HTML generato e sul codice)
 - Pagine pubbliche generate in statico (SSG), contenuto presente senza JavaScript, un solo H1 per pagina, canonical per ogni pagina.
@@ -26,7 +26,7 @@ Aggiornato il 7 dicembre 2026 · sito: https://inordine.vercel.app · metodo: pl
 - *Corretto il 7/12*: titoli delle guide oltre 60 caratteri.
 
 ### Basso
-- `lastmod` della sitemap uguale per tutte le pagine statiche (data della build). Correzione: date reali di modifica per home e demo.
+- *Corretto il 7/12 (3° giro)*: `lastmod` della sitemap uguale per tutte le pagine statiche (data della build).
 - Nessun `Content-Signal` nel robots.txt (informativo per il metodo seo-agentic; non serve finché le scelte sui bot sono quelle attuali).
 - *Corretto il 7/12 (2° giro)*: la pagina `/demo` non aveva un dato strutturato proprio; ora `WebApplication` con `isAccessibleForFree`.
 - *Corretto il 7/12*: pagina 404 con meta robots doppi e canonical verso la home.
@@ -40,6 +40,12 @@ Aggiornato il 7 dicembre 2026 · sito: https://inordine.vercel.app · metodo: pl
 1. **Meta description della home sotto i 160 caratteri** (`lib/site.ts` → `metaDescription`, usata in `app/layout.tsx` per description, Open Graph e Twitter). Prima 176 caratteri, tagliati nei risultati. Verifica: `<meta name="description">` della home di 149 caratteri.
 2. **Verifica di Search Console e Bing pronta** (`app/layout.tsx`, `metadata.verification` da `GOOGLE_SITE_VERIFICATION` e `BING_SITE_VERIFICATION`). Senza variabili non viene scritto nulla. Verifica: dopo aver impostato la variabile e ripubblicato, la home contiene `<meta name="google-site-verification">`.
 3. **Dato strutturato della demo** (`lib/schema.ts` → `demoSchema`, `app/(sito)/demo/page.tsx`): `WebApplication` con `isAccessibleForFree: true` e offerta a 0 €, coerente con il testo "prova gratuita". Verifica: validator.schema.org su `/demo`.
+
+## Correzioni applicate il 7 dicembre 2026 (3° giro, dopo il nuovo design "Distinta")
+1. **Date reali nella sitemap** (`app/sitemap.ts`): home e pagine statiche con la data dell'ultima modifica vera, `/guide` con la data della guida più recente; prima tutte avevano la data della build.
+2. **Colori dell'immagine Open Graph e della barra del browser** allineati al nuovo design (`lib/brand.ts`: cemento #EDEFEB, grafite #0E1311, verde #0B6B50).
+
+Controllato sul nuovo design (HTML generato in locale): un solo H1, canonical e JSON-LD presenti, robots, sitemap e `llms.txt` rispondono 200, testi e dati da `lib/site.ts` invariati.
 
 ## Prossimi passi e cosa ricontrollare tra 30 giorni (6 gennaio 2027)
 - Visite e pagine di ingresso da Vercel Web Analytics; query e impressioni da Search Console (se verificata).

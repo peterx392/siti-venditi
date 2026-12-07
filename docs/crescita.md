@@ -1,6 +1,6 @@
 # Crescita verso 100.000 € di MRR
 
-Aggiornato il 7 dicembre 2026 (secondo giro della giornata). Prezzi IVA esclusa. "Misurato" = dato letto con la fonte indicata; "ipotesi" = stima nostra, da sostituire appena c'è un dato.
+Aggiornato il 7 dicembre 2026 (terzo giro della giornata, 17:45 UTC). Prezzi IVA esclusa. "Misurato" = dato letto con la fonte indicata; "ipotesi" = stima nostra, da sostituire appena c'è un dato.
 
 ## Dove siamo
 **MRR misurato: 0 €** (Supabase `accounts`: 0 account, 0 abbonamenti al 7/12/2026; Stripe non ancora collegato). Distanza dall'obiettivo: **100.000 €**.
@@ -13,17 +13,18 @@ Prerequisiti mancanti per vendere (dal README e dai controlli di oggi): `ANTHROP
 |---|---:|---:|---:|---|---|
 | Inordine | 45.000 € | 231 € (ipotesi: 55% Start 149, 40% Pro 299, 5% Su misura 590) | 195 | SAM ≈ 5.100 distributori (business plan, da dati Registro Imprese luglio 2026 × 35% ipotesi) | 3,8% |
 | Dichiaro | 30.000 € | 229 € (ipotesi: 60% Distributore 149, 40% Distributore Pro 349; il Check PPWR da 290 € è una tantum e non entra nell'MRR) | 131 | SAM ≈ 3.183 distributori (business plan: 13.661 imprese della filiera packaging × 23,3% distribuzione, Osservatori di Filiera febbraio 2026; da verificare sul Registro Imprese) | 4,1% |
-| Citato | 25.000 € | 83 € (ipotesi: 40% a 29, 40% a 79, 20% a 199) | 301 | molto ampio (attività locali e PMI); il limite è il costo di acquisizione, non il mercato | < 0,1% (ipotesi) |
-| **Totale** | **100.000 €** | | **627** | | |
+| Citato | 25.000 € | 63,50 € (ipotesi del business plan del 7/12: 55% Locale 29, 35% Brand 79, 10% B2B Pro 199; prima qui 83 € con mix 40/40/20) | 394 | SAM ≈ 692.000 imprese (business plan: 4,62 milioni di imprese attive Istat 2023 × 30% con presenza online × 50% settori dove si chiedono consigli, entrambe ipotesi) | 0,06% |
+| **Totale** | **100.000 €** | | **720** | | |
 
-Lettura: Inordine ha il ricavo per cliente più alto e un mercato misurabile, ma ogni cliente richiede vendita diretta. Citato richiede il doppio dei clienti a un prezzo basso: funziona solo con un'acquisizione quasi automatica (sito, AI, partner agenzie). Dichiaro ha una scadenza normativa che crea urgenza (obblighi PPWR dal 12 agosto 2026), ma per un distributore senza marchio proprio l'obbligo di legge è leggero (lo schema di decreto del 3/12/2026 esclude i distributori dall'EPR): il bisogno va misurato con le interviste. Nel suo business plan Dichiaro arriva a ~33.600 € di MRR a fine 2029 (ipotesi). Nel modello del business plan Inordine arriva a ~52.000 € di MRR a fine 2029: l'obiettivo complessivo non è raggiungibile prima del 2029 con la sola vendita del fondatore (ipotesi).
+Lettura: Inordine ha il ricavo per cliente più alto e un mercato misurabile, ma ogni cliente richiede vendita diretta. Citato richiede il doppio dei clienti a un prezzo basso: funziona solo con un'acquisizione quasi automatica (sito, AI, partner agenzie). Dichiaro ha una scadenza normativa che crea urgenza (obblighi PPWR dal 12 agosto 2026), ma per un distributore senza marchio proprio l'obbligo di legge è leggero (lo schema di decreto del 3/12/2026 esclude i distributori dall'EPR): il bisogno va misurato con le interviste. Nel suo business plan Dichiaro arriva a ~33.600 € di MRR a fine 2029 (ipotesi). Nel suo business plan (7/12) Citato arriva a ~19.300 € di MRR a fine 2029 (304 clienti, ipotesi). Nel modello del business plan Inordine arriva a ~52.000 € di MRR a fine 2029: l'obiettivo complessivo non è raggiungibile prima del 2029 con la sola vendita del fondatore (ipotesi).
 
-## Imbuto per prodotto (7 dicembre 2026, ricontrollato alle 07:00 UTC)
+## Imbuto per prodotto (7 dicembre 2026, ricontrollato alle 17:00 UTC)
 
 | Passaggio | Inordine | Dichiaro | Citato | Fonte |
 |---|---|---|---|---|
 | Visite (mese) | non misurato | non misurato | non misurato | Vercel Web Analytics non attivo (API: "Web Analytics not found") |
-| Demo provate | 0 | 0 | 0 | misurato: Supabase `demo_runs` (le 2 righe del 7/12 alle 01:14-01:16 UTC sono prove tecniche: dati d'esempio e test@example.com) |
+| Demo provate | 0-1 | 0 | 0 | misurato: Supabase `demo_runs`, 3 righe: 2 prove tecniche (01:14-01:16 UTC) e 1 demo Inordine alle 09:17 UTC da un altro indirizzo, con il testo d'esempio precompilato: probabilmente una prova, non attribuibile |
+| Contatti diretti (email inviate / risposte) | 5 / 0 | 11 / 0 (10 aziende) | 5 / 0 | misurato: foglio "Pipeline vendite" e Gmail inviata, 7/12; Imballaggi 360 ha ricevuto due email diverse (E2 e quella con orari) |
 | Contatti | 0 | 0 | 0 | misurato: Supabase `leads` (1 riga di prova con test@example.com su Citato, esclusa) |
 | Chiamate | 0 | 0 | 0 | misurato: foglio "Pipeline vendite", scheda Pipeline vuota; scheda "Da approvare": 6 bozze Dichiaro (E2) |
 | Abbonati | 0 | 0 | 0 | misurato: Supabase `accounts` |
@@ -54,11 +55,25 @@ Tassi di lavoro (ipotesi, uguali per i tre finché non ci sono dati): visita →
 - Metrica: risposte e chiamate nella scheda Pipeline; demo con `utm_campaign` (Vercel, se attivo) e righe in Supabase `demo_runs` nei giorni dopo l'invio.
 - Stato: 12 bozze in Gmail e nella scheda "Da approvare", in attesa del via di Pietro.
 
+**Contatti con orari proposti** (7/12/2026, fuori dagli esperimenti registrati: risultano inviati in Gmail e nella scheda Pipeline)
+- 15 email: 5 Inordine (Fresco Service, U.D. Distribuzione, Nikos International, F.M.I. Franceschi, Elettroingross 94), 5 Dichiaro (Imballaggi 360, Cartotecnica Paciocco Vita, Rotografica Vicentina, Gedipack, Mister Shopper), 5 Citato (Trattoria La Marianna, Vino al Vino, Studio Dentistico Tognetti, Di Molfetta Frantoiani, 3Dbit), con due orari di chiamata proposti tra l'11 e il 16/12.
+- Si misurano come E2: risposte e chiamate fissate entro il 21/12/2026. Imballaggi 360 ha ricevuto due email: un solo sollecito in tutto, non due.
+
+**E5 · Citato, attivazione: piano d'azione mai vuoto e Panoramica leggibile** (avviato il 7/12/2026; la misura parte con i primi abbonati e dura almeno 2 settimane dal quinto abbonato)
+- Leva: attivazione. Perché ora: le leve misura e canale dipendono da Pietro (Web Analytics, Stripe, risposte alle email) e sono già in esperimento (E1-E4); sull'attivazione di Citato non c'era nessun esperimento in corso e la simulazione mostrava un piano d'azione vuoto dopo il primo controllo quando l'analisi AI non risponde.
+- Ipotesi: se ogni primo controllo produce almeno 3 azioni concrete e la Panoramica dice in una frase com'è andata, almeno 6 abbonati su 10 segnano un'azione come fatta entro 14 giorni dal primo controllo.
+- Cambiamento: azioni di riserva ricavate dai fatti misurati (fonti consultate, sito mai citato, controlli tecnici falliti) in `lib/monitor.ts`; Panoramica con punteggio dominante, frase di sintesi, esito per assistente, andamento solo con 2+ controlli; stessa identità del sito.
+- Metrica: per abbonato, numero di azioni create dal primo controllo e tempo tra primo controllo e prima azione "fatta" (Supabase `ct_runs`, `ct_actions.done`). Successo: ≥60% con un'azione fatta entro 14 giorni; fallimento: <30% → rivedere il contenuto delle azioni.
+- Nessun conflitto: non tocca prezzi né le pagine usate da E1-E4 per misurare (il sito è cambiato per il nuovo design, vedi sotto).
+
 ## Cambiamenti collegati (non esperimenti)
 - 7/12/2026 · Inordine: guida "Primi passi" e catalogo/ordine d'esempio per arrivare al primo ordine confermato senza preparare un CSV (attivazione). Da misurare quando ci saranno abbonati: tempo tra abbonamento e primo ordine confermato.
 - 7/12/2026 · Inordine: elenchi dei piani sul sito allineati a quello che l'app fa davvero (niente funzioni promesse e assenti).
 - 7/12/2026 · Dichiaro: "Primi passi" in Panoramica, scheda d'esempio, domanda sul marchio in cima al fascicolo, checklist con conteggio (attivazione). Da misurare con i primi abbonati: tempo tra abbonamento e primo fascicolo con una voce "Presente"; quota di articoli con ruolo "Da capire" dopo 7 giorni.
 - 7/12/2026 · Tutti e tre i siti: nuovo design delle home e delle pagine del sito (richiesta di Pietro), stessi testi, prezzi, dati strutturati e moduli. Le misure di E1-E4 vanno lette separando prima e dopo il 7/12 pomeriggio: un cambio di conversione in quei giorni può dipendere dal design e non dall'esperimento.
+
+- 7/12/2026 (sera) · Tutti e tre i siti: secondo nuovo design della giornata, su richiesta di Pietro (più premium, meno "da AI"): Citato "Rassegna" (carta, inchiostro, matita rossa), Inordine "Distinta" (grafite e verde del visto), Dichiaro "Archivio" (verde cartella e kraft); movimento con GSAP e Lenis. App di Citato con la stessa identità. Testi, prezzi, dati strutturati e moduli invariati. Le misure di E1-E4 vanno lette separando prima e dopo il 7/12 sera.
+- 7/12/2026 · Citato: testi del sito corretti da "3 ripetizioni" a "ogni mese le stesse domande" (il controllo non ripete la domanda nello stesso giro).
 
 ## Storico degli esperimenti
 
@@ -67,10 +82,15 @@ Tassi di lavoro (ipotesi, uguali per i tre finché non ci sono dati): visita →
 | 2026-12-07 | E1 Misura | con visite ed eventi si trova la leva più debole | Vercel Analytics + 2 eventi sui tre siti | visite e tasso visita → demo per prodotto | in misura fino al 21/12/2026 (bloccato: Web Analytics non attivo) |
 | 2026-12-07 | E2 Contatti Dichiaro | 1 risposta su 6 email mirate | 6 email inviate il 7/12, contatti nella scheda Pipeline | risposte e chiamate in 2 settimane | in misura fino al 21/12/2026 |
 | 2026-12-07 | E3 Contatti Inordine · E4 Contatti Citato | 1 risposta su 6 per prodotto | 12 bozze Gmail + scheda "Da approvare" | risposte, chiamate, audit in 2 settimane dall'invio | bozze in attesa del via di Pietro |
+| 2026-12-07 | Contatti con orari (fuori registro) | come E2 | 15 email inviate (5 per prodotto) | risposte e chiamate | in misura fino al 21/12/2026 · 0 risposte alle 17:00 UTC |
+| 2026-12-07 | E5 Attivazione Citato | piano mai vuoto → azioni fatte | azioni di riserva + nuova Panoramica | % abbonati con un'azione fatta in 14 giorni | in attesa dei primi abbonati |
 
 ## Cosa serve da Pietro (in ordine di effetto)
 1. Inserire in Vercel `ANTHROPIC_API_KEY` e `SUPABASE_SERVICE_ROLE_KEY` nei tre progetti; collegare Stripe (chiavi, webhook, portale clienti).
 2. Attivare Web Analytics nei progetti Vercel inordine, dichiaro, citato (Project → Analytics → Enable).
 3. Verificare i siti in Google Search Console e inviare le sitemap.
 4. Rispondere alle email di E2 (inviate il 7/12) e segnare risposte e chiamate nella scheda Pipeline; un solo sollecito dal 14/12.
-5. Fare 10 interviste a distributori (`inordine/docs/ux/traccia-intervista.md` per Inordine, `dichiaro/docs/ux/traccia-intervista.md` per Dichiaro) e segnare ogni contatto nel foglio "Pipeline vendite".
+5. Figma: per usarlo nei giri automatici serve un posto Full o Dev su un piano Professional (oggi posto "View" su Starter: bloccato dopo 4 chiamate).
+6. Imballaggi 360 ha ricevuto due email il 7/12: al massimo un sollecito, dal 14/12.
+7. Decidere se il controllo di Citato deve ripetere ogni domanda più volte (più affidabile, costo AI × n).
+8. Fare 10 interviste a distributori (`inordine/docs/ux/traccia-intervista.md` per Inordine, `dichiaro/docs/ux/traccia-intervista.md` per Dichiaro) e segnare ogni contatto nel foglio "Pipeline vendite".

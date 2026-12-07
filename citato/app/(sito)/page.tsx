@@ -53,7 +53,7 @@ const classifica = [
 
 const metodo = [
   { t: "API ufficiali", d: "Interroghiamo gli assistenti con la ricerca web attiva, come fa un cliente." },
-  { t: "Più ripetizioni", d: "Le risposte cambiano: ripetiamo le domande e misuriamo la tendenza." },
+  { t: "Ogni mese", d: "Le risposte cambiano: rifacciamo le stesse domande ogni mese e misuriamo la tendenza." },
   { t: "Fonti in vista", d: "Ti mostriamo da quali siti pesca l'AI, perché è lì che si lavora." },
   { t: "Nessuna garanzia", d: "Diffida di chi promette posizioni: nessuno controlla le risposte delle AI." },
 ];
@@ -127,12 +127,12 @@ function Panels() {
         <ul className="ed-kv">
           {["ChatGPT", "Claude", "Gemini", "Perplexity"].map((b) => (
             <li key={b}>
-              <span>{b} · ricerca web</span>
-              <span className="tag">3 ripetizioni</span>
+              <span>{b}</span>
+              <span className="tag">ricerca web</span>
             </li>
           ))}
         </ul>
-        <p className="ed-panel-foot ed-mono">Le risposte cambiano: per questo ripetiamo</p>
+        <p className="ed-panel-foot ed-mono">Stesse domande ogni mese: così vedi la tendenza</p>
       </div>
       <div className="ed-panel">
         {copy(2)}

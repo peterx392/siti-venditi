@@ -26,4 +26,9 @@
 - Panoramica · Domande · Controlli (storico e dettaglio) · Piano d'azione · Fonti · Profilo attività · Impostazioni e abbonamento
 
 ## Piani e limiti
-- Locale 29 €/mese: 15 domande · Brand 79 €/mese: 40 domande · B2B Pro 199 €/mese: 100 domande. Controllo manuale: 4 al mese (Locale), 10 (Brand), 20 (B2B Pro).
+- Locale 29 €/mese: 15 domande · Brand 79 €/mese: 40 domande · B2B Pro 199 €/mese: 100 domande. Controlli manuali: 2 al mese (Locale), 4 (Brand), 8 (B2B Pro), come in `lib/app-config.ts` (corretto il 7/12/2026: prima qui c'era 4/10/20).
+
+## Aggiornamenti del 7 dicembre 2026
+- Se l'analisi AI finale non risponde, il piano d'azione riceve azioni ricavate dai fatti misurati (fonti consultate, sito mai citato, controlli tecnici falliti): prima restava vuoto.
+- Il controllo pone ogni domanda una volta per assistente: non ci sono ripetizioni nello stesso controllo. Il sito ora dice "ogni mese le stesse domande". Da decidere se aggiungere ripetizioni (costo AI × n).
+- Sito e app hanno la stessa identità "Rassegna" (vedi `docs/ux/2026-12-07-rassegna.md`).

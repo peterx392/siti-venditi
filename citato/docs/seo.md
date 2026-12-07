@@ -1,6 +1,6 @@
 # Citato · Stato SEO e GEO
 
-Aggiornato il 7 dicembre 2026 · sito: https://citato.vercel.app · metodo: plugin claude-seo v2.7.1 (commit f317970), sotto-skill seo-technical, seo-schema, seo-sitemap, seo-content, seo-geo, seo-agentic, seo-page, seo-local. Gli script del plugin non sono stati usati (la rete di questo ambiente non raggiunge i siti): controlli fatti sul codice, sull'HTML generato in locale e sulla home pubblicata letta con WebFetch.
+Aggiornato il 7 dicembre 2026 (3° giro) · sito: https://citato.vercel.app · metodo: plugin claude-seo v2.7.1 (commit f317970), sotto-skill seo-technical, seo-schema, seo-sitemap, seo-content, seo-geo, seo-agentic, seo-page, seo-local. Gli script del plugin non sono stati usati (la rete di questo ambiente non raggiunge i siti): controlli fatti sul codice, sull'HTML generato in locale e sulla home pubblicata letta con WebFetch.
 
 ## Cosa è già in ordine (verificato sull'HTML generato e sul codice)
 - Pagine pubbliche generate in statico (SSG), contenuto presente senza JavaScript, un solo H1 per pagina, canonical per ogni pagina.
@@ -27,7 +27,7 @@ Aggiornato il 7 dicembre 2026 · sito: https://citato.vercel.app · metodo: plug
 - *Corretto il 7/12*: titoli delle guide oltre 60 caratteri.
 
 ### Basso
-- `lastmod` della sitemap uguale per tutte le pagine statiche (data della build). Correzione: date reali di modifica per home e demo.
+- *Corretto il 7/12 (3° giro)*: `lastmod` della sitemap uguale per tutte le pagine statiche (data della build).
 - Nessun `Content-Signal` nel robots.txt (informativo per il metodo seo-agentic; non serve finché le scelte sui bot sono quelle attuali).
 - La pagina `/demo` ha poco testo (283 parole); va bene per uno strumento, ma una breve spiegazione di cosa misura l'audit aiuterebbe le AI a citarlo.
 - *Corretto il 7/12*: pagina 404 con meta robots doppi e canonical verso la home.
@@ -41,6 +41,13 @@ Aggiornato il 7 dicembre 2026 · sito: https://citato.vercel.app · metodo: plug
 1. **Meta description della home sotto i 160 caratteri** (`metaDescription`, 151 caratteri; prima 218), senza promesse di posizione.
 2. **Verifica di Search Console e Bing pronta** (`metadata.verification` da `GOOGLE_SITE_VERIFICATION` e `BING_SITE_VERIFICATION`; sul sottodominio `vercel.app` la verifica DNS non è possibile).
 3. **Dato strutturato dell'audit gratuito** (`lib/schema.ts` → `demoSchema`, `app/(sito)/demo/page.tsx`): `WebApplication` con `isAccessibleForFree: true` e offerta a 0 €. Un sito che vende visibilità nelle AI deve descrivere in modo leggibile anche il proprio strumento gratuito. Verifica: validator.schema.org su `/demo`.
+
+## Correzioni applicate il 7 dicembre 2026 (3° giro, dopo il nuovo design "Rassegna")
+1. **Date reali nella sitemap** (`app/sitemap.ts`): home e pagine statiche con la data dell'ultima modifica vera, `/guide` con la data della guida più recente; prima tutte avevano la data della build, un segnale che i motori imparano a ignorare. Verifica: `/sitemap.xml` mostra date diverse per home, contatti e termini.
+2. **Testi allineati a cosa fa il prodotto** (home e FAQ in `lib/site.ts`, che alimenta anche FAQPage e `llms.txt`): "ripetiamo le domande" diventa "ripetiamo le stesse domande ogni mese", perché il controllo non ripete la domanda nello stesso giro. Per un sito che vende fiducia nelle risposte delle AI, una frase non vera citata da un assistente è un danno. Verifica: nessuna "3 ripetizioni" nei pannelli di "Come funziona".
+3. **Colori dell'immagine Open Graph e della barra del browser** allineati al nuovo design (`lib/brand.ts`): l'anteprima condivisa e le schede del browser mostrano carta, inchiostro e rosso, non più il vecchio tema scuro e ambra.
+
+Controllato sul nuovo design (HTML generato in locale): un solo H1 leggibile come testo continuo ("I tuoi clienti chiedono all'AI. Fai in modo che risponda con il tuo nome."), JSON-LD Organization/WebSite/SoftwareApplication/FAQPage presenti, canonical presente, contenuto visibile senza JavaScript (le animazioni nascondono l'hero solo se il JS è attivo e un'animazione di sicurezza lo mostra comunque dopo 2,5 s), domande che scorrono marcate `aria-hidden` con l'elenco equivalente per i lettori di schermo.
 
 ## Prossimi passi e cosa ricontrollare tra 30 giorni (6 gennaio 2027)
 - Visite e pagine di ingresso da Vercel Web Analytics; query e impressioni da Search Console (se verificata).

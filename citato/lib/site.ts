@@ -114,7 +114,7 @@ export const site: SiteConfig = {
     },
     {
       q: "Come fate le misurazioni?",
-      a: "Poniamo le domande tramite le API ufficiali dei fornitori, con la ricerca web attiva, e ripetiamo le domande per tenere conto della variabilità. I risultati via API possono differire leggermente da quelli che vedi nelle app.",
+      a: "Poniamo le domande tramite le API ufficiali dei fornitori, con la ricerca web attiva, e ripetiamo le stesse domande ogni mese per tenere conto della variabilità. I risultati via API possono differire leggermente da quelli che vedi nelle app.",
     },
     {
       q: "Serve rifare il sito?",
