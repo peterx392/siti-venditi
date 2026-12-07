@@ -1,276 +1,390 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { AnswerDemo } from "@/components/ed/AnswerDemo";
+import { Circle } from "@/components/ed/Circle";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { Plans } from "@/components/Plans";
-import { Reveal } from "@/components/Reveal";
-import { Facts, Head, Rail, Stack, TwoTone, type StackItem, type TileData } from "@/components/Sv";
 import { guides } from "@/lib/guides";
 import { faqSchema, softwareSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
+
+/** Domande d'esempio che i clienti fanno agli assistenti AI (scritte da noi, non raccolte da utenti). */
+const domandeA = [
+  "Un buon dentista a Padova che lavora il sabato?",
+  "Dove mangio sushi a Bergamo stasera?",
+  "Il miglior gestionale per un'officina?",
+  "Una fisioterapista sportiva vicino a me?",
+  "Agriturismo per un matrimonio in collina?",
+];
+const domandeB = [
+  "Fornitori di imballaggi su misura in Lombardia?",
+  "Una crema solare per pelle sensibile sotto i 20 €?",
+  "Corso di inglese per bambini a Curno?",
+  "Traduzioni tecniche giurate in tedesco?",
+  "Olio extravergine pugliese da regalare?",
+];
 
 const profili = [
   {
     nome: "Attività locale",
     q: "Dove mangio un buon sushi a Bergamo?",
     checks: ["Scheda Google completa e coerente", "Recensioni recenti, con risposta", "Guide e portali della città"],
-    tone: "t2",
   },
   {
     nome: "Brand ed e-commerce",
     q: "Una crema solare per pelle sensibile sotto i 20 €?",
-    checks: ["Schede prodotto con dati e recensioni", "Articoli \"i migliori…\" e marketplace", "Video che rispondono alle domande"],
-    tone: "gray",
+    checks: ["Schede prodotto con dati e recensioni", "Articoli «i migliori…» e marketplace", "Video che rispondono alle domande"],
   },
   {
     nome: "Azienda B2B",
     q: "Fornitori affidabili di imballaggi in Lombardia?",
     checks: ["Pagine per categoria e città servite", "Directory e associazioni di settore", "Guide tecniche citabili, con dati"],
-    tone: "ink",
   },
-] as const;
+];
 
 /** Indice di esempio: nomi e conteggi fittizi, dichiarati come tali. */
 const classifica = [
-  { nome: "Pizzeria Esempio Uno", conta: "11 su 12" },
-  { nome: "Forno Esempio Due", conta: "8 su 12" },
-  { nome: "Pizzeria Esempio Tre", conta: "6 su 12" },
-  { nome: "Trattoria Esempio Quattro", conta: "4 su 12" },
+  { nome: "Pizzeria Esempio Uno", conta: "citata 11 su 12" },
+  { nome: "Forno Esempio Due", conta: "citata 8 su 12", tu: true },
+  { nome: "Pizzeria Esempio Tre", conta: "citata 6 su 12" },
+  { nome: "Trattoria Esempio Quattro", conta: "citata 4 su 12" },
 ];
 
 const metodo = [
   { t: "API ufficiali", d: "Interroghiamo gli assistenti con la ricerca web attiva, come fa un cliente." },
   { t: "Più ripetizioni", d: "Le risposte cambiano: ripetiamo le domande e misuriamo la tendenza." },
   { t: "Fonti in vista", d: "Ti mostriamo da quali siti pesca l'AI, perché è lì che si lavora." },
-  { t: "Nessuna garanzia di posizione", d: "Diffida di chi la promette: nessuno controlla le risposte delle AI." },
+  { t: "Nessuna garanzia", d: "Diffida di chi promette posizioni: nessuno controlla le risposte delle AI." },
 ];
 
-/** Un controllo d'esempio (nomi fittizi) che attraversa la pagina. */
-const tiles: TileData[] = [
+const fatti = [
   {
-    tone: "t1",
-    label: "Domanda",
-    title: "Le domande vere dei tuoi clienti",
-    body: <p style={{ fontSize: "1rem", fontWeight: 560, letterSpacing: "-0.02em" }}>“Una buona pizzeria a Bergamo per una cena con amici?”</p>,
+    value: "43%",
+    text: "delle ricerche Google con una risposta AI finisce senza clic, contro il 34% di quelle senza.",
+    source: { label: "Semrush, riportato da HubSpot", url: "https://blog.hubspot.com/marketing/seo-ai-trends" },
   },
   {
-    tone: "ink",
-    label: "Risposta dell'AI",
-    title: "Cosa risponde l'assistente",
-    body: (
-      <>
-        <div className="sv-mini-row"><span>1. Pizzeria Esempio Uno</span></div>
-        <div className="sv-mini-row"><span><span className="sv-tag sv-tag--accent">2. La tua pizzeria</span></span></div>
-        <div className="sv-mini-row"><span>3. Pizzeria Esempio Tre</span></div>
-      </>
-    ),
+    value: "82-84%",
+    text: "delle citazioni dei modelli linguistici arriva da fonti esterne al brand.",
+    source: { label: "Muck Rack, riportato da Agenda Digitale", url: "https://www.agendadigitale.eu/?p=287379" },
   },
   {
-    tone: "t2",
-    label: "Assistenti",
-    title: "Quattro AI, misurate a parte",
-    body: (
-      <>
-        <div className="sv-mini-row"><span>ChatGPT</span><span className="sv-tag sv-tag--ok">ti nomina</span></div>
-        <div className="sv-mini-row"><span>Claude</span><span className="sv-tag sv-tag--ok">ti nomina</span></div>
-        <div className="sv-mini-row"><span>Gemini</span><span className="sv-tag">no</span></div>
-        <div className="sv-mini-row"><span>Perplexity</span><span className="sv-tag">no</span></div>
-      </>
-    ),
-  },
-  {
-    tone: "t4",
-    label: "Fonti",
-    title: "Da dove pescano le risposte",
-    body: (
-      <>
-        <div className="sv-mini-row"><span>Google Maps</span><span className="sv-mini-muted">recensioni</span></div>
-        <div className="sv-mini-row"><span>TripAdvisor</span><span className="sv-mini-muted">classifiche</span></div>
-        <div className="sv-mini-row"><span>Giornale locale</span><span className="sv-mini-muted">articoli</span></div>
-      </>
-    ),
-  },
-  {
-    tone: "t3",
-    label: "Azioni",
-    title: "Cosa fare lunedì mattina",
-    body: (
-      <>
-        <div className="sv-mini-row"><span>Rispondi alle recensioni recenti</span><Check size={16} aria-hidden="true" /></div>
-        <div className="sv-mini-row"><span>Aggiungi gli orari alla scheda</span></div>
-        <div className="sv-mini-row"><span>Incolla i dati strutturati</span></div>
-      </>
-    ),
-  },
-  {
-    tone: "t1",
-    label: "Punteggio",
-    title: "Un numero da 0 a 100, ogni mese",
-    body: (
-      <>
-        <p style={{ fontSize: "2.5rem", fontWeight: 650, letterSpacing: "-0.06em", lineHeight: 1 }}>72</p>
-        <p className="sv-mini-muted" style={{ marginTop: 6 }}>visibilità AI · report d&apos;esempio</p>
-      </>
-    ),
+    value: "40-60%",
+    text: "di variazione mensile delle citazioni sulle piattaforme AI.",
+    source: { label: "Profound, riportato da Trustmary", url: "https://trustmary.com/blog/best-ai-search-visibility-tools/" },
   },
 ];
 
-const visuals = [
-  <div key="v1" className="sv-mini">
-    <div className="sv-mini-row"><span className="sv-mini-muted">Attività</span><span>Pizzeria Esempio</span></div>
-    <div className="sv-mini-row"><span className="sv-mini-muted">Città</span><span>Bergamo</span></div>
-    <div className="sv-mini-row"><span className="sv-mini-muted">Profilo</span><span className="sv-tag sv-tag--accent">attività locale</span></div>
-  </div>,
-  <div key="v2" className="sv-mini">
-    <p style={{ fontWeight: 600, marginBottom: 10 }}>“Una buona pizzeria a Bergamo?”</p>
-    <div className="sv-mini-row"><span>ChatGPT · ricerca web</span><span className="sv-mini-muted">3 ripetizioni</span></div>
-    <div className="sv-mini-row"><span>Claude · ricerca web</span><span className="sv-mini-muted">3 ripetizioni</span></div>
-    <div className="sv-mini-row"><span>Gemini · ricerca web</span><span className="sv-mini-muted">3 ripetizioni</span></div>
-    <div className="sv-mini-row"><span>Perplexity</span><span className="sv-mini-muted">3 ripetizioni</span></div>
-  </div>,
-  <div key="v3" className="sv-mini">
-    <div className="sv-mini-row"><span>Pizzeria Esempio Uno</span><span className="sv-mini-muted">11 su 12</span></div>
-    <div className="sv-mini-row"><span className="sv-tag sv-tag--accent">La tua pizzeria</span><span className="sv-mini-muted">8 su 12</span></div>
-    <div className="sv-mini-row"><span>Pizzeria Esempio Tre</span><span className="sv-mini-muted">6 su 12</span></div>
-    <div className="sv-mini-row"><span className="sv-mini-muted">Fonti</span><span>Maps · TripAdvisor · stampa</span></div>
-  </div>,
-  <div key="v4" className="sv-mini">
-    <div className="sv-mini-row"><span style={{ fontWeight: 600 }}>Questa settimana</span><span className="sv-tag">3 azioni</span></div>
-    <div className="sv-mini-row"><span>Richiesta di recensione da mandare</span><span className="sv-tag sv-tag--ok">pronta</span></div>
-    <div className="sv-mini-row"><span>FAQ per il sito</span><span className="sv-tag sv-tag--ok">pronta</span></div>
-    <div className="sv-mini-row"><span>Dati strutturati JSON-LD</span><span className="sv-tag sv-tag--ok">pronti</span></div>
-  </div>,
-];
+/** Le quattro scene di "Come funziona": un controllo d'esempio con nomi fittizi. */
+function Panels() {
+  const { items } = site.steps;
+  const copy = (i: number) => (
+    <div className="ed-step-copy">
+      <span className="ed-mono">Passo {String(i + 1).padStart(2, "0")}</span>
+      <h3>{items[i].title}</h3>
+      <p>{items[i].text}</p>
+    </div>
+  );
+  return (
+    <div className="ed-stage">
+      <div className="ed-panel">
+        {copy(0)}
+        <div className="ed-panel-top ed-mono">
+          <span>La tua attività</span>
+          <span>1 di 4</span>
+        </div>
+        <p className="ed-panel-big">
+          Pizzeria Esempio, <em>Bergamo</em>
+        </p>
+        <ul className="ed-kv">
+          <li>
+            <span>Sito</span>
+            <span>pizzeriaesempio.it</span>
+          </li>
+          <li>
+            <span>Settore</span>
+            <span>Ristorazione · pizzeria</span>
+          </li>
+          <li>
+            <span>Profilo</span>
+            <span className="tag is-red">Attività locale</span>
+          </li>
+          <li>
+            <span>Domande suggerite</span>
+            <span>15</span>
+          </li>
+        </ul>
+        <p className="ed-panel-foot ed-mono">Esempio · dati fittizi</p>
+      </div>
+      <div className="ed-panel">
+        {copy(1)}
+        <div className="ed-panel-top ed-mono">
+          <span>Domanda 3 di 15</span>
+          <span>2 di 4</span>
+        </div>
+        <p className="ed-panel-big">«Una buona pizzeria a Bergamo per una cena con amici?»</p>
+        <ul className="ed-kv">
+          {["ChatGPT", "Claude", "Gemini", "Perplexity"].map((b) => (
+            <li key={b}>
+              <span>{b} · ricerca web</span>
+              <span className="tag">3 ripetizioni</span>
+            </li>
+          ))}
+        </ul>
+        <p className="ed-panel-foot ed-mono">Le risposte cambiano: per questo ripetiamo</p>
+      </div>
+      <div className="ed-panel">
+        {copy(2)}
+        <div className="ed-panel-top ed-mono">
+          <span>Chi viene consigliato</span>
+          <span>3 di 4</span>
+        </div>
+        <ul className="ed-kv">
+          <li>
+            <span>1. Pizzeria Esempio Uno</span>
+            <span className="ed-mono">11 su 12</span>
+          </li>
+          <li>
+            <span style={{ color: "var(--ink)", fontWeight: 600 }}>
+              2.{" "}
+              <span className="ed-circled">
+                La tua pizzeria
+                <Circle draw />
+              </span>
+            </span>
+            <span className="ed-mono">8 su 12</span>
+          </li>
+          <li>
+            <span>3. Pizzeria Esempio Tre</span>
+            <span className="ed-mono">6 su 12</span>
+          </li>
+          <li>
+            <span>Fonti più citate</span>
+            <span>Maps · TripAdvisor · stampa locale</span>
+          </li>
+        </ul>
+        <p className="ed-panel-foot ed-mono">Esempio · nomi fittizi</p>
+      </div>
+      <div className="ed-panel">
+        {copy(3)}
+        <div className="ed-panel-top ed-mono">
+          <span>Piano d&apos;azione · questa settimana</span>
+          <span>4 di 4</span>
+        </div>
+        <ul className="ed-kv">
+          {[
+            ["Rispondi alle 6 recensioni senza risposta", true],
+            ["Aggiungi gli orari del sabato alla scheda", true],
+            ["Incolla nel sito i dati strutturati pronti", false],
+            ["Proponi un articolo alla guida della città", false],
+          ].map(([t, d]) => (
+            <li key={t as string}>
+              <span style={{ color: "var(--ink)" }}>
+                <span className={`check ${d ? "is-done" : ""}`} aria-hidden="true">
+                  {d ? "✓" : ""}
+                </span>
+                {t}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="ed-panel-foot ed-mono">Testi e codice pronti da copiare</p>
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   const { hero, steps, pricing } = site;
-  const stack: StackItem[] = steps.items.map((s, i) => ({
-    title: s.title,
-    text: s.text,
-    tone: (["t1", "t4", "t2", "ink"] as const)[i % 4],
-    visual: visuals[i],
-  }));
 
   return (
     <>
-      <section className="sv-hero" aria-labelledby="titolo">
-        <div className="sv-wrap">
-          <p className="sv-kicker">{hero.eyebrow}</p>
-          <h1 id="titolo" className="sv-h1 sv-rise is-now" style={{ maxWidth: "15ch" }}>
-            <TwoTone a={hero.title} b={hero.titleAccent} />
+      <section className="ed-hero" aria-labelledby="titolo">
+        <div className="ed-wrap">
+          <div className="ed-masthead ed-mono">
+            <span>{hero.eyebrow}</span>
+            <span>Visibilità nelle risposte delle AI</span>
+            <span>In italiano · dal 2026</span>
+          </div>
+          <h1 id="titolo" className="ed-h1 ed-pre">
+            <span className="ed-mask ed-line-mask" style={{ display: "block" }}>
+              <span style={{ display: "block" }}>{hero.title}</span>
+            </span>
+            <span className="ed-mask ed-line-mask" style={{ display: "block" }}>
+              <span style={{ display: "block" }}>
+                Fai in modo che risponda <em className="ed-circled">con il tuo nome.<Circle draw /></em>
+              </span>
+            </span>
           </h1>
-          <div className="sv-hero-foot">
+
+          <div className="ed-hero-grid">
             <div>
-              <p className="sv-lead">{hero.subtitle}</p>
-              <ul className="sv-proof">
-                {hero.proof.map((p) => (
+              <p className="ed-lead ed-pre" data-ed-fade="">
+                Facciamo a <strong>ChatGPT, Claude, Gemini e Perplexity</strong> le domande dei tuoi clienti. Ti diciamo se ti nominano,
+                da quali fonti pescano e cosa fare ogni mese per comparire di più.
+              </p>
+              <div className="sv-actions ed-actions ed-pre" data-ed-fade="">
+                <Link href="/demo" className="sv-btn sv-btn--dark sv-btn--lg">
+                  {hero.primaryCta} <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+                <Link href="/contatti" className="sv-btn sv-btn--light sv-btn--lg">
+                  {hero.secondaryCta}
+                </Link>
+              </div>
+              <ul className="ed-proof ed-pre" data-ed-fade="">
+                {hero.proof.map((p, i) => (
                   <li key={p}>
-                    <Check size={16} aria-hidden="true" /> {p}
+                    <span>{String(i + 1).padStart(2, "0")}</span>
+                    <span>{p}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="sv-actions">
-              <Link href="/demo" className="sv-btn sv-btn--dark sv-btn--lg">
-                {hero.primaryCta} <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-              <Link href="/contatti" className="sv-btn sv-btn--light sv-btn--lg">
-                {hero.secondaryCta}
-              </Link>
-            </div>
+            <AnswerDemo />
           </div>
         </div>
-        <Rail tiles={tiles} label="Un controllo d'esempio, dalla domanda del cliente alle azioni" note="Esempi con nomi e dati fittizi." />
       </section>
 
-      <section className="sv-section" aria-labelledby="dati-title">
-        <div className="sv-wrap">
-          <Reveal>
-            <p id="dati-title" className="sv-label" style={{ marginBottom: 32 }}>
-              Perché adesso · dati di terzi
+      <section className="ed-band" aria-labelledby="domande-title">
+        <div className="ed-wrap">
+          <div className="ed-band-head ed-mono">
+            <span id="domande-title">Cosa chiedono i clienti</span>
+            <p>Ogni giorno qualcuno chiede a un assistente AI un consiglio nel tuo settore. Ogni risposta è una vetrina: o ci sei, o c&apos;è un altro.</p>
+          </div>
+        </div>
+        <div aria-hidden="true">
+          <div className="ed-row" data-ed-row="left">
+            {[...domandeA, ...domandeA].map((d, i) => (
+              <span key={i}>{d}</span>
+            ))}
+          </div>
+          <div className="ed-row ed-row--b" data-ed-row="right">
+            {[...domandeB, ...domandeB].map((d, i) => (
+              <span key={i}>{d}</span>
+            ))}
+          </div>
+        </div>
+        <ul className="sr-only">
+          {[...domandeA, ...domandeB].map((d) => (
+            <li key={d}>{d}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="ed-section" aria-labelledby="dati-title">
+        <div className="ed-wrap">
+          <div className="ed-head">
+            <p className="ed-mono">
+              <span>Perché adesso</span>
+              <span>Dati di terzi, con la fonte</span>
             </p>
-          </Reveal>
-          <Facts
-            label="Dati di terzi sulla ricerca con l'AI"
-            items={[
-              {
-                value: "43%",
-                text: "Delle ricerche Google con una risposta AI finisce senza clic, contro il 34% di quelle senza.",
-                source: { label: "Semrush, riportato da HubSpot", url: "https://blog.hubspot.com/marketing/seo-ai-trends" },
-              },
-              {
-                value: "82-84%",
-                text: "Delle citazioni dei modelli linguistici arriva da fonti esterne al brand.",
-                source: { label: "Muck Rack, riportato da Agenda Digitale", url: "https://www.agendadigitale.eu/?p=287379" },
-              },
-              {
-                value: "40-60%",
-                text: "Di variazione mensile delle citazioni sulle piattaforme AI.",
-                source: { label: "Profound, riportato da Trustmary", url: "https://trustmary.com/blog/best-ai-search-visibility-tools/" },
-              },
-            ]}
-          />
+            <h2 id="dati-title" className="ed-h2" data-ed-split="">
+              La ricerca sta cambiando <em>sotto i tuoi piedi</em>
+            </h2>
+          </div>
+          <div className="ed-facts" role="list">
+            {fatti.map((f, i) => (
+              <div key={f.value} className="ed-fact" role="listitem" data-ed-in={i}>
+                <strong data-ed-count="">{f.value}</strong>
+                <p>{f.text}</p>
+                <a href={f.source.url} target="_blank" rel="noopener noreferrer">
+                  [{i + 1}] {f.source.label}
+                </a>
+              </div>
+            ))}
+          </div>
+          <p className="ed-statement" data-ed-words="" style={{ marginTop: "clamp(96px, 12vw, 176px)" }}>
+            Sempre più persone chiedono direttamente all&apos;AI. Se l&apos;AI non conosce la tua attività, o pesca da fonti che parlano dei
+            concorrenti, <em>per quei clienti non esisti.</em>
+          </p>
         </div>
       </section>
 
-      <section className="sv-section--tight" aria-label="Il problema">
-        <div className="sv-wrap">
-          <Reveal>
-            <p className="sv-statement" data-sv-words>
-              <TwoTone
-                a="Sempre più persone chiedono direttamente all'AI."
-                b="Se l'AI non conosce la tua attività, o pesca da fonti che parlano dei concorrenti, per quei clienti non esisti."
-              />
+      <section id="come-funziona" className="ed-steps" aria-labelledby="come-funziona-title">
+        <div className="ed-wrap">
+          <div className="ed-head" style={{ marginBottom: 0 }}>
+            <p className="ed-mono">
+              <span>Come funziona</span>
+              <span>Quattro passi, un minuto per il primo</span>
             </p>
-          </Reveal>
+            <h2 id="come-funziona-title" className="ed-h2" data-ed-split="">
+              {steps.title}
+            </h2>
+            <p>{steps.intro}</p>
+          </div>
+          <div className="ed-steps-track">
+            <div className="ed-steps-sticky">
+              <div className="ed-steps-col">
+              <span className="ed-steps-bar" aria-hidden="true" />
+              <ol className="ed-steps-list">
+                {steps.items.map((s, i) => (
+                  <li key={s.title}>
+                    <span className="n ed-mono">Passo {String(i + 1).padStart(2, "0")}</span>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </li>
+                ))}
+              </ol>
+              </div>
+              <Panels />
+            </div>
+          </div>
+          <div className="sv-actions" style={{ marginTop: 48 }}>
+            <Link href="/demo" className="sv-btn sv-btn--dark sv-btn--lg">
+              {hero.primaryCta} <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="sv-section" aria-labelledby="per-chi">
-        <div className="sv-wrap">
-          <Head
-            id="per-chi"
-            label="Per chi"
-            title="Le AI non pescano dalle stesse fonti per tutti"
-            intro="Per una pizzeria contano recensioni e mappe, per un brand marketplace e video, per un'azienda B2B directory e guide tecniche. Cambiamo domande e azioni in base a chi sei."
-          />
-          <div className="sv-trio">
+      <section className="ed-section" aria-labelledby="per-chi">
+        <div className="ed-wrap">
+          <div className="ed-head">
+            <p className="ed-mono">
+              <span>Per chi</span>
+              <span>Tre profili, fonti diverse</span>
+            </p>
+            <h2 id="per-chi" className="ed-h2" data-ed-split="">
+              Le AI non pescano dalle stesse fonti <em>per tutti</em>
+            </h2>
+            <p>
+              Per una pizzeria contano recensioni e mappe, per un brand marketplace e video, per un&apos;azienda B2B directory e guide tecniche.
+              Cambiamo domande e azioni in base a chi sei.
+            </p>
+          </div>
+          <div className="ed-cols">
             {profili.map((p, i) => (
-              <Reveal key={p.nome} delay={i * 80}>
-                <div className="sv-big-tile" data-tone={p.tone} style={{ height: "100%" }}>
-                  <p className="sv-label" style={{ color: "inherit", opacity: 0.8 }}>
-                    {p.nome}
-                  </p>
-                  <p className="sv-quote">“{p.q}”</p>
-                  <ul className="sv-ticks">
-                    {p.checks.map((c) => (
-                      <li key={c}>
-                        <Check size={16} aria-hidden="true" />
-                        {c}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
+              <article key={p.nome} className="ed-col" data-ed-in={i}>
+                <h3 className="ed-mono" style={{ margin: 0, fontWeight: 500 }}>
+                  {p.nome}
+                </h3>
+                <blockquote>{p.q}</blockquote>
+                <ul>
+                  {p.checks.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="sv-section sv-section--gray" aria-labelledby="indice-title">
-        <div className="sv-wrap sv-split">
-          <Reveal>
-            <p className="sv-label" style={{ marginBottom: 16 }}>
+      <section className="ed-section ed-index" aria-labelledby="indice-title">
+        <div className="ed-wrap ed-index-grid">
+          <div>
+            <p className="ed-mono" style={{ color: "var(--ink-2)", margin: "0 0 20px" }}>
               L&apos;indice · formato di esempio
             </p>
-            <h2 id="indice-title" className="sv-h2">
-              Chi consiglia l&apos;AI, <span className="sv-dim">nella tua città</span>
+            <h2 id="indice-title" className="ed-h2" data-ed-split="">
+              Chi consiglia l&apos;AI, <em>nella tua città</em>
             </h2>
-            <p className="sv-lead" style={{ marginTop: 24 }}>
-              Pubblichiamo indici locali solo con misurazioni vere, datate e con il metodo in vista. Questo è il formato, con nomi e
-              numeri inventati.
+            <p className="ed-lead" style={{ marginTop: 28 }}>
+              Pubblichiamo indici locali solo con misurazioni vere, datate e con il metodo in vista. Questo è il formato, con nomi e numeri
+              inventati.
             </p>
-            <dl className="sv-meta">
+            <dl className="ed-meta">
               <div>
                 <dt>Domanda</dt>
                 <dd>«Qual è una buona pizzeria a Bergamo?»</dd>
@@ -288,145 +402,150 @@ export default function Home() {
                 <dd>fittizi · esempio</dd>
               </div>
             </dl>
-            <Link href="/demo" className="sv-btn sv-btn--dark sv-btn--lg" style={{ marginTop: 32 }}>
+            <Link href="/demo" className="sv-btn sv-btn--dark sv-btn--lg">
               Controlla la tua attività <ArrowRight size={18} aria-hidden="true" />
             </Link>
-          </Reveal>
-          <Reveal delay={100}>
-            <figure className="sv-board" aria-label="Classifica di esempio con nomi fittizi">
-              <figcaption>
-                <span>Le pizzerie di Bergamo più consigliate dall&apos;AI</span>
-                <span className="sv-tag">Esempio</span>
-              </figcaption>
-              <ol>
-                {classifica.map((c, i) => (
-                  <li key={c.nome} className={i === 1 ? "is-you" : ""}>
-                    <span className="sv-board-pos">{i + 1}</span>
-                    <span className="sv-board-name">{c.nome}</span>
-                    <span className="sv-board-count">citata {c.conta}</span>
-                  </li>
-                ))}
-                <li>
-                  <span className="sv-board-pos">?</span>
-                  <span className="sv-board-name">
-                    <Link href="/demo">E la tua attività? Scoprilo in un minuto →</Link>
+          </div>
+          <figure className="ed-paper" aria-label="Classifica di esempio con nomi fittizi" data-ed-depth="" style={{ margin: 0 }}>
+            <figcaption className="ed-mono">
+              <span>Le pizzerie di Bergamo più consigliate dall&apos;AI</span>
+              <span>Esempio</span>
+            </figcaption>
+            <ol>
+              {classifica.map((c, i) => (
+                <li key={c.nome} className={c.tu ? "tu" : ""}>
+                  <span className="pos">{i + 1}</span>
+                  <span className="nome">
+                    {c.tu ? (
+                      <span className="ed-circled">
+                        {c.nome}
+                        <Circle draw />
+                      </span>
+                    ) : (
+                      c.nome
+                    )}
                   </span>
-                  <span />
+                  <span className="conta">{c.conta}</span>
                 </li>
-              </ol>
-              <p className="sv-board-foot">Metodo: stessa domanda, 4 assistenti, 3 ripetizioni ciascuno, ricerca web attiva. Nomi fittizi.</p>
-            </figure>
-          </Reveal>
+              ))}
+              <li className="ask">
+                <span className="pos">?</span>
+                <span>
+                  <Link href="/demo">E la tua attività? Scoprilo in un minuto →</Link>
+                </span>
+              </li>
+            </ol>
+            <p className="ed-paper-foot">Metodo: stessa domanda, 4 assistenti, 3 ripetizioni ciascuno, ricerca web attiva. Nomi fittizi.</p>
+          </figure>
         </div>
       </section>
 
-      <section id="come-funziona" className="sv-section" aria-labelledby="come-funziona-title">
-        <div className="sv-wrap">
-          <Head id="come-funziona-title" label="Come funziona" title={steps.title} intro={steps.intro} />
-          <Stack items={stack} />
-          <Reveal>
-            <div className="sv-actions" style={{ marginTop: 48 }}>
-              <Link href="/demo" className="sv-btn sv-btn--dark sv-btn--lg">
-                {hero.primaryCta} <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="sv-section" style={{ paddingTop: 0 }} aria-labelledby="promessa-title">
-        <div className="sv-wrap">
-          <Reveal>
-            <p className="sv-label" style={{ marginBottom: 24 }}>
-              Il metodo
-            </p>
-            <h2 id="promessa-title" className="sv-statement" style={{ maxWidth: "22ch" }} data-sv-words>
-              <TwoTone a="Non ti promettiamo il primo posto." b="Ti facciamo vedere dove sei, e come salire." />
-            </h2>
-          </Reveal>
-          <ul className="sv-grid sv-grid--4" style={{ marginTop: 64 }}>
+      <section className="ed-section" aria-labelledby="promessa-title">
+        <div className="ed-wrap">
+          <p className="ed-mono" style={{ color: "var(--ink-2)", margin: "0 0 24px" }}>
+            Il metodo
+          </p>
+          <h2 id="promessa-title" className="ed-statement" data-ed-words="" style={{ maxWidth: "20ch" }}>
+            Non ti promettiamo il primo posto. <em>Ti facciamo vedere dove sei, e come salire.</em>
+          </h2>
+          <ul className="ed-method">
             {metodo.map((m, i) => (
-              <li key={m.t}>
-                <Reveal delay={i * 70}>
-                  <h3 className="sv-h4">{m.t}</h3>
-                  <p>{m.d}</p>
-                </Reveal>
+              <li key={m.t} data-ed-in={i}>
+                <span className="ed-mono">§ {i + 1}</span>
+                <h3>{m.t}</h3>
+                <p>{m.d}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section id="prezzi" className="sv-section sv-section--gray" aria-labelledby="prezzi-title">
-        <div className="sv-wrap">
-          <Head id="prezzi-title" label="Prezzi" title={pricing.title} intro={pricing.intro} />
+      <section id="prezzi" className="ed-section" style={{ paddingTop: 0 }} aria-labelledby="prezzi-title">
+        <div className="ed-wrap">
+          <div className="ed-head">
+            <p className="ed-mono">
+              <span>Prezzi</span>
+              <span>IVA esclusa · disdici quando vuoi</span>
+            </p>
+            <h2 id="prezzi-title" className="ed-h2" data-ed-split="">
+              {pricing.title}
+            </h2>
+            <p>{pricing.intro}</p>
+          </div>
           <Plans />
           <p className="sv-small sv-plans-note">{pricing.note}</p>
         </div>
       </section>
 
-      <section id="faq" className="sv-section" aria-labelledby="faq-title">
-        <div className="sv-wrap sv-faq-grid">
-          <Reveal>
-            <p className="sv-label" style={{ marginBottom: 16 }}>Domande</p>
-            <h2 id="faq-title" className="sv-h2">
-              Domande frequenti
+      <section id="faq" className="ed-section" style={{ paddingTop: 0 }} aria-labelledby="faq-title">
+        <div className="ed-wrap sv-faq-grid">
+          <div>
+            <p className="ed-mono" style={{ color: "var(--ink-2)", margin: "0 0 20px" }}>
+              Domande
+            </p>
+            <h2 id="faq-title" className="ed-h2" data-ed-split="">
+              Domande <em>frequenti</em>
             </h2>
-            <p className="sv-lead">
+            <p className="ed-lead" style={{ marginTop: 24 }}>
               Non trovi la risposta? <Link href="/contatti">Scrivici</Link>: rispondiamo noi, non un bot.
             </p>
-          </Reveal>
+          </div>
           <Faq items={site.faq} />
         </div>
       </section>
 
-      <section className="sv-section" style={{ paddingTop: 0 }} aria-labelledby="guide-title">
-        <div className="sv-wrap">
-          <Head id="guide-title" label="Guide" title="Da leggere prima di spendere un euro" intro="Risposte chiare, aggiornate e con le fonti." />
-          <Reveal>
-            <ol className="sv-links">
-              {guides.map((g) => (
-                <li key={g.slug}>
-                  <Link href={`/guide/${g.slug}`}>
-                    <span className="sv-links-title">
-                      {g.title}
-                      <span className="sv-links-desc">{g.description}</span>
-                    </span>
-                    <span className="sv-links-meta">{g.readingMinutes} min di lettura</span>
-                    <span className="sv-arrow" aria-hidden="true">
-                      <ArrowRight size={20} />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
+      <section className="ed-section" style={{ paddingTop: 0 }} aria-labelledby="guide-title">
+        <div className="ed-wrap">
+          <div className="ed-head">
+            <p className="ed-mono">
+              <span>Guide</span>
+              <span>Con le fonti</span>
+            </p>
+            <h2 id="guide-title" className="ed-h2" data-ed-split="">
+              Da leggere prima di spendere <em>un euro</em>
+            </h2>
+            <p>Risposte chiare, aggiornate e con le fonti.</p>
+          </div>
+          <ol className="sv-links">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/guide/${g.slug}`}>
+                  <span className="sv-links-title">
+                    {g.title}
+                    <span className="sv-links-desc">{g.description}</span>
+                  </span>
+                  <span className="sv-links-meta">{g.readingMinutes} min di lettura</span>
+                  <span className="sv-arrow" aria-hidden="true">
+                    <ArrowRight size={20} />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section className="sv-section" style={{ paddingTop: 0 }} aria-labelledby="cta-title">
-        <div className="sv-wrap">
-          <Reveal>
-            <div className="sv-cta sv-cta--solo">
-              <div>
-                <p className="sv-label" style={{ color: "var(--sv-on-ink-muted)", marginBottom: 20 }}>
-                  E tu, ci sei?
-                </p>
-                <h2 id="cta-title" className="sv-h2" style={{ maxWidth: "16ch" }}>
-                  {site.finalCta.title}
-                </h2>
-                <p className="sv-lead">{site.finalCta.text}</p>
-                <div className="sv-actions">
-                  <Link href="/demo" className="sv-btn sv-btn--white sv-btn--lg">
-                    {hero.primaryCta} <ArrowRight size={18} aria-hidden="true" />
-                  </Link>
-                  <Link href="/contatti" className="sv-btn sv-btn--line sv-btn--lg">
-                    Sei un&apos;azienda B2B? Parla con noi
-                  </Link>
-                </div>
-              </div>
+      <section className="ed-close" aria-labelledby="cta-title">
+        <div className="ed-wrap">
+          <p className="ed-mono">E tu, ci sei?</p>
+          <h2 id="cta-title">
+            Scopri cosa dice l&apos;AI di te.{" "}
+            <em className="ed-circled">
+              Poi decidi.
+              <Circle draw />
+            </em>
+          </h2>
+          <div className="ed-close-foot">
+            <p>{site.finalCta.text}</p>
+            <div className="sv-actions ed-actions">
+              <Link href="/demo" className="sv-btn sv-btn--white sv-btn--lg">
+                {hero.primaryCta} <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <Link href="/contatti" className="sv-btn sv-btn--line sv-btn--lg">
+                Sei un&apos;azienda B2B? Parla con noi
+              </Link>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
