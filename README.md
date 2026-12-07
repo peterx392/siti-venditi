@@ -42,4 +42,5 @@ Ogni ordine letto (Inordine) e ogni scheda analizzata (Dichiaro) è una chiamata
 ### Stato al 7 dicembre 2026
 - Progetto Supabase `siti-vendita` (eu-central-1) creato, con le migrazioni 0001 e 0002 già applicate e il bucket `fascicoli`.
 - Su Vercel sono già impostate `SUPABASE_URL`, `SUPABASE_ANON_KEY` e `NEXT_PUBLIC_SITE_URL` nei tre progetti.
-- Da fare a mano: `SUPABASE_SERVICE_ROLE_KEY` e `ANTHROPIC_API_KEY` nei tre progetti, `CRON_SECRET` in Citato, SMTP personalizzato e codice `{{ .Token }}` nel modello email di Supabase Auth, Stripe.
+- `SUPABASE_SERVICE_ROLE_KEY` e `ANTHROPIC_API_KEY` già inserite nei tre progetti (conferma di Pietro, 8/12/2026).
+- Da fare a mano: `CRON_SECRET` in Citato, SMTP personalizzato e codice `{{ .Token }}` nel modello email di Supabase Auth, Stripe.

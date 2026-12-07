@@ -5,7 +5,7 @@ Aggiornato il 7 dicembre 2026 (quarto giro della giornata, 18:10 UTC). Prezzi IV
 ## Dove siamo
 **MRR misurato: 0 €** (Supabase `accounts`: 0 account, 0 abbonamenti al 7/12/2026; Stripe non ancora collegato). Distanza dall'obiettivo: **100.000 €**.
 
-Prerequisiti mancanti per vendere (dal README e dai controlli di oggi): `ANTHROPIC_API_KEY` e `SUPABASE_SERVICE_ROLE_KEY` in produzione, Stripe (chiavi e webhook), Vercel Web Analytics attivo, SMTP e codice `{{ .Token }}` nell'email di accesso di Supabase. Finché mancano, nessun visitatore può diventare abbonato e, senza chiave AI, l'app legge gli ordini con il metodo di riserva (molto meno preciso).
+Prerequisiti mancanti per vendere (aggiornato l'8/12/2026): `ANTHROPIC_API_KEY` e `SUPABASE_SERVICE_ROLE_KEY` risultano già inserite nei tre progetti Vercel (conferma di Pietro, 8/12). Mancano ancora Stripe (chiavi e webhook), Vercel Web Analytics attivo, `CRON_SECRET` in Citato, SMTP e codice `{{ .Token }}` nell'email di accesso di Supabase: finché manca Stripe nessun visitatore può diventare abbonato.
 
 ## Scomposizione dell'obiettivo
 
@@ -96,7 +96,7 @@ Tassi di lavoro (ipotesi, uguali per i tre finché non ci sono dati): visita →
 | 2026-12-07 | E5 Attivazione Citato | piano mai vuoto → azioni fatte | azioni di riserva + nuova Panoramica | % abbonati con un'azione fatta in 14 giorni | in attesa dei primi abbonati |
 
 ## Cosa serve da Pietro (in ordine di effetto)
-1. Inserire in Vercel `ANTHROPIC_API_KEY` e `SUPABASE_SERVICE_ROLE_KEY` nei tre progetti; collegare Stripe (chiavi, webhook, portale clienti).
+1. Collegare Stripe (chiavi, webhook, portale clienti) nei tre progetti. (`ANTHROPIC_API_KEY` e `SUPABASE_SERVICE_ROLE_KEY` già inserite, conferma di Pietro dell'8/12.)
 2. Attivare Web Analytics nei progetti Vercel inordine, dichiaro, citato (Project → Analytics → Enable).
 3. Verificare i siti in Google Search Console e inviare le sitemap.
 4. Rispondere alle email di E2 (inviate il 7/12) e segnare risposte e chiamate nella scheda Pipeline; un solo sollecito dal 14/12.
