@@ -58,6 +58,7 @@ Tassi di lavoro (ipotesi, uguali per i tre finché non ci sono dati): visita →
 - 7/12/2026 · Inordine: guida "Primi passi" e catalogo/ordine d'esempio per arrivare al primo ordine confermato senza preparare un CSV (attivazione). Da misurare quando ci saranno abbonati: tempo tra abbonamento e primo ordine confermato.
 - 7/12/2026 · Inordine: elenchi dei piani sul sito allineati a quello che l'app fa davvero (niente funzioni promesse e assenti).
 - 7/12/2026 · Dichiaro: "Primi passi" in Panoramica, scheda d'esempio, domanda sul marchio in cima al fascicolo, checklist con conteggio (attivazione). Da misurare con i primi abbonati: tempo tra abbonamento e primo fascicolo con una voce "Presente"; quota di articoli con ruolo "Da capire" dopo 7 giorni.
+- 7/12/2026 · Tutti e tre i siti: nuovo design delle home e delle pagine del sito (richiesta di Pietro), stessi testi, prezzi, dati strutturati e moduli. Le misure di E1-E4 vanno lette separando prima e dopo il 7/12 pomeriggio: un cambio di conversione in quei giorni può dipendere dal design e non dall'esperimento.
 
 ## Storico degli esperimenti
 

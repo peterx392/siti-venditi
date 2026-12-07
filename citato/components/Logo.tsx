@@ -8,9 +8,7 @@ export function Logo() {
           fill="#1a1305"
         />
       </svg>
-      <span style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "1.45rem", fontWeight: 400, letterSpacing: "-0.01em" }}>
-        Citato
-      </span>
+      Citato
     </span>
   );
 }

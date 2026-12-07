@@ -18,53 +18,61 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   return (
-    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="container header-inner">
-        <Link href="/" className="brand" aria-label="Torna alla home">
+    <header className={`sv-header ${scrolled || open ? "is-scrolled" : ""}`}>
+      <div className="sv-wrap sv-header-inner">
+        <Link href="/" className="brand" aria-label={`${site.name}, torna alla home`} onClick={() => setOpen(false)}>
           <Logo />
         </Link>
-        <nav className="nav-desktop" aria-label="Navigazione principale">
+        <nav className="sv-nav" aria-label="Navigazione principale">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} className="nav-link">
+            <Link key={n.href} href={n.href}>
               {n.label}
             </Link>
           ))}
         </nav>
-        <div className="header-actions">
-          <Link href="/accedi" className="nav-link nav-desktop-only">
+        <div className="sv-header-actions">
+          <Link href="/accedi" className="sv-text-link">
             Accedi
           </Link>
-          <Link href="/contatti" className="btn btn-ghost btn-sm nav-desktop-only">
-            {site.header.secondary}
-          </Link>
-          <Link href={site.header.ctaHref} className="btn btn-primary btn-sm">
+          <Link href={site.header.ctaHref} className="sv-btn sv-btn--dark sv-btn--sm">
             {site.header.cta}
           </Link>
           <button
             type="button"
-            className="menu-toggle"
+            className="sv-menu-btn"
             aria-label={open ? "Chiudi il menu" : "Apri il menu"}
             aria-expanded={open}
+            aria-controls="menu-mobile"
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X size={20} /> : <Menu size={20} />}
+            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </div>
       </div>
       {open && (
-        <nav className="nav-mobile container" aria-label="Navigazione mobile">
-          {[...nav, { href: "/contatti", label: "Contatti" }, { href: "/accedi", label: "Accedi" }].map((n) => (
-            <Link key={n.href} href={n.href} className="nav-mobile-link" onClick={() => setOpen(false)}>
+        <nav id="menu-mobile" className="sv-sheet" aria-label="Navigazione mobile">
+          {[...nav, { href: "/contatti", label: site.header.secondary }, { href: "/accedi", label: "Accedi" }].map((n) => (
+            <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>
               {n.label}
             </Link>
           ))}
+          <Link href={site.header.ctaHref} className="sv-btn sv-btn--dark sv-btn--lg" onClick={() => setOpen(false)}>
+            {site.header.cta}
+          </Link>
         </nav>
       )}
     </header>

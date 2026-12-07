@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/Reveal";
+import { Head } from "@/components/Sv";
 import { RoleQuiz } from "./RoleQuiz";
 
 const deadlines = [
@@ -16,38 +17,52 @@ const deadlines = [
 
 export function Extra() {
   return (
-    <section id="scadenze" className="section" aria-labelledby="scadenze-title">
-      <div className="container extra-grid">
-        <Reveal>
-          <p className="eyebrow">Le date che contano</p>
-          <h2 id="scadenze-title" className="h2">Il PPWR non è una scadenza sola</h2>
-          <p className="muted">
-            Gli obblighi arrivano a scaglioni. Dichiaro tiene traccia delle date e ti avvisa quando una novità riguarda i tuoi
-            articoli. Date verificate al 6 dicembre 2026 sulle fonti ufficiali e di settore citate nelle guide.
-          </p>
-          <ol className="timeline">
-            {deadlines.map((d) => (
-              <li key={d.date} className={d.now ? "is-now" : ""}>
-                <span className="timeline-date">{d.date}</span>
-                <p>{d.text}</p>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
-        <Reveal delay={100}>
-          <div className="card" id="quiz">
-            <p className="eyebrow">Test in 30 secondi</p>
-            <h3 className="h2" style={{ fontSize: "var(--text-xl)" }}>
-              Sei &quot;fabbricante&quot; per il PPWR?
-            </h3>
-            <p className="muted small">
-              Tre domande per capire, in prima approssimazione, se gli obblighi principali sono tuoi. Non sostituisce una verifica
-              professionale.
-            </p>
-            <RoleQuiz />
-          </div>
-        </Reveal>
-      </div>
-    </section>
+    <>
+      <section id="scadenze" className="sv-section" aria-labelledby="scadenze-title">
+        <div className="sv-wrap">
+          <Head
+            id="scadenze-title"
+            label="Le date che contano"
+            title="Il PPWR non è una scadenza sola"
+            intro="Gli obblighi arrivano a scaglioni. Dichiaro tiene traccia delle date e ti avvisa quando una novità riguarda i tuoi articoli. Date verificate al 6 dicembre 2026."
+          />
+          <Reveal>
+            <ol className="sv-rows sv-rows--dates">
+              {deadlines.map((d) => (
+                <li key={d.date} className={d.now ? "is-now" : ""}>
+                  <span className="sv-rows-date">{d.date}</span>
+                  <p className="sv-rows-text">{d.text}</p>
+                  <span className="sv-rows-meta">{d.now ? <span className="sv-tag sv-tag--accent">In applicazione</span> : null}</span>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="sv-section" style={{ paddingTop: 0 }} aria-labelledby="quiz-title">
+        <div className="sv-wrap">
+          <Reveal>
+            <div className="sv-quiz" id="quiz">
+              <div>
+                <p className="sv-label" style={{ marginBottom: 16 }}>
+                  Test in 30 secondi
+                </p>
+                <h2 id="quiz-title" className="sv-h2">
+                  Sei &quot;fabbricante&quot; per il PPWR?
+                </h2>
+                <p className="sv-lead" style={{ marginTop: 24 }}>
+                  Tre domande per capire, in prima approssimazione, se gli obblighi principali sono tuoi. Non sostituisce una verifica
+                  professionale.
+                </p>
+              </div>
+              <div className="sv-quiz-box">
+                <RoleQuiz />
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </>
   );
 }
