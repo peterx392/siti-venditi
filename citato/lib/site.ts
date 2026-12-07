@@ -82,7 +82,7 @@ export const site: SiteConfig = {
         price: "79 €",
         period: "/mese",
         description: "Per e-commerce e marchi consumer che competono a livello nazionale.",
-        features: ["40 domande monitorate", "Fino a 4 assistenti AI", "Concorrenti e fonti citate", "Controllo tecnico del sito"],
+        features: ["40 domande monitorate", "Assistenti AI con ricerca web", "Concorrenti e fonti citate", "Controllo tecnico del sito"],
         cta: "Attiva Brand",
         checkoutEnv: "NEXT_PUBLIC_CHECKOUT_BRAND",
       },
@@ -91,7 +91,7 @@ export const site: SiteConfig = {
         price: "199 €",
         period: "/mese",
         description: "Per aziende B2B, distributori e servizi professionali con cicli di vendita lunghi.",
-        features: ["100 domande monitorate", "Fino a 4 assistenti AI", "Analisi delle fonti di settore", "Report stampabile per la direzione"],
+        features: ["100 domande monitorate", "Assistenti AI con ricerca web", "Analisi delle fonti di settore", "Report stampabile per la direzione"],
         cta: "Parliamone",
         checkoutEnv: "NEXT_PUBLIC_CHECKOUT_B2B",
       },
@@ -132,7 +132,7 @@ export const site: SiteConfig = {
     intro:
       "Inserisci la tua attività: poniamo a Claude, con ricerca web, alcune domande tipiche dei tuoi clienti e controlliamo se il tuo sito è pronto per essere letto dalle AI. In circa un minuto.",
     disclaimer:
-      "L'audit gratuito usa Claude (Anthropic) via API con ricerca web; il monitoraggio completo include anche ChatGPT, Gemini e Perplexity. Le risposte delle AI variano a ogni esecuzione e possono differire da quelle delle app: usa il risultato come indicazione, non come verdetto.",
+      "L'audit gratuito usa Claude (Anthropic) via API con ricerca web; nell'abbonamento misuriamo tutti gli assistenti AI attivi sul servizio, indicati in ogni report. Le risposte delle AI variano a ogni esecuzione e possono differire da quelle delle app: usa il risultato come indicazione, non come verdetto.",
   },
   contact: {
     title: "Parliamo della tua visibilità",

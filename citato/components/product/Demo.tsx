@@ -9,7 +9,7 @@ type Result = {
   brand: string;
   host: string;
   score: number;
-  techScore: number;
+  techScore: number | null;
   breakdown: { label: string; weight: number; value: number }[];
   checks: { id: string; label: string; ok: boolean; detail: string }[];
   answers: {
@@ -71,13 +71,14 @@ function Ring({ value, label }: { value: number; label: string }) {
 }
 
 function highlight(text: string, needles: string[]): ReactNode[] {
-  if (!needles.length) return [text];
+  if (!needles.length) return [text.replace(/\*\*(.+?)\*\*/g, "$1")];
   const out: ReactNode[] = [];
   const lines = text.split("\n");
   lines.forEach((line, i) => {
     const norm = line.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
     const hit = needles.some((n) => norm.replace(/[^a-z0-9]+/g, " ").includes(n));
-    out.push(hit ? <mark key={i}>{line}</mark> : <span key={i}>{line}</span>);
+    const clean = line.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/, "");
+    out.push(hit ? <mark key={i}>{clean}</mark> : <span key={i}>{clean}</span>);
     if (i < lines.length - 1) out.push("\n");
   });
   return out;
@@ -149,7 +150,7 @@ export function Demo() {
           </label>
           <label className="field">
             <span>Sito web</span>
-            <input name="website" required placeholder="www.tuosito.it" inputMode="url" />
+            <input name="website" placeholder="www.tuosito.it (se ce l'hai)" inputMode="url" />
           </label>
           <div className="field-row">
             <label className="field">
@@ -290,6 +291,7 @@ export function Demo() {
               </div>
             )}
 
+            {result.techScore !== null && (
             <div className="result-block">
               <h3>Prontezza tecnica del sito · {result.techScore}/100</h3>
               <ul className="check-list">
@@ -305,6 +307,7 @@ export function Demo() {
                 ))}
               </ul>
             </div>
+            )}
 
             {result.actions.length > 0 && (
               <div className="result-block">
@@ -323,7 +326,7 @@ export function Demo() {
             )}
 
             <div className="actions-row">
-              <Link href="/contatti" className="btn btn-primary btn-sm">
+              <Link href="/abbonati?piano=locale" className="btn btn-primary btn-sm">
                 Attiva il monitoraggio mensile <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <Link href="/guide/comparire-risposte-chatgpt-claude-guida-geo" className="btn btn-secondary btn-sm">

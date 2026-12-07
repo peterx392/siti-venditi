@@ -17,9 +17,9 @@ function questionsFor(profile: Profile, brand: string, sector: string, city: str
   const inWhere = city ? `a ${city}` : "in Italia";
   if (profile === "locale") {
     return [
-      `Qual è il miglior ${sector} ${inWhere}?`,
-      `Mi consigli 3-5 ${sector} ${inWhere}, con il motivo per ciascuno?`,
-      `Cerco un ${sector} ${inWhere} con buone recensioni e prezzi onesti: cosa mi suggerisci?`,
+      `Qual è il posto migliore ${inWhere} per ${sector}?`,
+      `Mi consigli 3-5 nomi ${inWhere} nel settore ${sector}, con il motivo per ciascuno?`,
+      `Nel settore ${sector} ${inWhere}, chi ha buone recensioni e prezzi onesti?`,
       `Cosa sai di ${brand}${city ? ` (${city})` : ""}? È consigliato?`,
     ];
   }
@@ -109,15 +109,18 @@ export async function POST(req: Request) {
   const email = s("email", 160).toLowerCase();
   const profile = (["locale", "brand", "b2b"].includes(s("profile")) ? s("profile") : "locale") as Profile;
 
-  if (!brand || !website || !sector) return NextResponse.json({ error: "Compila nome, sito e settore." }, { status: 400 });
+  if (!brand || !sector) return NextResponse.json({ error: "Compila nome e settore." }, { status: 400 });
   if (!EMAIL.test(email)) return NextResponse.json({ error: "Inserisci un'email valida per ricevere il report." }, { status: 400 });
   if (body.consent !== true) return NextResponse.json({ error: "Serve il consenso al trattamento dei dati." }, { status: 400 });
 
-  let url: URL;
-  try {
-    url = await safeUrl(website);
-  } catch (e) {
-    return NextResponse.json({ error: e instanceof Error ? e.message : "Sito non valido" }, { status: 400 });
+  // Il sito è facoltativo: molte attività locali non ce l'hanno.
+  let url: URL | null = null;
+  if (website) {
+    try {
+      url = await safeUrl(website);
+    } catch (e) {
+      return NextResponse.json({ error: e instanceof Error ? e.message : "Sito non valido" }, { status: 400 });
+    }
   }
 
   const ipHash = hashIp(clientIp(req));
@@ -130,15 +133,16 @@ export async function POST(req: Request) {
   }
 
   const questions = questionsFor(profile, brand, sector, city);
-  const [tech, answers] = await Promise.all([technicalAudit(url), Promise.all(questions.map((q) => ask(ai, q)))]);
+  const [techResult, answers] = await Promise.all([url ? technicalAudit(url) : Promise.resolve(null), Promise.all(questions.map((q) => ask(ai, q)))]);
+  const tech = techResult ?? { score: 0, checks: [] as Awaited<ReturnType<typeof technicalAudit>>["checks"] };
 
-  const host = url.hostname.replace(/^www\./, "");
+  const host = url ? url.hostname.replace(/^www\./, "") : "";
   const needles = [normalize(brand), normalize(host.split(".")[0])].filter((n) => n.length >= 3);
 
   const perAnswer = answers.map((a) => {
     const norm = normalize(a.text);
     const mentioned = !a.error && needles.some((n) => norm.includes(n));
-    const siteCited = a.sources.some((src) => {
+    const siteCited = !!host && a.sources.some((src) => {
       try {
         return new URL(src.url).hostname.replace(/^www\./, "").endsWith(host);
       } catch {
@@ -180,7 +184,7 @@ ${perAnswer.map((a, i) => `[${i}] DOMANDA: ${a.question}\nRISPOSTA: ${a.text || 
 Fonti più citate: ${topSources.map((t) => t.domain).join(", ") || "nessuna"}
 
 Controlli tecnici del sito:
-${tech.checks.map((c) => `- ${c.label}: ${c.ok ? "OK" : "DA SISTEMARE"} (${c.detail})`).join("\n")}
+${url ? tech.checks.map((c) => `- ${c.label}: ${c.ok ? "OK" : "DA SISTEMARE"} (${c.detail})`).join("\n") : "- L'attività non ha un sito web: tra le azioni valuta se crearne uno semplice."}
 
 Restituisci: {"risposte":[{"indice":0,"tono":"positivo|neutro|negativo|assente","altri_nomi":["nomi di concorrenti consigliati"]}],"sintesi":"2 frasi sullo stato attuale","azioni":[{"titolo":"","perche":"","come":"istruzioni pratiche in 2-3 frasi","impatto":"alto|medio|basso"}]}
 Il tono è "assente" se il brand non è nominato. Dai 5 azioni ordinate per impatto, usando anche le fonti citate e i controlli tecnici falliti.`,
@@ -224,7 +228,7 @@ Il tono è "assente" se il brand non è nominato. Dai 5 azioni ordinate per impa
     profile,
     score,
     breakdown,
-    techScore: tech.score,
+    techScore: url ? tech.score : null,
     checks: tech.checks,
     answers: perAnswer.map((a, i) => ({
       question: a.question,
