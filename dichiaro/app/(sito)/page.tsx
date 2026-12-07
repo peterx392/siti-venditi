@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/LeadForm";
 import { Plans } from "@/components/Plans";
 import { Reveal } from "@/components/Reveal";
-import { Facts, Head, Rail, Stack, type StackItem, type TileData } from "@/components/Sv";
+import { Facts, Head, Rail, Stack, TwoTone, type StackItem, type TileData } from "@/components/Sv";
 import { Extra } from "@/components/product/Extra";
 import { guides } from "@/lib/guides";
 import { faqSchema, softwareSchema } from "@/lib/schema";
@@ -164,36 +164,30 @@ export default function Home() {
     <>
       <section className="sv-hero" aria-labelledby="titolo">
         <div className="sv-wrap">
-          <Reveal>
-            <p className="sv-kicker">{hero.eyebrow}</p>
-          </Reveal>
-          <Reveal delay={60}>
-            <h1 id="titolo" className="sv-h1" style={{ maxWidth: "15ch" }}>
-              {hero.title} <span className="sv-dim">{hero.titleAccent}</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="sv-hero-foot">
-              <div>
-                <p className="sv-lead">{hero.subtitle}</p>
-                <ul className="sv-proof">
-                  {hero.proof.map((p) => (
-                    <li key={p}>
-                      <Check size={16} aria-hidden="true" /> {p}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="sv-actions">
-                <Link href="/demo" className="sv-btn sv-btn--dark sv-btn--lg">
-                  {hero.primaryCta} <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-                <Link href="/contatti" className="sv-btn sv-btn--light sv-btn--lg">
-                  {hero.secondaryCta}
-                </Link>
-              </div>
+          <p className="sv-kicker">{hero.eyebrow}</p>
+          <h1 id="titolo" className="sv-h1 sv-rise is-now" style={{ maxWidth: "15ch" }}>
+            <TwoTone a={hero.title} b={hero.titleAccent} />
+          </h1>
+          <div className="sv-hero-foot">
+            <div>
+              <p className="sv-lead">{hero.subtitle}</p>
+              <ul className="sv-proof">
+                {hero.proof.map((p) => (
+                  <li key={p}>
+                    <Check size={16} aria-hidden="true" /> {p}
+                  </li>
+                ))}
+              </ul>
             </div>
-          </Reveal>
+            <div className="sv-actions">
+              <Link href="/demo" className="sv-btn sv-btn--dark sv-btn--lg">
+                {hero.primaryCta} <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <Link href="/contatti" className="sv-btn sv-btn--light sv-btn--lg">
+                {hero.secondaryCta}
+              </Link>
+            </div>
+          </div>
         </div>
         <Rail tiles={tiles} label="Un articolo d'esempio, dalla scheda del fornitore al link per il cliente" note="Esempi con nomi e dati fittizi." />
       </section>
@@ -208,6 +202,17 @@ export default function Home() {
               { value: "Chi marchia", text: "È fabbricante: se un cliente fa stampare il suo logo sull'imballaggio, gli obblighi principali sono suoi. Reg. (UE) 2025/40, art. 3." },
             ]}
           />
+        </div>
+      </section>
+
+      <section className="sv-section--tight" style={{ paddingTop: 0 }} aria-label="Il problema">
+        <div className="sv-wrap">
+          <p className="sv-statement" data-sv-words>
+            <TwoTone
+              a="Dal 12 agosto 2026 servono documenti, non promesse."
+              b="Per un distributore con centinaia di articoli e decine di fornitori, il difficile è tenere tutto in ordine."
+            />
+          </p>
         </div>
       </section>
 

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { Motion } from "@/components/Motion";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 import "../site.css";
@@ -15,6 +16,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <Header />
       <main id="contenuto">{children}</main>
       <Footer />
+      <Motion />
       <JsonLd data={organizationSchema()} />
       <JsonLd data={websiteSchema()} />
     </div>

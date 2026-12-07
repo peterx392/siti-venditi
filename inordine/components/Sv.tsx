@@ -1,6 +1,43 @@
 import type { ReactNode } from "react";
 import { Reveal } from "./Reveal";
 
+/** Divide un testo in parole (per l'entrata parola per parola e per l'accensione allo scorrimento). */
+export function Words({ text, from = 0 }: { text: string; from?: number }) {
+  let i = from;
+  return (
+    <>
+      {text.split(/(\s+)/).map((part, k) =>
+        /^\s*$/.test(part) ? (
+          part
+        ) : (
+          <span key={k} className="w" style={{ ["--wi" as string]: i++ }}>
+            <span>{part}</span>
+          </span>
+        )
+      )}
+    </>
+  );
+}
+
+export const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
+
+/** Titolo in due toni (nero + grigio) diviso in parole. */
+export function TwoTone({ a, b }: { a: string; b?: string }) {
+  return (
+    <>
+      <Words text={a} />
+      {b ? (
+        <>
+          {" "}
+          <span className="sv-dim">
+            <Words text={b} from={countWords(a)} />
+          </span>
+        </>
+      ) : null}
+    </>
+  );
+}
+
 export type Tone = "t1" | "t2" | "t3" | "t4" | "ink" | "gray";
 
 export type TileData = { tone: Tone; label: string; title: string; body: ReactNode };
@@ -49,8 +86,8 @@ export function Head({ id, label, title, intro, solo }: { id: string; label?: st
     <Reveal>
       <div className={`sv-head ${solo ? "sv-head--solo" : ""}`}>
         {label ? <p className="sv-label">{label}</p> : null}
-        <h2 id={id} className="sv-h2">
-          {title}
+        <h2 id={id} className={`sv-h2 ${typeof title === "string" ? "sv-rise" : ""}`}>
+          {typeof title === "string" ? <Words text={title} /> : title}
         </h2>
         {intro ? <p className="sv-lead">{intro}</p> : null}
       </div>
@@ -65,7 +102,7 @@ export function Stack({ items }: { items: StackItem[] }) {
   return (
     <ol className="sv-stack">
       {items.map((s, i) => (
-        <li key={s.title} className="sv-card" data-tone={s.tone} style={{ ["--i" as string]: i }}>
+        <li key={s.title} className="sv-card" data-tone={s.tone} data-sv-inview style={{ ["--i" as string]: i }}>
           <div>
             <span className="sv-card-n">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="sv-h3">{s.title}</h3>
@@ -86,7 +123,12 @@ export function Facts({ items, label }: { items: Fact[]; label: string }) {
       {items.map((f, i) => (
         <Reveal key={f.value} delay={i * 80}>
           <div className="sv-fact" role="listitem">
-            <span className="sv-num">{f.value}</span>
+            <span className="sv-num">
+              <span aria-hidden="true" data-sv-count>
+                {f.value}
+              </span>
+              <span className="sv-sr">{f.value}</span>
+            </span>
             <p>{f.text}</p>
             {f.source ? (
               <a href={f.source.url} target="_blank" rel="noopener noreferrer">

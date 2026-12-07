@@ -2155,3 +2155,455 @@ a.sv-big-tile:hover .sv-arrow {
 .sv-rows--dates .sv-rows-meta {
   justify-self: end;
 }
+
+/* ==========================================================================
+   Movimento (dicembre 2026, 2° giro)
+   Una firma sola, ripetuta con coerenza: le parole salgono da una maschera.
+   Tutto parte solo con JS attivo (.js dallo script in testa, .sv-motion dal componente Motion)
+   e si spegne con prefers-reduced-motion.
+   ========================================================================== */
+
+.sv-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Parole che salgono (titoli) ---------- */
+
+.sv-rise .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  padding-right: 0.02em;
+}
+
+.sv-rise .w > span {
+  display: inline-block;
+}
+
+.js .sv-rise .w > span {
+  transform: translate3d(0, 108%, 0);
+}
+
+.js .sv-rise.is-now .w > span,
+.js .reveal.is-visible .sv-rise .w > span {
+  animation: sv-rise 1100ms var(--sv-ease) forwards;
+  animation-delay: calc(var(--wi, 0) * 42ms + 80ms);
+}
+
+.js .sv-rise.is-now .w > span {
+  animation-delay: calc(var(--wi, 0) * 55ms + 120ms);
+}
+
+@keyframes sv-rise {
+  to {
+    transform: none;
+  }
+}
+
+/* Il blocco dei titoli non scivola: entra la sola dissolvenza, le parole fanno il resto. */
+.js .sv .reveal:has(.sv-rise) {
+  transform: none;
+}
+
+/* ---------- Hero: ordine d'ingresso ---------- */
+
+.js .sv-hero .sv-kicker {
+  animation: sv-in 900ms var(--sv-ease) both;
+}
+
+.js .sv-hero .sv-hero-foot {
+  animation: sv-in 1000ms var(--sv-ease) 520ms both;
+}
+
+.js .sv-rail {
+  animation: sv-rail-in 1400ms var(--sv-ease) 700ms both;
+}
+
+@keyframes sv-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+}
+
+@keyframes sv-rail-in {
+  from {
+    opacity: 0;
+    transform: translate3d(160px, 0, 0);
+  }
+}
+
+/* Punto del kicker: un battito lento, come una spia accesa. */
+.sv-kicker::before {
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  animation: sv-ping 2.4s var(--sv-ease) infinite;
+}
+
+@keyframes sv-ping {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+}
+
+/* ---------- Tessere del nastro ---------- */
+
+.sv-tile {
+  transition: transform 700ms var(--sv-ease), box-shadow 700ms var(--sv-ease);
+}
+
+.sv-tile:hover {
+  transform: translate3d(0, -10px, 0) rotate(-1deg);
+  box-shadow: 0 30px 60px -30px rgb(20 20 24 / 0.35);
+}
+
+.sv-tile .sv-mini {
+  transition: transform 700ms var(--sv-ease);
+}
+
+.sv-tile:hover .sv-mini {
+  transform: translate3d(0, -4px, 0) scale(1.03);
+}
+
+/* Bordi sfumati del nastro: le tessere entrano ed escono dal bianco. */
+.sv-rail {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+
+/* ---------- Testo che si accende allo scorrimento ---------- */
+
+.sv-motion [data-sv-words] .w {
+  color: #c9cacd;
+  transition: color 380ms var(--sv-ease);
+}
+
+.sv-motion [data-sv-words] .w.on {
+  color: var(--fg);
+}
+
+.sv-motion [data-sv-words] .sv-dim .w.on {
+  color: var(--sv-dim);
+}
+
+/* ---------- Numeri e filetti che si disegnano ---------- */
+
+.sv-num [data-sv-count] {
+  font-variant-numeric: tabular-nums;
+}
+
+.sv-fact {
+  position: relative;
+  border-top-color: transparent;
+}
+
+.sv-fact::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rule-strong);
+  transform-origin: left;
+  transition: transform 1400ms var(--sv-ease) 120ms;
+}
+
+.js .sv .reveal:not(.is-visible) .sv-fact::before {
+  transform: scaleX(0);
+}
+
+@supports selector(:has(*)) {
+  .js .sv-grid > li,
+  .js .sv-links li,
+  .js .sv-rows > li {
+    position: relative;
+    border-top-color: transparent;
+  }
+
+  .js .sv-grid > li::before,
+  .js .sv-links li::before,
+  .js .sv-rows > li::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--rule-strong);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1300ms var(--sv-ease);
+  }
+
+  .js .sv-grid > li:has(.is-visible)::before,
+  .js .reveal.is-visible .sv-links li::before,
+  .js .reveal.is-visible .sv-rows > li::before {
+    transform: scaleX(1);
+  }
+
+  .js .reveal.is-visible .sv-links li:nth-child(2)::before,
+  .js .reveal.is-visible .sv-rows > li:nth-child(2)::before {
+    transition-delay: 90ms;
+  }
+
+  .js .reveal.is-visible .sv-links li:nth-child(3)::before,
+  .js .reveal.is-visible .sv-rows > li:nth-child(3)::before {
+    transition-delay: 180ms;
+  }
+
+  .js .reveal.is-visible .sv-links li:nth-child(4)::before,
+  .js .reveal.is-visible .sv-rows > li:nth-child(4)::before {
+    transition-delay: 270ms;
+  }
+
+  .js .reveal.is-visible .sv-links li:nth-child(n + 5)::before,
+  .js .reveal.is-visible .sv-rows > li:nth-child(n + 5)::before {
+    transition-delay: 360ms;
+  }
+}
+
+/* ---------- Carte impilate: arretrano quando arriva la successiva ---------- */
+
+@media (min-width: 761px) {
+  .sv-motion .sv-card {
+    transform: scale(calc(1 - var(--p, 0) * 0.06));
+    transform-origin: 50% 0;
+    will-change: transform;
+  }
+
+  .sv-motion .sv-card > * {
+    opacity: calc(1 - var(--p, 0) * 0.55);
+  }
+}
+
+/* Dentro la carta, l'interfaccia si compila riga per riga quando entra in vista. */
+.sv-motion .sv-card .sv-card-visual .sv-mini {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0) scale(0.97);
+  transition: opacity 900ms var(--sv-ease), transform 1100ms var(--sv-ease);
+}
+
+.sv-motion .sv-card .sv-mini-row,
+.sv-motion .sv-card .sv-mini > p {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 600ms var(--sv-ease), transform 700ms var(--sv-ease);
+}
+
+.sv-motion .sv-card.is-in .sv-card-visual .sv-mini,
+.sv-motion .sv-card.is-in .sv-mini-row,
+.sv-motion .sv-card.is-in .sv-mini > p {
+  opacity: 1;
+  transform: none;
+}
+
+.sv-motion .sv-card.is-in .sv-mini > :nth-child(1) { transition-delay: 300ms; }
+.sv-motion .sv-card.is-in .sv-mini > :nth-child(2) { transition-delay: 420ms; }
+.sv-motion .sv-card.is-in .sv-mini > :nth-child(3) { transition-delay: 540ms; }
+.sv-motion .sv-card.is-in .sv-mini > :nth-child(4) { transition-delay: 660ms; }
+.sv-motion .sv-card.is-in .sv-mini > :nth-child(5) { transition-delay: 780ms; }
+.sv-motion .sv-card.is-in .sv-mini > :nth-child(6) { transition-delay: 900ms; }
+
+.sv-motion .sv-card .sv-tag {
+  transform: scale(0.6);
+  opacity: 0;
+  transition: transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 300ms linear;
+}
+
+.sv-motion .sv-card.is-in .sv-tag {
+  transform: none;
+  opacity: 1;
+  transition-delay: 1000ms;
+}
+
+/* ---------- Superfici che rispondono ---------- */
+
+.sv-plan,
+.sv-scope,
+.sv-big-tile {
+  transition: transform 600ms var(--sv-ease), box-shadow 600ms var(--sv-ease);
+}
+
+.sv-plan:hover,
+.sv-big-tile:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: 0 40px 80px -40px rgb(20 20 24 / 0.35);
+}
+
+.sv-grid-icon {
+  transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 300ms var(--sv-ease), color 300ms var(--sv-ease);
+}
+
+.sv-grid li:hover .sv-grid-icon {
+  transform: rotate(-8deg) scale(1.08);
+  background: var(--sv-ink);
+  color: #fff;
+}
+
+/* Bottone scuro: la luce passa sopra al passaggio del mouse. */
+.sv-btn--dark,
+.sv .btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sv-btn--dark::after,
+.sv .btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.16) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 800ms var(--sv-ease);
+}
+
+.sv-btn--dark:hover::after,
+.sv .btn-primary:hover::after {
+  transform: translateX(120%);
+}
+
+/* Blocchi scuri: un alone che segue il puntatore. */
+.sv-cta,
+.sv-board {
+  background-image: radial-gradient(520px circle at var(--mx, 70%) var(--my, 0%), rgb(255 255 255 / 0.09), transparent 60%);
+}
+
+/* Link delle guide: la riga si sposta, la freccia si riempie. */
+.sv-links-title {
+  transition: transform 500ms var(--sv-ease);
+}
+
+.sv-links a:hover .sv-links-title {
+  transform: translateX(8px);
+}
+
+/* FAQ: apertura morbida dove il browser lo permette. */
+.sv {
+  interpolate-size: allow-keywords;
+}
+
+@supports selector(::details-content) {
+  .sv .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 500ms var(--sv-ease), content-visibility 500ms allow-discrete;
+  }
+
+  .sv .faq-item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+.sv .faq-chevron {
+  transition: transform 500ms var(--sv-ease), background-color 300ms var(--sv-ease), color 300ms var(--sv-ease);
+}
+
+.sv .faq-item summary:hover .faq-chevron {
+  background: var(--sv-ink);
+  color: #fff;
+}
+
+/* Header: si nasconde mentre scendi, torna appena risali. */
+.sv-header {
+  transition: box-shadow 240ms var(--sv-ease), transform 500ms var(--sv-ease);
+}
+
+.sv-header.is-hidden {
+  transform: translate3d(0, -100%, 0);
+}
+
+/* ---------- Footer: il nome sale lettera per lettera ---------- */
+
+.sv-wordmark span {
+  color: inherit;
+}
+
+.sv-wordmark .sv-wordmark-dot {
+  color: var(--accent);
+}
+
+.sv-wordmark {
+  overflow: hidden;
+  padding-top: 0.12em;
+  margin-top: calc(clamp(64px, 8vw, 120px) - 0.12em);
+}
+
+.sv-wordmark .l {
+  display: inline-block;
+}
+
+.sv-motion .sv-wordmark .l {
+  transform: translate3d(0, 105%, 0);
+  transition: transform 1200ms var(--sv-ease);
+  transition-delay: calc(var(--li, 0) * 55ms);
+}
+
+.sv-motion .sv-wordmark.is-in .l {
+  transform: none;
+}
+
+/* ---------- Movimento ridotto: tutto fermo e leggibile ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .js .sv-rise .w > span,
+  .sv-motion .sv-wordmark .l,
+  .sv-motion .sv-card .sv-card-visual .sv-mini,
+  .sv-motion .sv-card .sv-mini-row,
+  .sv-motion .sv-card .sv-mini > p,
+  .sv-motion .sv-card .sv-tag {
+    transform: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js .sv-hero .sv-kicker,
+  .js .sv-hero .sv-hero-foot,
+  .js .sv-rail,
+  .sv-kicker::before {
+    animation: none;
+  }
+
+  .sv-motion [data-sv-words] .w {
+    color: inherit;
+  }
+
+  .sv-motion .sv-card {
+    transform: none;
+  }
+
+  .sv-motion .sv-card > * {
+    opacity: 1;
+  }
+
+  .sv-tile:hover,
+  .sv-plan:hover,
+  .sv-big-tile:hover {
+    transform: none;
+  }
+
+  .sv-header.is-hidden {
+    transform: none;
+  }
+}
+
+/* Le entrate laterali non devono mai creare scorrimento orizzontale (clip non rompe gli elementi sticky). */
+.sv {
+  overflow-x: clip;
+}

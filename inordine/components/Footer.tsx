@@ -50,9 +50,15 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <p className="sv-wordmark" aria-hidden="true">
-          {site.name}
-          <span>.</span>
+        <p className="sv-wordmark" aria-hidden="true" data-sv-inview>
+          {[...site.name].map((ch, i) => (
+            <span key={i} className="l" style={{ ["--li" as string]: i }}>
+              {ch}
+            </span>
+          ))}
+          <span className="l sv-wordmark-dot" style={{ ["--li" as string]: site.name.length }}>
+            .
+          </span>
         </p>
         <div className="sv-footer-bottom">
           <span>

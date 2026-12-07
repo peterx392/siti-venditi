@@ -15,10 +15,20 @@ const nav = [
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      // Scendendo oltre la prima schermata l'header si toglie di mezzo; risalendo torna subito.
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 480);
+        last = y;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -32,7 +42,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className={`sv-header ${scrolled || open ? "is-scrolled" : ""}`}>
+    <header className={`sv-header ${scrolled || open ? "is-scrolled" : ""} ${hidden && !open ? "is-hidden" : ""}`}>
       <div className="sv-wrap sv-header-inner">
         <Link href="/" className="brand" aria-label={`${site.name}, torna alla home`} onClick={() => setOpen(false)}>
           <Logo />

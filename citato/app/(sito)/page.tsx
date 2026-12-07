@@ -4,7 +4,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { Plans } from "@/components/Plans";
 import { Reveal } from "@/components/Reveal";
-import { Facts, Head, Rail, Stack, type StackItem, type TileData } from "@/components/Sv";
+import { Facts, Head, Rail, Stack, TwoTone, type StackItem, type TileData } from "@/components/Sv";
 import { guides } from "@/lib/guides";
 import { faqSchema, softwareSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
@@ -155,36 +155,30 @@ export default function Home() {
     <>
       <section className="sv-hero" aria-labelledby="titolo">
         <div className="sv-wrap">
-          <Reveal>
-            <p className="sv-kicker">{hero.eyebrow}</p>
-          </Reveal>
-          <Reveal delay={60}>
-            <h1 id="titolo" className="sv-h1" style={{ maxWidth: "15ch" }}>
-              {hero.title} <span className="sv-dim">{hero.titleAccent}</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="sv-hero-foot">
-              <div>
-                <p className="sv-lead">{hero.subtitle}</p>
-                <ul className="sv-proof">
-                  {hero.proof.map((p) => (
-                    <li key={p}>
-                      <Check size={16} aria-hidden="true" /> {p}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="sv-actions">
-                <Link href="/demo" className="sv-btn sv-btn--dark sv-btn--lg">
-                  {hero.primaryCta} <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-                <Link href="/contatti" className="sv-btn sv-btn--light sv-btn--lg">
-                  {hero.secondaryCta}
-                </Link>
-              </div>
+          <p className="sv-kicker">{hero.eyebrow}</p>
+          <h1 id="titolo" className="sv-h1 sv-rise is-now" style={{ maxWidth: "15ch" }}>
+            <TwoTone a={hero.title} b={hero.titleAccent} />
+          </h1>
+          <div className="sv-hero-foot">
+            <div>
+              <p className="sv-lead">{hero.subtitle}</p>
+              <ul className="sv-proof">
+                {hero.proof.map((p) => (
+                  <li key={p}>
+                    <Check size={16} aria-hidden="true" /> {p}
+                  </li>
+                ))}
+              </ul>
             </div>
-          </Reveal>
+            <div className="sv-actions">
+              <Link href="/demo" className="sv-btn sv-btn--dark sv-btn--lg">
+                {hero.primaryCta} <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <Link href="/contatti" className="sv-btn sv-btn--light sv-btn--lg">
+                {hero.secondaryCta}
+              </Link>
+            </div>
+          </div>
         </div>
         <Rail tiles={tiles} label="Un controllo d'esempio, dalla domanda del cliente alle azioni" note="Esempi con nomi e dati fittizi." />
       </section>
@@ -222,11 +216,11 @@ export default function Home() {
       <section className="sv-section--tight" aria-label="Il problema">
         <div className="sv-wrap">
           <Reveal>
-            <p className="sv-statement">
-              Sempre più persone chiedono direttamente all&apos;AI.{" "}
-              <span className="sv-dim">
-                Se l&apos;AI non conosce la tua attività, o pesca da fonti che parlano dei concorrenti, per quei clienti non esisti.
-              </span>
+            <p className="sv-statement" data-sv-words>
+              <TwoTone
+                a="Sempre più persone chiedono direttamente all'AI."
+                b="Se l'AI non conosce la tua attività, o pesca da fonti che parlano dei concorrenti, per quei clienti non esisti."
+              />
             </p>
           </Reveal>
         </div>
@@ -346,8 +340,8 @@ export default function Home() {
             <p className="sv-label" style={{ marginBottom: 24 }}>
               Il metodo
             </p>
-            <h2 id="promessa-title" className="sv-statement" style={{ maxWidth: "22ch" }}>
-              Non ti promettiamo il primo posto. <span className="sv-dim">Ti facciamo vedere dove sei, e come salire.</span>
+            <h2 id="promessa-title" className="sv-statement" style={{ maxWidth: "22ch" }} data-sv-words>
+              <TwoTone a="Non ti promettiamo il primo posto." b="Ti facciamo vedere dove sei, e come salire." />
             </h2>
           </Reveal>
           <ul className="sv-grid sv-grid--4" style={{ marginTop: 64 }}>

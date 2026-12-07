@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/LeadForm";
 import { Plans } from "@/components/Plans";
 import { Reveal } from "@/components/Reveal";
-import { Facts, Head, Rail, Stack, type StackItem, type TileData } from "@/components/Sv";
+import { Facts, Head, Rail, Stack, TwoTone, type StackItem, type TileData } from "@/components/Sv";
 import { RoiCalculator } from "@/components/product/RoiCalculator";
 import { appConfig } from "@/lib/app-config";
 import { guides } from "@/lib/guides";
@@ -129,36 +129,30 @@ export default function Home() {
     <>
       <section className="sv-hero" aria-labelledby="titolo">
         <div className="sv-wrap">
-          <Reveal>
-            <p className="sv-kicker">{hero.eyebrow}</p>
-          </Reveal>
-          <Reveal delay={60}>
-            <h1 id="titolo" className="sv-h1">
-              {hero.title} <span className="sv-dim">{hero.titleAccent}</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="sv-hero-foot">
-              <div>
-                <p className="sv-lead">{hero.subtitle}</p>
-                <ul className="sv-proof">
-                  {hero.proof.map((p) => (
-                    <li key={p}>
-                      <Check size={16} aria-hidden="true" /> {p}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="sv-actions">
-                <Link href="/demo" className="sv-btn sv-btn--dark sv-btn--lg">
-                  {hero.primaryCta} <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-                <Link href="/contatti" className="sv-btn sv-btn--light sv-btn--lg">
-                  {hero.secondaryCta}
-                </Link>
-              </div>
+          <p className="sv-kicker">{hero.eyebrow}</p>
+          <h1 id="titolo" className="sv-h1 sv-rise is-now">
+            <TwoTone a={hero.title} b={hero.titleAccent} />
+          </h1>
+          <div className="sv-hero-foot">
+            <div>
+              <p className="sv-lead">{hero.subtitle}</p>
+              <ul className="sv-proof">
+                {hero.proof.map((p) => (
+                  <li key={p}>
+                    <Check size={16} aria-hidden="true" /> {p}
+                  </li>
+                ))}
+              </ul>
             </div>
-          </Reveal>
+            <div className="sv-actions">
+              <Link href="/demo" className="sv-btn sv-btn--dark sv-btn--lg">
+                {hero.primaryCta} <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <Link href="/contatti" className="sv-btn sv-btn--light sv-btn--lg">
+                {hero.secondaryCta}
+              </Link>
+            </div>
+          </div>
         </div>
         <Rail tiles={tiles} label="Un ordine d'esempio, dall'email al gestionale" note="Esempi con nomi e dati fittizi." />
       </section>
@@ -179,11 +173,11 @@ export default function Home() {
       <section className="sv-section--tight" aria-label="Il problema">
         <div className="sv-wrap">
           <Reveal>
-            <p className="sv-statement">
-              Ogni cliente ordina a modo suo.{" "}
-              <span className="sv-dim">
-                Qualcuno in ufficio legge, cerca i codici e ricopia. Inordine fa la parte noiosa e lascia a te l&apos;ultima parola.
-              </span>
+            <p className="sv-statement" data-sv-words>
+              <TwoTone
+                a="Ogni cliente ordina a modo suo."
+                b="Qualcuno in ufficio legge, cerca i codici e ricopia. Inordine fa la parte noiosa e lascia a te l'ultima parola."
+              />
             </p>
           </Reveal>
         </div>
