@@ -1,4 +1,4 @@
-import { FileSearch, FolderOpen, LayoutDashboard, Send, Settings, type LucideIcon } from "lucide-react";
+import { ClipboardCheck, FileSearch, FolderOpen, LayoutDashboard, Send, Settings, type LucideIcon } from "lucide-react";
 
 export type AppPlan = {
   id: string;
@@ -48,6 +48,7 @@ export const appConfig = {
     { href: "/app/articoli", label: "Articoli", icon: FolderOpen },
     { href: "/app/analizza", label: "Analizza una scheda", icon: FileSearch },
     { href: "/app/fornitori", label: "Fornitori e richieste", icon: Send },
+    { href: "/app/resoconto", label: "Stato dell'archivio", icon: ClipboardCheck },
     { href: "/app/impostazioni", label: "Impostazioni", icon: Settings },
   ] as NavItem[],
 };

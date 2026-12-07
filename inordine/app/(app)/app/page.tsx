@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageHead } from "@/components/app/AppShell";
 import { SampleCatalogButton } from "@/components/app/SampleCatalogButton";
 import { SetupGuide, type SetupStep } from "@/components/app/SetupGuide";
+import { TrackOnce } from "@/components/app/Track";
 import { requireSubscriber } from "@/lib/account";
 import { catalog as sampleCatalog, catalogCodes as sampleCodes } from "@/lib/catalog";
 import { count, select } from "@/lib/db";
@@ -102,6 +103,9 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
         }
       />
       {benvenuto && <p className="alert alert-info">Abbonamento attivo. Benvenuto in Inordine: i primi passi qui sotto ti portano al primo ordine confermato.</p>}
+      {benvenuto && <TrackOnce event="abbonamento_attivo" props={{ prodotto: "inordine", piano: account.plan }} once={`attivo:${account.id}`} />}
+      {/* Primo valore = primo ordine confermato da una persona (attivazione, docs/crescita.md). */}
+      {confirmedTotal > 0 && <TrackOnce event="primo_valore" props={{ prodotto: "inordine" }} once={`valore:${account.id}`} />}
 
       {/* La chiave cambia quando un passo si completa: la guida riapre il primo passo ancora da fare. */}
       <SetupGuide key={steps.map((st) => (st.done ? 1 : 0)).join("")} steps={steps} />
@@ -127,7 +131,9 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
             <div className="kpi">
               <p className="kpi-label">Ore recuperate (stima)</p>
               <p className="kpi-value">{saved.toLocaleString("it-IT")}</p>
-              <p className="kpi-note">{minutes} min a mano, ~1,5 min a controllare</p>
+              <p className="kpi-note">
+                <Link href="/app/resoconto">Resoconto del mese</Link>
+              </p>
             </div>
           </div>
 

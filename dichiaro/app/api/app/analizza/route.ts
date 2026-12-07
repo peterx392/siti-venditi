@@ -6,7 +6,6 @@ import { count, get, insert, select, update } from "@/lib/db";
 import {
   analyzeSheet,
   checklistFromAnalysis,
-  emptyChecklist,
   mergeChecklist,
   normalize,
   roleFor,
@@ -66,7 +65,8 @@ export async function POST(req: Request) {
     supplierId = found?.id ?? (await insert<Supplier>("dc_suppliers", { account_id: account.id, name: a.article.supplier.slice(0, 120) }))[0].id;
   }
 
-  const fresh = res.usedAi ? checklistFromAnalysis(a, docName) : emptyChecklist();
+  // Con o senza AI: senza, le voci citate nel testo arrivano "da verificare" (lettura di riserva in lib/fascicolo.ts).
+  const fresh = checklistFromAnalysis(a, docName);
   const merged = article ? mergeChecklist(article.checklist, fresh) : fresh;
   const norm = normalize({ checklist: merged, ...flags });
   const patch = {

@@ -62,6 +62,8 @@ export function Analyze({ articles, preselect, example }: { articles: A[]; prese
       return setError(data.error ?? "L'analisi non è riuscita.");
     }
     router.push(`/app/articoli/${data.id}?analizzato=1`);
+    // Aggiorna anche il contatore "Schede analizzate" del menu (il layout non si ricarica con push).
+    router.refresh();
   }
 
   return (

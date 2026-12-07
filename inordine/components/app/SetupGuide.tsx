@@ -12,7 +12,7 @@ export type SetupStep = {
 
 /**
  * Guida "Primi passi" della Panoramica.
- * Meccanismo ripreso dalla setup guide dell'admin Shopify (registro pattern, onboarding): pochi passi in righe,
+ * Comune ai tre prodotti. Meccanismo ripreso dalla setup guide dell'admin Shopify e dal setup assistant di Salesforce Lightning: pochi passi in righe,
  * riga di stato "x di n passi completati", passi segnati come fatti in automatico dai dati,
  * solo il primo passo da fare è aperto, la guida si può comprimere e sparisce quando tutto è fatto.
  */

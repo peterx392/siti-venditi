@@ -20,14 +20,14 @@
 | 5 | Elenco ordini con stato: da verificare, confermato, esportato |
 | 6 | Export CSV standard e formato pronto per Danea Easyfatt; nessun ordine esce senza conferma |
 | 7 | Righe incerte in giallo, alternative proposte, pulsante "Conferma ordine" sempre umano |
-| 8 | Cruscotto: ordini del mese, righe corrette, minuti risparmiati stimati, limite del piano |
+| 8 | Cruscotto: ordini del mese, righe corrette, minuti risparmiati stimati, limite del piano. Resoconto del mese stampabile per il titolare, con il confronto sul mese prima |
 
 ## Cosa NON fa (scelta voluta, per restare semplice)
 - Non scrive nel gestionale in automatico senza conferma.
 - Non gestisce magazzino, prezzi o fatture.
 
 ## Schermate
-- Panoramica · Posta ordini (nuovo ordine) · Ordini · Dettaglio ordine (revisione) · Catalogo · Clienti e memoria · Impostazioni e abbonamento
+- Panoramica · Posta ordini (nuovo ordine) · Ordini · Dettaglio ordine (revisione) · Catalogo · Clienti e memoria · Resoconto del mese (stampabile, dall'8/12/2026) · Impostazioni e abbonamento
 
 ## Piani e limiti
 - Start 149 €/mese: 300 ordini/mese · Pro 299 €/mese: 1.000 ordini/mese · Su misura: su contatto.

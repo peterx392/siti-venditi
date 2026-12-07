@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { TrackForms } from "@/components/app/Track";
 import { findAccount, isActive } from "@/lib/account";
 import { appConfig } from "@/lib/app-config";
 import { getSession } from "@/lib/session";
@@ -35,7 +36,7 @@ export default async function Abbonati({ searchParams }: { searchParams: Promise
         )}
         <div className="pick-grid">
           {appConfig.plans.map((p) => (
-            <form key={p.id} action="/api/billing/checkout" method="post" className={`pick ${p.recommended ? "pick-reco" : ""}`}>
+            <form key={p.id} action="/api/billing/checkout" method="post" data-track="piano_scelto" className={`pick ${p.recommended ? "pick-reco" : ""}`}>
               <input type="hidden" name="plan" value={p.id} />
               <div className="pick-head">
                 <h2 className="h3">{p.name}</h2>
@@ -63,6 +64,7 @@ export default async function Abbonati({ searchParams }: { searchParams: Promise
           </form>
         </div>
         <p className="small muted">{site.name} è un servizio di {site.legal.company}.</p>
+        <TrackForms />
       </div>
     </section>
   );

@@ -1,37 +1,132 @@
-import { ArrowRight, Radar } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { PageHead } from "@/components/app/AppShell";
+import { SetupGuide, type SetupStep } from "@/components/app/SetupGuide";
 import { StartRun } from "@/components/app/StartRun";
+import { TrackOnce } from "@/components/app/Track";
 import { requireSubscriber } from "@/lib/account";
-import { get, select } from "@/lib/db";
-import { activeEngines, engineLabel, type Action, type Profile, type Run } from "@/lib/monitor";
+import { count, get, select } from "@/lib/db";
+import { activeEngines, engineLabel, type Action, type Profile, type Result, type Run } from "@/lib/monitor";
 
 export const metadata = { title: "Panoramica" };
+
+/**
+ * Cosa è cambiato tra due controlli (leva fidelizzazione, E7 in docs/crescita.md): risposte in cui ora sei nominato
+ * e prima no (e viceversa), concorrenti nuovi o spariti. Solo domande senza il tuo nome, stessa coppia domanda/assistente.
+ */
+function changes(last: Run, prev: Run) {
+  const key = (r: Result) => `${r.engine}\u0000${r.question}`;
+  const before = new Map(prev.results.filter((r) => !r.direct && !r.error).map((r) => [key(r), r]));
+  const gained: Result[] = [];
+  const lost: Result[] = [];
+  let compared = 0;
+  for (const r of last.results) {
+    if (r.direct || r.error) continue;
+    const b = before.get(key(r));
+    if (!b) continue;
+    compared += 1;
+    if (r.mentioned && !b.mentioned) gained.push(r);
+    if (!r.mentioned && b.mentioned) lost.push(r);
+  }
+  const names = (run: Run) => new Set(run.competitors.slice(0, 8).map((c) => c.name.toLowerCase()));
+  const was = names(prev);
+  const now = names(last);
+  return {
+    compared,
+    gained,
+    lost,
+    newComp: last.competitors.slice(0, 8).filter((c) => !was.has(c.name.toLowerCase())).map((c) => c.name),
+    goneComp: prev.competitors.slice(0, 8).filter((c) => !now.has(c.name.toLowerCase())).map((c) => c.name),
+  };
+}
 
 export default async function Panoramica({ searchParams }: { searchParams: Promise<{ benvenuto?: string }> }) {
   const { account } = await requireSubscriber("/app");
   const { benvenuto } = await searchParams;
   const profile = await get<Profile>("ct_profiles", { account_id: account.id });
-  const [runs, actions] = await Promise.all([
+  const [runs, actions, questionsCount, actionsDone] = await Promise.all([
     select<Run>("ct_runs", { account_id: account.id }, { order: ["created_at", "desc"], limit: 12 }),
     select<Action>("ct_actions", { account_id: account.id, done: false }, { order: ["created_at", "desc"] }),
+    count("ct_questions", { account_id: account.id, active: true }),
+    count("ct_actions", { account_id: account.id, done: true }),
   ]);
   const done = runs.filter((r) => r.status === "fatto");
   const last = done[0];
   const prev = done[1];
   const running = runs.find((r) => r.status === "in_corso");
   const history = [...done].reverse().slice(-8);
+  const unavailable = !activeEngines().length;
+
+  // Primi passi (come in Inordine e Dichiaro): ogni passo si segna da solo dai dati dell'account.
+  const steps: SetupStep[] = [
+    {
+      title: "Dicci chi sei",
+      done: !!profile,
+      body: <p>Nome, settore, città e sito. Servono a capire quando le AI parlano di te e a preparare le domande che fanno i tuoi clienti.</p>,
+      actions: (
+        <Link href="/app/profilo" className="btn btn-primary">
+          Completa il profilo <ArrowRight size={18} aria-hidden="true" />
+        </Link>
+      ),
+    },
+    {
+      title: "Scegli le domande dei tuoi clienti",
+      done: !!profile && questionsCount > 0,
+      body: (
+        <p>
+          Le prepariamo noi dal profilo: sono le frasi che un cliente scrive a ChatGPT o a Claude quando cerca qualcuno come te. Togli quelle che non ti
+          somigliano e aggiungi le tue.
+        </p>
+      ),
+      actions: (
+        <Link href="/app/domande" className="btn btn-primary">
+          Apri le domande
+        </Link>
+      ),
+    },
+    {
+      title: "Avvia il primo controllo",
+      done: done.length > 0,
+      body: (
+        <p>
+          Poniamo ogni domanda agli assistenti AI con ricerca web e guardiamo chi consigliano, in che ordine e con quali fonti. Ci vogliono un paio di
+          minuti; puoi restare su questa pagina.
+        </p>
+      ),
+      actions: <StartRun runningId={running?.id ?? null} label="Avvia il primo controllo" unavailable={unavailable} />,
+    },
+    {
+      title: "Fai la prima azione del piano",
+      done: actionsDone > 0,
+      body: (
+        <p>
+          Dopo il controllo trovi 5-8 azioni concrete, in ordine di impatto: una scheda da completare, una pagina da scrivere, una fonte da curare. Segna
+          &laquo;fatto&raquo; quando la chiudi: il controllo del mese dopo misura se è servita.
+        </p>
+      ),
+      actions: (
+        <Link href="/app/azioni" className="btn btn-primary">
+          Apri il piano d&apos;azione
+        </Link>
+      ),
+    },
+  ];
+  const guide = <SetupGuide key={steps.map((st) => (st.done ? 1 : 0)).join("")} steps={steps} />;
+  const events = (
+    <>
+      {benvenuto && <TrackOnce event="abbonamento_attivo" props={{ prodotto: "citato", piano: account.plan }} once={`attivo:${account.id}`} />}
+      {/* Primo valore = primo controllo completato (attivazione, docs/crescita.md). */}
+      {last && <TrackOnce event="primo_valore" props={{ prodotto: "citato" }} once={`valore:${account.id}`} />}
+    </>
+  );
 
   if (!profile) {
     return (
       <>
-        <PageHead title="Benvenuto in Citato" intro="Tre informazioni sulla tua attività e partiamo." />
-        <div className="app-empty">
-          <Radar size={28} aria-hidden="true" />
-          <h2 className="h3">Dicci chi sei</h2>
-          <p>Nome, settore, città e sito. Prepariamo le domande che fanno i tuoi clienti alle AI e facciamo il primo controllo.</p>
-          <Link href="/app/profilo" className="btn btn-primary">Completa il profilo <ArrowRight size={18} aria-hidden="true" /></Link>
-        </div>
+        <PageHead title="Benvenuto in Citato" intro="Quattro passi e sai cosa dicono di te le AI quando un cliente chiede un consiglio." />
+        {benvenuto && <p className="alert alert-info">Abbonamento attivo. Parti dal profilo: il primo controllo arriva in pochi minuti.</p>}
+        {events}
+        {guide}
       </>
     );
   }
@@ -46,6 +141,8 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
     return { id: e, label: engineLabel(e), named: rs.filter((r) => r.mentioned).length, total: rs.length };
   });
   const day = (d: string) => new Date(d).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+  const diff = last && prev ? changes(last, prev) : null;
+  const prevDay = prev ? day(prev.created_at) : "";
 
   // Andamento: linea solo con almeno due controlli.
   const W = 560;
@@ -58,14 +155,15 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <PageHead title={profile.business} intro="Cosa dicono di te le AI quando un cliente chiede un consiglio." actions={<StartRun runningId={running?.id ?? null} unavailable={!activeEngines().length} />} />
+      <PageHead
+        title={profile.business}
+        intro="Cosa dicono di te le AI quando un cliente chiede un consiglio."
+        actions={last ? <StartRun runningId={running?.id ?? null} unavailable={unavailable} /> : undefined}
+      />
       {benvenuto && <p className="alert alert-info">Abbonamento attivo. Avvia il primo controllo: ci vogliono un paio di minuti.</p>}
-      {!last ? (
-        <div className="app-empty">
-          <h2 className="h3">Nessun controllo ancora</h2>
-          <p>Avvia il primo controllo: poniamo le tue domande agli assistenti AI con ricerca web e vediamo chi consigliano.</p>
-        </div>
-      ) : (
+      {events}
+      {guide}
+      {!last ? null : (
         <>
           <section className="ct-lead" aria-labelledby="ct-score-title">
             <div className="ct-lead-main">
@@ -123,6 +221,63 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
               </Link>
             </div>
           </section>
+
+          {diff && (
+            <section className="ct-card ct-diff" aria-labelledby="ct-diff">
+              <div className="ct-card-head">
+                <h2 id="ct-diff">Cosa è cambiato dal {prevDay}</h2>
+                <span className="ct-kicker">{diff.compared} risposte confrontate, stessa domanda e stesso assistente</span>
+              </div>
+              {diff.gained.length + diff.lost.length + diff.newComp.length + diff.goneComp.length === 0 ? (
+                <p className="ct-note">
+                  Nessuna differenza tra i due controlli: gli assistenti ti nominano nelle stesse risposte e consigliano gli stessi concorrenti.
+                </p>
+              ) : (
+                <div className="ct-diff-grid">
+                  <div>
+                    <p className="ct-diff-k is-yes">Ora ti nominano · {diff.gained.length}</p>
+                    {diff.gained.length ? (
+                      <ul className="ct-diff-list">
+                        {diff.gained.slice(0, 4).map((r) => (
+                          <li key={r.engine + r.question}>
+                            <span className="ct-engine-name">{engineLabel(r.engine)}</span> &laquo;{r.question}&raquo;
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="ct-note">Nessuna risposta nuova.</p>
+                    )}
+                  </div>
+                  <div>
+                    <p className="ct-diff-k is-no">Non ti nominano più · {diff.lost.length}</p>
+                    {diff.lost.length ? (
+                      <ul className="ct-diff-list">
+                        {diff.lost.slice(0, 4).map((r) => (
+                          <li key={r.engine + r.question}>
+                            <span className="ct-engine-name">{engineLabel(r.engine)}</span> &laquo;{r.question}&raquo;
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="ct-note">Nessuna risposta persa.</p>
+                    )}
+                  </div>
+                  <div>
+                    <p className="ct-diff-k">Concorrenti</p>
+                    <p className="ct-note">
+                      {diff.newComp.length ? <>Nuovi tra i più citati: {diff.newComp.join(", ")}. </> : null}
+                      {diff.goneComp.length ? <>Usciti: {diff.goneComp.join(", ")}.</> : null}
+                      {!diff.newComp.length && !diff.goneComp.length ? "Gli stessi del controllo precedente." : null}
+                    </p>
+                  </div>
+                </div>
+              )}
+              <p className="ct-note ct-diff-foot">
+                Le risposte delle AI cambiano anche da sole da un mese all&apos;altro: una differenza su una risposta è un segnale, una tendenza su più
+                controlli è un risultato.
+              </p>
+            </section>
+          )}
 
           <div className="ct-grid">
             <section className="ct-card" aria-labelledby="ct-trend">

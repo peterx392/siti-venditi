@@ -68,12 +68,25 @@ function tokens(s: string) {
   return new Set(norm(s).split(" ").filter((t) => t.length > 1));
 }
 
+/** Taglia chiesta nel testo ("tg L", "taglia XL", "tg. 9"): una lettera da sola è troppo corta per i token. */
+const SIZE_IN_TEXT = /\b(?:tg|tgl|taglia|size|mis(?:ura)?)\.?\s*(xxxl|xxl|xl|xxs|xs|s|m|l|\d{1,2})\b/i;
+const SIZE_IN_ITEM = /\btaglia\s*(xxxl|xxl|xl|xxs|xs|s|m|l|\d{1,2})\b/i;
+
+function itemSize(item: CatalogRow): string | null {
+  const m = item.description.match(SIZE_IN_ITEM) ?? item.code.match(/[-_](xxxl|xxl|xl|xxs|xs|s|m|l)$/i);
+  return m ? m[1].toLowerCase() : null;
+}
+
 export function scoreMatch(text: string, item: CatalogRow): number {
   const a = tokens(text);
   const b = tokens(`${item.code} ${item.description} ${item.keywords ?? ""}`);
   let hit = 0;
   for (const t of a) if (b.has(t)) hit += /\d/.test(t) ? 2 : 1;
   if (norm(text).includes(norm(item.code))) hit += 5;
+  // Stessa famiglia, taglia diversa: "guanti nitrile tg L" non deve finire sulla M.
+  const want = text.match(SIZE_IN_TEXT)?.[1]?.toLowerCase();
+  const have = want ? itemSize(item) : null;
+  if (want && have) hit += want === have ? 4 : -4;
   return hit;
 }
 

@@ -14,17 +14,17 @@
 |---|---|
 | 1 | Un fascicolo per articolo, con documenti e checklist PPWR sempre davanti |
 | 2 | Domande semplici sul ruolo per ogni articolo (vendo/stampo il mio marchio) con spiegazione |
-| 3 | Carichi la scheda: l'AI legge componenti, materiali e documenti presenti, e segna i vuoti |
+| 3 | Carichi la scheda: l'AI legge componenti, materiali e documenti presenti, e segna i vuoti. Se l'AI non risponde, una lettura di riserva ricava componenti e voci citate ("Da verificare") dal testo |
 | 4 | Fornitori e richieste: l'AI scrive la richiesta, tu la mandi, l'app traccia stato e solleciti |
 | 5 | Link pubblico del fascicolo per il cliente (sola lettura, revocabile) |
 | 6 | Registro "verificato al" con la data di ogni regola e un'area novità |
-| 7 | Panoramica: percentuale di completezza, articoli con vuoti, richieste aperte |
+| 7 | Panoramica: percentuale di completezza, articoli con vuoti, richieste aperte. Stato dell'archivio stampabile: voci che mancano più spesso e fornitori in ritardo |
 
 ## Cosa NON fa
 - Non certifica la conformità: organizza e verifica i documenti. La responsabilità resta dell'operatore economico.
 
 ## Schermate
-- Panoramica (con "Primi passi" finché non sono fatti: prima scheda, ruolo, richiesta al fornitore, link al cliente; scheda d'esempio in `/app/analizza?esempio=1`) · Articoli · Fascicolo (dettaglio) · Analizza scheda · Fornitori e richieste · Impostazioni e abbonamento · Pagina pubblica /f/[codice]
+- Panoramica (con "Primi passi" finché non sono fatti: prima scheda, ruolo, richiesta al fornitore, link al cliente; scheda d'esempio in `/app/analizza?esempio=1`) · Articoli · Fascicolo (dettaglio) · Analizza scheda · Fornitori e richieste · Stato dell'archivio (stampabile, dall'8/12/2026) · Impostazioni e abbonamento · Pagina pubblica /f/[codice]
 
 ## Piani e limiti
 - Distributore 149 €/mese: 300 articoli · Distributore Pro 349 €/mese: 2.000 articoli e link per i clienti. Check PPWR (290 € una tantum) resta un servizio su contatto.

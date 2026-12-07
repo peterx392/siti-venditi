@@ -53,9 +53,19 @@
   color: var(--fg);
 }
 
-/* Colore del prodotto: solo dettagli. */
+/* Colore e voce del prodotto (8/12/2026): stessi caratteri e fondi del sito di ciascuno, così l'app è riconoscibile.
+   Inordine Archivo largo su grigio cemento · Dichiaro Fraunces su carta calda · Citato Instrument Serif con inchiostro blu. */
 :root:has(.app[data-product="inordine"]),
 .app[data-product="inordine"] {
+  --bg: #f1f2ee;
+  --bg-tint: #e6e8e2;
+  --surface-hover: #eef0eb;
+  --font-display: "Archivo Variable", var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 600;
+  --display-stretch: 112%;
+  --display-tracking: -0.045em;
+  --bs-ink: #0b0d0c;
+  --bs-ink-hover: #232824;
   --accent: #0f6e66;
   --accent-strong: #0b5a53;
   --accent-ink: #0b5c55;
@@ -65,6 +75,16 @@
 
 :root:has(.app[data-product="dichiaro"]),
 .app[data-product="dichiaro"] {
+  --bg: #f5efe6;
+  --bg-tint: #ebe3d6;
+  --surface: #fffdf9;
+  --surface-hover: #f7f1e8;
+  --input-bg: #fffdf9;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --display-weight: 420;
+  --display-tracking: -0.03em;
+  --bs-ink: #16110d;
+  --bs-ink-hover: #2e241c;
   --accent: #9a4a1c;
   --accent-strong: #7e3c16;
   --accent-ink: #8a4219;
@@ -75,6 +95,13 @@
 /* Ambra di Citato: troppo chiara per il testo, quindi il testo d'accento usa l'inchiostro ambra scuro (#7a5200, 7,0:1). */
 :root:has(.app[data-product="citato"]),
 .app[data-product="citato"] {
+  --bg: #f4f3ee;
+  --bg-tint: #e9e8e1;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --display-weight: 400;
+  --display-tracking: -0.015em;
+  --bs-ink: #0a0d1a;
+  --bs-ink-hover: #1d2440;
   --accent: #b77a0d;
   --accent-strong: #9a6508;
   --accent-ink: #7a5200;
@@ -97,13 +124,19 @@
   font-family: var(--font-display);
   font-weight: var(--display-weight);
   letter-spacing: var(--display-tracking);
-  font-stretch: 100%;
+  font-stretch: var(--display-stretch);
   font-style: normal;
 }
 
 .app .app-title {
   font-size: clamp(2rem, 1.35rem + 1.7vw, 2.9rem);
   line-height: 1.02;
+}
+
+/* Il serif di Citato è più stretto: titoli un po' più grandi per lo stesso peso visivo. */
+.app[data-product="citato"] .app-title {
+  font-size: clamp(2.4rem, 1.6rem + 2.2vw, 3.5rem);
+  line-height: 0.98;
 }
 
 .app h2,

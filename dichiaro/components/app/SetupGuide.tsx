@@ -12,8 +12,8 @@ export type SetupStep = {
 
 /**
  * Guida "Primi passi" della Panoramica.
- * Meccanismo ripreso dal setup assistant di Salesforce Lightning (docs/design/pattern.md, onboarding): card fissa nel contesto,
- * elenco di passi con azione, indicatore di avanzamento, prova su dati d'esempio; i passi si segnano da soli dai dati,
+ * Comune ai tre prodotti. Meccanismo ripreso dalla setup guide dell'admin Shopify e dal setup assistant di Salesforce Lightning: pochi passi in righe,
+ * riga di stato "x di n passi completati", passi segnati come fatti in automatico dai dati,
  * solo il primo passo da fare è aperto, la guida si può comprimere e sparisce quando tutto è fatto.
  */
 export function SetupGuide({ steps }: { steps: SetupStep[] }) {

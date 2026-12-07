@@ -2,6 +2,7 @@ import { FileSearch } from "lucide-react";
 import Link from "next/link";
 import { PageHead } from "@/components/app/AppShell";
 import { SetupGuide, type SetupStep } from "@/components/app/SetupGuide";
+import { TrackOnce } from "@/components/app/Track";
 import { planOf, requireSubscriber } from "@/lib/account";
 import { select } from "@/lib/db";
 import type { Article, RequestRow } from "@/lib/fascicolo";
@@ -98,6 +99,9 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
         }
       />
       {benvenuto && <p className="alert alert-info">Abbonamento attivo. Qui sotto trovi i primi passi: in pochi minuti hai il primo fascicolo e la richiesta per il fornitore.</p>}
+      {benvenuto && <TrackOnce event="abbonamento_attivo" props={{ prodotto: "dichiaro", piano: account.plan }} once={`attivo:${account.id}`} />}
+      {/* Primo valore = primo fascicolo creato da una scheda (attivazione, docs/crescita.md). */}
+      {articles.length > 0 && <TrackOnce event="primo_valore" props={{ prodotto: "dichiaro" }} once={`valore:${account.id}`} />}
 
       <SetupGuide steps={steps} />
 
@@ -108,6 +112,9 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
               <p className="kpi-label">Archivio pronto</p>
               <p className="kpi-value">{avg}%</p>
               <div className="meter-bar mt-4"><span style={{ width: `${avg}%` }} /></div>
+              <p className="kpi-note">
+                <Link href="/app/resoconto">Stato dell&apos;archivio</Link>
+              </p>
             </div>
             <div className="kpi">
               <p className="kpi-label">Articoli con vuoti</p>

@@ -1,6 +1,6 @@
 # Crescita verso 100.000 € di MRR
 
-Aggiornato il 7 dicembre 2026 (quarto giro della giornata, 18:10 UTC). Prezzi IVA esclusa. "Misurato" = dato letto con la fonte indicata; "ipotesi" = stima nostra, da sostituire appena c'è un dato.
+Aggiornato l'8 dicembre 2026 (giro "funzioni al top e identità per prodotto", 00:30 ora italiana; i numeri dell'imbuto sono quelli del 7/12 alle 18:10 UTC). Prezzi IVA esclusa. "Misurato" = dato letto con la fonte indicata; "ipotesi" = stima nostra, da sostituire appena c'è un dato.
 
 ## Dove siamo
 **MRR misurato: 0 €** (Supabase `accounts`: 0 account, 0 abbonamenti al 7/12/2026; Stripe non ancora collegato). Distanza dall'obiettivo: **100.000 €**.
@@ -48,6 +48,8 @@ Tassi di lavoro (ipotesi, uguali per i tre finché non ci sono dati): visita →
 - Cambiamento: `@vercel/analytics` 2.0.1 nei tre siti (cookieless, solo sul deploy Vercel), eventi `demo_completata` (demo riuscita) e `contatto_inviato` (modulo contatti), privacy aggiornata. Demo, contatti e account restano anche in Supabase.
 - Metrica: visite per prodotto e tasso visita → demo calcolabile dal 21/12. Successo = numeri disponibili per tutti e tre i siti; fallimento = API ancora "not found" (Web Analytics non attivato).
 - Nota: gli eventi personalizzati di Vercel richiedono un piano a pagamento; se il piano non li include, demo e contatti si leggono comunque da Supabase.
+- Esteso l'8/12/2026 all'app (stesso esperimento, nessuna pagina di E2-E6 toccata): `accesso` (codice verificato), `piano_scelto` (clic su un piano in `/abbonati`, con il piano), `abbonamento_attivo` (ritorno da Stripe su `/app?benvenuto=1`), `primo_valore` (Inordine: primo ordine confermato; Dichiaro: primo fascicolo; Citato: primo controllo completato) e `resoconto_aperto`. Codice in `components/app/Track.tsx` (comune, `_core`). Gli eventi "una volta" usano una chiave nel browser: sono un'approssimazione per persona, il dato esatto resta in Supabase.
+- Lettura dell'attivazione da Supabase anche senza Vercel (giorni tra abbonamento e primo valore): Inordine `min(io_orders.confirmed_at) - accounts.created_at`; Dichiaro `min(dc_articles.created_at) - accounts.created_at`; Citato `min(ct_runs.created_at where status = 'fatto') - accounts.created_at`, per gli account con `status = 'active'`.
 
 **E2 · Dichiaro, contatti uno a uno approvati** (6 email inviate il 7/12/2026 su richiesta di Pietro; in misura fino al 21/12/2026)
 - Ipotesi: un'email breve e specifica (un fatto letto sul sito del distributore + prova gratuita su 10 schede) ottiene almeno 1 risposta su 6 e 1 chiamata fissata entro 2 settimane dall'invio.
@@ -72,6 +74,14 @@ Tassi di lavoro (ipotesi, uguali per i tre finché non ci sono dati): visita →
 - Cambiamento: azioni di riserva ricavate dai fatti misurati (fonti consultate, sito mai citato, controlli tecnici falliti) in `lib/monitor.ts`; Panoramica con punteggio dominante, frase di sintesi, esito per assistente, andamento solo con 2+ controlli; stessa identità del sito.
 - Metrica: per abbonato, numero di azioni create dal primo controllo e tempo tra primo controllo e prima azione "fatta" (Supabase `ct_runs`, `ct_actions.done`). Successo: ≥60% con un'azione fatta entro 14 giorni; fallimento: <30% → rivedere il contenuto delle azioni.
 - Nessun conflitto: non tocca prezzi né le pagine usate da E1-E4 per misurare (il sito è cambiato per il nuovo design, vedi sotto).
+- Rivisto l'8/12/2026, prima che la misura partisse (0 abbonati): la Panoramica ha la guida "Primi passi" in 4 passi (profilo, domande, primo controllo, prima azione fatta) come Inordine e Dichiaro, al posto della scheda vuota "Dicci chi sei". Il quarto passo spinge proprio la metrica di E5: l'esperimento si legge come "azioni di riserva + Panoramica + Primi passi", non come singolo cambiamento.
+
+**E7 · Fidelizzazione: il valore del mese davanti al cliente** (avviato l'8/12/2026; la misura parte con i primi abbonati: lettura a 3 mesi dal decimo abbonato di ciascun prodotto)
+- Leva: fidelizzazione. Perché ora: misura e canale dipendono da Pietro e sono già in esperimento (E1-E4), l'attivazione ha E5 (Citato) e i "Primi passi" (Inordine, Dichiaro); sulla fidelizzazione non c'era niente. Nel modello l'abbandono mensile (3%, ipotesi) decide il tetto dell'MRR, e nessuna delle tre app mostrava al cliente, mese per mese, cosa ha ottenuto: il titolare che paga non vede il lavoro dell'ufficio.
+- Ipotesi: se ogni mese il cliente ha una pagina stampabile con il valore misurato (ore recuperate e righe giuste al primo colpo per Inordine, archivio pronto e fornitori in ritardo per Dichiaro, cosa è cambiato rispetto al controllo precedente per Citato), l'abbandono a 3 mesi resta sotto il 3% al mese e almeno metà degli abbonati apre la pagina ogni mese.
+- Cambiamento: Inordine `/app/resoconto` (Resoconto del mese: ore recuperate con i minuti dichiarati, righe giuste al primo colpo, tempo mediano tra arrivo e conferma, clienti del mese, abbinamenti imparati, fonti degli ordini, confronto con il mese prima, navigazione tra i mesi). Dichiaro `/app/resoconto` (Stato dell'archivio: archivio pronto, fascicoli completi, richieste in attesa e la più vecchia, voci che mancano più spesso, fornitori con attesa; frase "non certifica la conformità"). Citato: riquadro "Cosa è cambiato dal controllo precedente" in Panoramica (risposte in cui ora ti nominano o non più, per stessa domanda e stesso assistente; concorrenti nuovi e usciti; avviso che una singola risposta è un segnale e non un risultato). Voci di menu e link dalla Panoramica.
+- Metrica: abbandono a 3 mesi per prodotto (Stripe, quando collegato; prima `accounts.status`); evento `resoconto_aperto` per abbonato al mese (Inordine, Dichiaro). Successo: abbandono ≤3%/mese e ≥50% di aperture mensili; fallimento: <20% di aperture → il valore va portato fuori dall'app (riepilogo email mensile, che richiede SMTP e il via di Pietro).
+- Conflitti: nessuno. Non tocca prezzi, sito, `/demo` (E6) né le azioni di Citato (E5): il riquadro di Citato sta in Panoramica ma misura il valore dopo il secondo controllo, E5 misura l'azione dopo il primo.
 
 ## Cambiamenti collegati (non esperimenti)
 - 7/12/2026 · Inordine: guida "Primi passi" e catalogo/ordine d'esempio per arrivare al primo ordine confermato senza preparare un CSV (attivazione). Da misurare quando ci saranno abbonati: tempo tra abbonamento e primo ordine confermato.
@@ -83,6 +93,9 @@ Tassi di lavoro (ipotesi, uguali per i tre finché non ci sono dati): visita →
 - 7/12/2026 (sera) · Inordine: revisione dell'ordine riga per riga ("x di n righe a posto", "Prossima da controllare", "Va bene così", riga evidenziata nel testo originale) e lettura di riserva senza righe spazzatura (attivazione: arrivare al primo ordine confermato con meno dubbi). Da misurare con i primi abbonati: minuti tra apertura e conferma dell'ordine.
 - 7/12/2026 (notte) · Tutti e tre i siti e le app: terzo design della giornata, su richiesta di Pietro (stile Bending Spoons con schermate vere dei prodotti). Testi, prezzi, dati strutturati e moduli invariati. Le misure di E1-E6 vanno lette separando prima e dopo l'8/12: il cambio di design può spiegare da solo variazioni di conversione.
 - 7/12/2026 · Citato: testi del sito corretti da "3 ripetizioni" a "ogni mese le stesse domande" (il controllo non ripete la domanda nello stesso giro).
+- 8/12/2026 · Tutti e tre i siti e le app: identità diversa per prodotto sulla base Bending Spoons (richiesta di Pietro: "rendi unico ognuno dei prodotti"). Inordine "Banco ordini" (Archivo largo, parole d'accento come etichette di codice su verde lime, schede a scontrino, nero grafite con griglia millimetrata), Dichiaro "Fascicolo" (Fraunces, carta calda, nero bruno, schede a cartellina), Citato "Rassegna" (Instrument Serif per tutti i titoli, blu inchiostro, evidenziatore giallo, schede a fumetto). Le app prendono caratteri e fondi del proprio sito. Testi, prezzi, dati strutturati, moduli e `/demo` invariati. Quarto cambio di design in due giorni: le misure di E1-E6 vanno lette dall'8/12 in poi, senza confrontare con i giorni precedenti.
+- 8/12/2026 · Dichiaro: lettura di riserva della scheda quando l'AI non è attiva o non risponde: componenti dalle righe "- nome: materiale", voci citate nel testo segnate "Da verificare" (mai "Presente"), "non allegata" resta "Da chiedere" con la frase del documento, riferimenti alla vecchia direttiva 94/62/CE segnalati. Prima l'errore dell'AI faceva perdere la scheda e senza AI tutte le voci erano "Da chiedere" (attivazione).
+- 8/12/2026 · Inordine: la lettura di riserva rispetta la taglia chiesta ("guanti nitrile tg L" non finisce più sulla M); il contatore "Ordini letti" (e "Schede analizzate" in Dichiaro) si aggiorna subito dopo la lettura invece che al ricaricamento.
 
 ## Storico degli esperimenti
 
@@ -94,11 +107,13 @@ Tassi di lavoro (ipotesi, uguali per i tre finché non ci sono dati): visita →
 | 2026-12-07 | Contatti con orari (fuori registro) | come E2 | 15 email inviate (5 per prodotto) | risposte e chiamate | in misura fino al 21/12/2026 · 0 risposte alle 17:00 UTC |
 | 2026-12-07 | E6 Demo → pilota Inordine | richiesta subito sotto il risultato → ≥1 su 10 demo | modulo di pilota nel risultato della demo | richieste da /demo ÷ demo riuscite | in misura fino al 21/12/2026 (min. 30 demo) |
 | 2026-12-07 | E5 Attivazione Citato | piano mai vuoto → azioni fatte | azioni di riserva + nuova Panoramica | % abbonati con un'azione fatta in 14 giorni | in attesa dei primi abbonati |
+| 2026-12-08 | E7 Fidelizzazione | valore del mese visibile → abbandono ≤3%/mese | Resoconto del mese (Inordine), Stato dell'archivio (Dichiaro), Cosa è cambiato (Citato) | abbandono a 3 mesi, `resoconto_aperto` al mese | in attesa dei primi abbonati (lettura a 3 mesi dal decimo abbonato) |
 
 ## Cosa serve da Pietro (in ordine di effetto)
 1. Collegare Stripe (chiavi, webhook, portale clienti) nei tre progetti. (`ANTHROPIC_API_KEY` e `SUPABASE_SERVICE_ROLE_KEY` già inserite, conferma di Pietro dell'8/12.)
 2. Attivare Web Analytics nei progetti Vercel inordine, dichiaro, citato (Project → Analytics → Enable).
 3. Verificare i siti in Google Search Console e inviare le sitemap.
+10. Inserire ragione sociale, partita IVA e sede vere in `lib/site.ts` dei tre siti (`legal.company`, `legal.vat`, `legal.address`): oggi il footer di tutti e tre dice "Nome Azienda S.r.l. · P.IVA da inserire". Servono per termini, fatture Stripe e per l'obbligo di indicare la partita IVA sul sito (art. 35 DPR 633/1972; da confermare con il commercialista).
 4. Rispondere alle email di E2 (inviate il 7/12) e segnare risposte e chiamate nella scheda Pipeline; un solo sollecito dal 14/12.
 5. Figma: per usarlo nei giri automatici serve un posto Full o Dev su un piano Professional (oggi posto "View" su Starter: bloccato dopo 4 chiamate anche il 7/12 sera).
 9. Rispondere entro un giorno alle richieste di pilota che arrivano dalla demo di Inordine (E6): sono nella tabella `leads` di Supabase con pagina `/demo`.

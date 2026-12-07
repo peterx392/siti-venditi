@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { ArrowRight, LoaderCircle, Mail } from "lucide-react";
 import { useState } from "react";
 
@@ -41,6 +42,7 @@ export function LoginForm({ next }: { next: string }) {
       setBusy(false);
       return setError(data.error ?? "Codice non valido.");
     }
+    track("accesso");
     window.location.href = data.next ?? "/app";
   }
 

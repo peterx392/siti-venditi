@@ -147,6 +147,72 @@ export function guessFromText(text: string): { code: string | null; name: string
   return { code, name: name ? name.slice(0, 120) : null, supplier };
 }
 
+/**
+ * Lettura di riserva senza AI (o quando l'AI non risponde): cerca nel testo le voci della checklist.
+ * Non segna mai "presente": senza una lettura vera possiamo dire solo che il testo ne parla, quindi "da verificare".
+ * Le frasi "non allegata", "non disponibile" restano "mancante" con la nota che lo dice.
+ */
+const TEXT_SIGNS: { key: string; re: RegExp; note: string }[] = [
+  { key: "dichiarazione_ue", re: /dichiarazione\s+(?:ue\s+|ce\s+)?di\s+conformit/i, note: "Il testo cita una dichiarazione di conformità: controlla che sia quella UE ai sensi del Reg. (UE) 2025/40, firmata e datata." },
+  { key: "doc_tecnica", re: /documentazione\s+tecnica|fascicolo\s+tecnico/i, note: "Il testo cita la documentazione tecnica: controlla che il fornitore la metta a disposizione." },
+  { key: "sostanze", re: /metalli\s+pesanti|piombo|cadmio|mercurio|cromo\s+esavalente|svhc|sostanze\s+(?:preoccupanti|pericolose)/i, note: "Il testo parla di sostanze o metalli pesanti: verifica valori e data." },
+  { key: "pfas", re: /\bpfas\b|sostanze\s+per-?\s*e\s+polifluoro|fluorurat/i, note: "Il testo parla di PFAS: verifica il dato." },
+  { key: "riciclabilita", re: /riciclabil|raccolta\s+(?:differenziata|della\s+carta|della\s+plastica|del\s+vetro)|conferire\s+nella/i, note: "Il testo dà indicazioni sulla riciclabilità: verifica che siano complete." },
+  { key: "etichettatura", re: /etichettatura\s+ambientale|codic[ei]\s+(?:di\s+)?identificazione|decisione\s+97\/129|d\.?\s?lgs\.?\s*116/i, note: "Il testo parla di etichettatura ambientale: verifica codici e indicazioni." },
+  { key: "riutilizzo", re: /riutilizzabil|cicli\s+di\s+riutilizzo|rotazioni/i, note: "Il testo parla di riutilizzo: verifica il numero di rotazioni e il sistema." },
+];
+const NOT_THERE = /\b(?:non\s+(?:allegat[aoie]|disponibil[ei]|present[ei]|fornit[aoie])|mancant[ei]|da\s+richiedere)\b/i;
+const OLD_RULES = /94\/62|direttiva\s+imballaggi/i;
+
+export function readWithoutAi(text: string): { checks: Analysis["checks"]; components: Component[] } {
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const checks: Analysis["checks"] = [];
+  for (const sign of TEXT_SIGNS) {
+    const line = lines.find((l) => sign.re.test(l));
+    if (!line) continue;
+    if (NOT_THERE.test(line)) checks.push({ key: sign.key, status: "mancante", note: `Il documento dice: «${line.slice(0, 140)}».` });
+    else if (OLD_RULES.test(line)) checks.push({ key: sign.key, status: "da_verificare", note: "Riferita alla vecchia direttiva 94/62/CE: va aggiornata al Reg. (UE) 2025/40." });
+    else checks.push({ key: sign.key, status: "da_verificare", note: sign.note });
+  }
+  // Componenti: righe "- Nome: materiale" (di solito sotto "Composizione").
+  const components: Component[] = [];
+  for (const l of lines) {
+    const m = l.match(/^[-•*·]\s*([^:]{2,60}):\s*(.{2,140})$/);
+    if (m) components.push({ name: m[1].trim(), material: m[2].trim(), note: "" });
+  }
+  if (components.length >= 2) {
+    checks.push({
+      key: "componenti",
+      status: "da_verificare",
+      note: `${components.length} componenti letti dal testo: controlla che ci siano anche chiusure, etichette, adesivi e inchiostri.`,
+    });
+  }
+  return { checks, components: components.slice(0, 30) };
+}
+
+function withoutAi(input: AnalyzeInput, why: string): Analysis {
+  const guess = guessFromText(input.text);
+  const read = input.text ? readWithoutAi(input.text) : { checks: [], components: [] };
+  const found = read.checks.filter((c) => c.status !== "mancante").length;
+  return {
+    article: {
+      name: input.known?.name || guess.name || input.file?.name?.replace(/\.[a-z]+$/i, "") || "Nuovo articolo",
+      code: input.known?.code ?? guess.code,
+      supplier: guess.supplier,
+      use: "",
+    },
+    components: read.components,
+    checks: read.checks,
+    missing: [],
+    summary: found
+      ? `${why} Il testo cita ${found} ${found === 1 ? "voce" : "voci"} della checklist: le trovi «Da verificare», controllale tu.`
+      : `${why} Compila le voci a mano.`,
+    email: { subject: "", body: "" },
+    docKind: /dichiarazione/i.test(input.text.slice(0, 300)) ? "dichiarazione di conformità" : /scheda\s+tecnica/i.test(input.text.slice(0, 300)) ? "scheda tecnica" : "altro",
+    docDate: null,
+  };
+}
+
 export type AnalyzeInput = {
   text: string;
   file: UploadedFile | null;
@@ -156,30 +222,8 @@ export type AnalyzeInput = {
 
 export async function analyzeSheet(input: AnalyzeInput): Promise<{ ok: true; data: Analysis; usedAi: boolean } | { ok: false; error: string; status: number }> {
   const ai = anthropic();
-  if (!ai) {
-    // Senza AI: fascicolo vuoto da compilare a mano, così l'app resta usabile.
-    // Dal testo incollato si ricavano almeno codice, nome e fornitore, così il fascicolo non nasce anonimo.
-    const guess = guessFromText(input.text);
-    return {
-      ok: true,
-      usedAi: false,
-      data: {
-        article: {
-          name: input.known?.name || guess.name || input.file?.name?.replace(/\.[a-z]+$/i, "") || "Nuovo articolo",
-          code: input.known?.code ?? guess.code,
-          supplier: guess.supplier,
-          use: "",
-        },
-        components: [],
-        checks: [],
-        missing: [],
-        summary: "Analisi automatica non attiva: compila le voci a mano.",
-        email: { subject: "", body: "" },
-        docKind: "altro",
-        docDate: null,
-      },
-    };
-  }
+  // Senza AI l'app resta usabile: codice, nome, fornitore, componenti e voci citate si ricavano dal testo.
+  if (!ai) return { ok: true, usedAi: false, data: withoutAi(input, "Analisi automatica non attiva.") };
   const content: Anthropic.ContentBlockParam[] = [];
   if (input.file) {
     const block = fileToBlock(input.file);
@@ -209,6 +253,8 @@ ${input.text || "(vedi il documento allegato)"}`,
     return { ok: true, data, usedAi: true };
   } catch (err) {
     console.error("[analisi] errore", err);
+    // Con il testo a disposizione non perdiamo il lavoro: lettura di riserva, da ripetere con l'AI più tardi.
+    if (input.text) return { ok: true, usedAi: false, data: withoutAi(input, "L'analisi automatica non ha risposto: riprova più tardi per una lettura completa.") };
     return { ok: false, error: "L'analisi non è riuscita. Riprova tra qualche secondo.", status: 502 };
   }
 }

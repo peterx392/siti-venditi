@@ -54,6 +54,8 @@ export function NewOrder({
       return setError(data.error ?? "La lettura non è riuscita. Riprova.");
     }
     router.push(`/app/ordini/${data.id}`);
+    // Il layout dell'app (contatore "Ordini letti") non si ricarica con push: lo aggiorniamo.
+    router.refresh();
   }
 
   return (

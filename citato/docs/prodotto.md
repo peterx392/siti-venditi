@@ -15,7 +15,7 @@
 | 2 | Per ogni domanda: chi è citato, in che posizione, e se ci sei tu |
 | 3 | Classifica delle fonti più citate, con link |
 | 4 | Piano d'azione: 5-8 azioni concrete con spunta "fatto" |
-| 5 | Storico dei punteggi e controllo automatico mensile |
+| 5 | Storico dei punteggi e controllo automatico mensile; "Cosa è cambiato dal controllo precedente" in Panoramica (risposte guadagnate e perse, concorrenti nuovi) |
 | 6 | Report di una pagina, stampabile, scritto semplice |
 
 ## Onestà del metodo
@@ -32,3 +32,8 @@
 - Se l'analisi AI finale non risponde, il piano d'azione riceve azioni ricavate dai fatti misurati (fonti consultate, sito mai citato, controlli tecnici falliti): prima restava vuoto.
 - Il controllo pone ogni domanda una volta per assistente: non ci sono ripetizioni nello stesso controllo. Il sito ora dice "ogni mese le stesse domande". Da decidere se aggiungere ripetizioni (costo AI × n).
 - Sito e app hanno la stessa identità "Rassegna" (vedi `docs/ux/2026-12-07-rassegna.md`).
+
+## Aggiornamenti dell'8 dicembre 2026
+- Panoramica con "Primi passi" (profilo, domande, primo controllo, prima azione fatta) come Inordine e Dichiaro.
+- Riquadro "Cosa è cambiato dal controllo precedente" (esperimento E7 in docs/crescita.md).
+- Sito e app con l'identità "Rassegna" sulla base Bending Spoons: titoli in Instrument Serif, evidenziatore giallo, blu inchiostro.

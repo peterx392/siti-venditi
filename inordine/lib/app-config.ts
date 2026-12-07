@@ -1,4 +1,4 @@
-import { BookOpen, Inbox, LayoutDashboard, ListChecks, Settings, Users, type LucideIcon } from "lucide-react";
+import { BookOpen, ChartColumn, Inbox, LayoutDashboard, ListChecks, Settings, Users, type LucideIcon } from "lucide-react";
 
 export type AppPlan = {
   id: string;
@@ -44,6 +44,7 @@ export const appConfig = {
     { href: "/app/ordini", label: "Ordini", icon: ListChecks },
     { href: "/app/catalogo", label: "Catalogo", icon: BookOpen },
     { href: "/app/clienti", label: "Clienti e memoria", icon: Users },
+    { href: "/app/resoconto", label: "Resoconto del mese", icon: ChartColumn },
     { href: "/app/impostazioni", label: "Impostazioni", icon: Settings },
   ] as NavItem[],
 };
