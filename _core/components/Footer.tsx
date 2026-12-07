@@ -2,72 +2,56 @@ import Link from "next/link";
 import { bs } from "@/lib/bs";
 import { guides } from "@/lib/guides";
 import { site } from "@/lib/site";
-import { Logo } from "./Logo";
 
+/** Footer nero: colonne con etichette in mono maiuscolo, dati legali, il nome a tutta larghezza e la firma. */
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="sv-footer">
-      <div className="sv-wrap">
-        <div className="sv-footer-top">
-          <div>
-            <Logo />
-            <p className="bs-sign" style={{ marginTop: 28 }}>
-              {bs.sign.plain} <em className="bs-em">{bs.sign.em}</em>
-            </p>
-          </div>
-          <div>
-            <p className="sv-footer-title">Prodotto</p>
-            <ul>
-              <li><Link href="/#come-funziona">Come funziona</Link></li>
-              <li><Link href="/demo">Demo gratuita</Link></li>
-              <li><Link href="/#prezzi">Prezzi</Link></li>
-              <li><Link href="/#faq">Domande frequenti</Link></li>
-              <li><Link href="/accedi">Accedi</Link></li>
-            </ul>
-          </div>
-          <div>
-            <p className="sv-footer-title">Guide</p>
-            <ul>
-              {guides.slice(0, 5).map((g) => (
-                <li key={g.slug}>
-                  <Link href={`/guide/${g.slug}`}>{g.title}</Link>
-                </li>
-              ))}
-              {guides.length > 5 ? (
-                <li>
-                  <Link href="/guide">Tutte le guide</Link>
-                </li>
-              ) : null}
-            </ul>
-          </div>
-          <div>
-            <p className="sv-footer-title">Azienda</p>
-            <ul>
-              <li><Link href="/contatti">Contatti</Link></li>
-              <li><Link href="/privacy">Privacy</Link></li>
-              <li><Link href="/termini">Termini di servizio</Link></li>
-              <li><a href={`mailto:${site.legal.email}`}>{site.legal.email}</a></li>
-            </ul>
-          </div>
+    <footer className="bs-footer" data-nav="dark">
+      <div className="bs-footer-cols">
+        <div className="bs-footer-col">
+          <p className="bs-footer-label">Prodotto</p>
+          <Link href="/#come-funziona">Come funziona</Link>
+          <Link href="/demo">Demo gratuita</Link>
+          <Link href="/#prezzi">Prezzi</Link>
+          <Link href="/#faq">Domande frequenti</Link>
+          <Link href="/accedi">Accedi</Link>
         </div>
-        <p className="sv-wordmark" aria-hidden="true" data-sv-inview>
-          {[...site.name].map((ch, i) => (
-            <span key={i} className="l" style={{ ["--li" as string]: i }}>
-              {ch}
-            </span>
+        <div className="bs-footer-col bs-footer-col--wide">
+          <p className="bs-footer-label">Guide</p>
+          {guides.slice(0, 4).map((g) => (
+            <Link key={g.slug} href={`/guide/${g.slug}`}>
+              {g.title}
+            </Link>
           ))}
-          <span className="l sv-wordmark-dot" style={{ ["--li" as string]: site.name.length }}>
-            .
-          </span>
-        </p>
-        <div className="sv-footer-bottom">
-          <span>
-            © {year} {site.legal.company} · P.IVA {site.legal.vat} · {site.legal.address}
-          </span>
-          <span>Fatto in Italia, a Bergamo.</span>
+          <Link href="/guide">Tutte le guide</Link>
+        </div>
+        <div className="bs-footer-col">
+          <p className="bs-footer-label">Contatti</p>
+          <a href={`mailto:${site.legal.email}`}>{site.legal.email}</a>
+          <Link href="/contatti">Scrivici</Link>
+          <p className="bs-footer-label bs-footer-label--gap">Documenti</p>
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/termini">Termini di servizio</Link>
+        </div>
+        <div className="bs-footer-legal">
+          <p>
+            © {year} {site.legal.company} · P.IVA {site.legal.vat}
+          </p>
+          <p className="bs-footer-label bs-footer-label--gap">Sede</p>
+          <p className="bs-footer-place">{site.legal.address}</p>
         </div>
       </div>
+      <p className="bs-wordmark" aria-hidden="true" data-sv-inview>
+        {[...site.name].map((ch, i) => (
+          <span key={i} className="l" style={{ ["--li" as string]: i }}>
+            {ch}
+          </span>
+        ))}
+      </p>
+      <p className="bs-sign">
+        {bs.sign.plain} <em className="bs-em">{bs.sign.em}</em>
+      </p>
     </footer>
   );
 }

@@ -1,3 +1,3 @@
-/** Colori del marchio usati fuori dal CSS (immagine Open Graph, barra del browser). Allineati al design del sito del 7/12/2026. */
-export const themeColor = "#EEF0EA";
-export const ogColors = { bg: "#EEF0EA", fg: "#14231D", accent: "#8A4219", muted: "#4E5A53" };
+/** Colori del marchio usati fuori dal CSS (immagine Open Graph, barra del browser). Allineati al design del sito dell'8/12/2026 (nero, accento chiaro del prodotto). */
+export const themeColor = "#000000";
+export const ogColors = { bg: "#000000", fg: "#FFFFFF", accent: "#FFC8A6", muted: "#A1A1A6" };

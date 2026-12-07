@@ -18,14 +18,12 @@ export default function Home() {
 /** Calcolatore del costo dell'inserimento manuale (numeri tuoi, nessuna promessa). */
 function RoiSection() {
   return (
-    <section id="costo" className="bs-section" aria-labelledby="costo-title">
-      <div className="sv-wrap">
-        <div className="bs-head">
-          <h2 id="costo-title" className="bs-h2">
-            Quanto ti costa <em className="bs-em">ricopiare</em>
-          </h2>
-          <p className="bs-head-text">Metti i tuoi numeri: il calcolo resta sul tuo computer.</p>
-        </div>
+    <section id="costo" className="bs-roi" data-nav="light" aria-labelledby="costo-title">
+      <div className="bs-wrap">
+        <h2 id="costo-title" className="bs-h2">
+          Quanto ti costa <em className="bs-em-ink">ricopiare</em>
+        </h2>
+        <p className="bs-h2-sub">Metti i tuoi numeri: il calcolo resta sul tuo computer.</p>
         <RoiCalculator />
       </div>
     </section>

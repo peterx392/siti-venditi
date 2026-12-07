@@ -1,9 +1,31 @@
 import type { BsConfig } from "@/components/bs/types";
 
 const shot = (src: string, alt: string, pos?: string) => ({ src: `/foto/${src}.webp`, alt, w: 1600, h: 1000, pos });
+const phone = (src: string, alt: string) => ({ src: `/foto/${src}.webp`, alt, w: 780, h: 1688, mobile: true });
+const word = (bg: string, w: string, icon?: string, note?: string, fg = "#000") => ({ kind: "word" as const, bg, fg, word: w, icon, note });
+const card = (bg: string, img: ReturnType<typeof shot> | ReturnType<typeof phone>) => ({ kind: "shot" as const, bg, img });
 
 export const bs: BsConfig = {
   heroEm: ["imballaggio", "in ordine"],
+  reel: [
+    word("#FFB38A", "Schede", "FileText", "tecniche dei fornitori"),
+    card("#E3DBFF", shot("fascicolo", "")),
+    word("#141415", "PPWR", "Scale", "Regolamento (UE) 2025/40", "#ffc8a6"),
+    card("#DDE29A", phone("fascicolo-m", "")),
+    word("#BFD8FF", "Fornitori", "Truck", "richieste già scritte"),
+    card("#FFD43B", shot("analizza", "")),
+    word("#D3EFAB", "Checklist", "ListChecks", "cosa c'è, cosa manca"),
+    card("#FFC9EE", shot("articoli", "")),
+    word("#5A6BF0", "QR", "QrCode", "un link per i clienti", "#fff"),
+    card("#72E5FF", shot("panoramica", "")),
+    word("#FFD4D8", "Conformità", "FileCheck2", "dichiarazioni dei fornitori"),
+    card("#ffc8a6", shot("fornitori", "")),
+  ],
+  stats: [
+    { num: "1", word: "fascicolo", label: "per ogni tipo di imballaggio, con tutti i componenti" },
+    { num: "10", word: "anni", label: "di conservazione per i riutilizzabili, 5 per i monouso" },
+    { num: "12", word: "agosto", label: "2026: da qui si applica il Regolamento (UE) 2025/40" },
+  ],
   wall: [
     shot("fascicolo", "Fascicolo PPWR di un articolo in Dichiaro: checklist dei documenti e ruolo nella filiera"),
     shot("panoramica", "Panoramica di Dichiaro con i primi passi e lo stato dell'archivio"),
@@ -12,9 +34,9 @@ export const bs: BsConfig = {
     shot("fornitori", "Fornitori e richieste di documenti in Dichiaro"),
   ],
   intro: [
-    "Dal 12 agosto 2026 il Regolamento (UE) 2025/40 chiede documenti per ogni tipo di imballaggio, da conservare per anni.",
-    "Dichiaro legge le schede tecniche e le dichiarazioni dei fornitori, le collega ai tuoi codici articolo e ti mostra cosa manca.",
-    "Le richieste ai fornitori sono già scritte e i tuoi clienti scaricano tutto da un link. Dichiaro non certifica la conformità: ti aiuta a tenere in ordine i documenti.",
+    "Dal 12 agosto 2026 il Regolamento (UE) 2025/40 chiede documenti *per ogni tipo di imballaggio*, da conservare per anni.",
+    "Dichiaro legge le schede tecniche e le dichiarazioni dei fornitori, *le collega ai tuoi codici articolo* e ti mostra cosa manca.",
+    "Le richieste ai fornitori sono già scritte e i tuoi clienti *scaricano tutto da un link*. Dichiaro non certifica la conformità: ti aiuta a tenere in ordine i documenti.",
   ],
   cards: [
     {
@@ -26,6 +48,7 @@ export const bs: BsConfig = {
         { value: "300", label: "articoli nel piano Distributore" },
       ],
       img: shot("analizza", "Schermata di Dichiaro: caricamento di una scheda tecnica da analizzare", "left top"),
+      color: "#FFB38A",
       link: { href: "/demo", label: "Analizza una scheda" },
     },
     {
@@ -37,6 +60,7 @@ export const bs: BsConfig = {
         { value: "1", label: "fascicolo per ogni articolo che vendi" },
       ],
       img: shot("fascicolo", "Schermata di Dichiaro: checklist PPWR di una scatola in cartone con le voci da chiedere", "left top"),
+      color: "#E3DBFF",
       link: { href: "/guide/ppwr-obblighi-distributori-imballaggi", label: "Gli obblighi dei distributori" },
     },
     {
@@ -48,6 +72,7 @@ export const bs: BsConfig = {
         { value: "0", label: "fogli Excel da aggiornare a mano" },
       ],
       img: shot("fornitori", "Schermata di Dichiaro: fornitori e richieste di documenti", "left top"),
+      color: "#DDE29A",
     },
     {
       kicker: "Clienti",
@@ -58,6 +83,7 @@ export const bs: BsConfig = {
         { value: "600", label: "schede analizzate al mese" },
       ],
       img: shot("articoli", "Schermata di Dichiaro: elenco degli articoli con lo stato del fascicolo", "left top"),
+      color: "#FFD43B",
       link: { href: "/guide/fabbricante-ppwr-chi-marchia-imballaggio", label: "Chi marchia è fabbricante" },
     },
   ],

@@ -1,4 +1,8 @@
 import type { ReactNode } from "react";
+import "@fontsource-variable/instrument-sans/wght.css";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource/fragment-mono/400.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
