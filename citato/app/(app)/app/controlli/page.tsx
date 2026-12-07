@@ -3,7 +3,7 @@ import { PageHead } from "@/components/app/AppShell";
 import { StartRun } from "@/components/app/StartRun";
 import { requireSubscriber } from "@/lib/account";
 import { select } from "@/lib/db";
-import { engineLabel, type Run } from "@/lib/monitor";
+import { activeEngines, engineLabel, type Run } from "@/lib/monitor";
 
 export const metadata = { title: "Controlli" };
 
@@ -13,7 +13,7 @@ export default async function Controlli() {
   const running = runs.find((r) => r.status === "in_corso");
   return (
     <>
-      <PageHead title="Controlli" intro="Ogni controllo pone le tue domande agli assistenti AI con ricerca web e registra chi viene consigliato." actions={<StartRun runningId={running?.id ?? null} />} />
+      <PageHead title="Controlli" intro="Ogni controllo pone le tue domande agli assistenti AI con ricerca web e registra chi viene consigliato." actions={<StartRun runningId={running?.id ?? null} unavailable={!activeEngines().length} />} />
       {runs.length === 0 ? (
         <div className="app-empty">
           <h2 className="h3">Nessun controllo</h2>

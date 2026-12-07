@@ -9,7 +9,7 @@ export async function createRun(account: Account, trigger: Run["trigger"]): Prom
   const questions = (await select<Question>("ct_questions", { account_id: account.id, active: true })).map((q) => q.text);
   if (!questions.length) return { error: "Aggiungi almeno una domanda da monitorare." };
   const engines = activeEngines();
-  if (!engines.length) return { error: "Nessun assistente AI configurato: serve almeno ANTHROPIC_API_KEY." };
+  if (!engines.length) return { error: "Il controllo non è disponibile in questo momento: gli assistenti AI non sono ancora collegati al servizio. Le tue domande restano salvate e non viene conteggiato nessun controllo." };
   const [run] = await insert<Run>("ct_runs", {
     account_id: account.id,
     trigger,

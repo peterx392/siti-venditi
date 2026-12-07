@@ -4,7 +4,7 @@ import { PageHead } from "@/components/app/AppShell";
 import { StartRun } from "@/components/app/StartRun";
 import { requireSubscriber } from "@/lib/account";
 import { get, select } from "@/lib/db";
-import { engineLabel, type Action, type Profile, type Run } from "@/lib/monitor";
+import { activeEngines, engineLabel, type Action, type Profile, type Run } from "@/lib/monitor";
 
 export const metadata = { title: "Panoramica" };
 
@@ -58,7 +58,7 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <PageHead title={profile.business} intro="Cosa dicono di te le AI quando un cliente chiede un consiglio." actions={<StartRun runningId={running?.id ?? null} />} />
+      <PageHead title={profile.business} intro="Cosa dicono di te le AI quando un cliente chiede un consiglio." actions={<StartRun runningId={running?.id ?? null} unavailable={!activeEngines().length} />} />
       {benvenuto && <p className="alert alert-info">Abbonamento attivo. Avvia il primo controllo: ci vogliono un paio di minuti.</p>}
       {!last ? (
         <div className="app-empty">

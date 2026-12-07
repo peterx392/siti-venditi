@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 /** Avvia un controllo e lo porta avanti a passi, mostrando l'avanzamento. Riprende da solo un controllo già in corso. */
-export function StartRun({ runningId, label = "Avvia un controllo" }: { runningId: string | null; label?: string }) {
+export function StartRun({ runningId, label = "Avvia un controllo", unavailable = false }: { runningId: string | null; label?: string; unavailable?: boolean }) {
   const router = useRouter();
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -56,6 +56,18 @@ export function StartRun({ runningId, label = "Avvia un controllo" }: { runningI
           </p>
           <div className="meter-bar"><span style={{ width: `${pct}%` }} /></div>
         </div>
+      </div>
+    );
+  }
+  if (unavailable) {
+    return (
+      <div className="stack-sm" style={{ justifyItems: "end" }}>
+        <button type="button" className="btn btn-primary" disabled>
+          <Radar size={18} aria-hidden="true" /> {label}
+        </button>
+        <p className="small muted" style={{ margin: 0, maxWidth: 360, textAlign: "right" }}>
+          Il controllo non è disponibile in questo momento: gli assistenti AI non sono ancora collegati al servizio. Nel frattempo puoi preparare profilo e domande: non perdi nulla e nessun controllo viene conteggiato.
+        </p>
       </div>
     );
   }
