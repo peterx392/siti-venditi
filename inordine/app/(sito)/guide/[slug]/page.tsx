@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const g = guides.find((x) => x.slug === slug);
   if (!g) return {};
   return {
-    title: g.title,
+    title: g.seoTitle ?? g.title,
     description: g.description,
     alternates: { canonical: `/guide/${g.slug}` },
     openGraph: { type: "article", title: g.title, description: g.description, modifiedTime: g.updated },

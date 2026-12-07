@@ -5,10 +5,19 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FilePicker, type PickedFile } from "@/components/FilePicker";
+import { SampleCatalogButton } from "@/components/app/SampleCatalogButton";
 
-export function NewOrder({ customers, hasCatalog }: { customers: { id: string; name: string }[]; hasCatalog: boolean }) {
+export function NewOrder({
+  customers,
+  hasCatalog,
+  initialText = "",
+}: {
+  customers: { id: string; name: string }[];
+  hasCatalog: boolean;
+  initialText?: string;
+}) {
   const router = useRouter();
-  const [text, setText] = useState("");
+  const [text, setText] = useState(initialText);
   const [file, setFile] = useState<PickedFile | null>(null);
   const [customerId, setCustomerId] = useState("");
   const [busy, setBusy] = useState(false);
@@ -17,9 +26,15 @@ export function NewOrder({ customers, hasCatalog }: { customers: { id: string; n
   if (!hasCatalog) {
     return (
       <div className="app-empty">
-        <h2 className="h3">Manca il catalogo</h2>
-        <p>Per abbinare i codici serve il tuo catalogo articoli. Caricalo una volta, poi torna qui.</p>
-        <Link href="/app/catalogo" className="btn btn-primary">Carica il catalogo</Link>
+        <h2 className="h3">Prima serve un catalogo</h2>
+        <p>
+          Inordine abbina ogni riga dell&apos;ordine ai tuoi codici articolo. Carica il listino esportato dal gestionale, oppure prova subito con il
+          catalogo d&apos;esempio e un ordine scritto come lo scrivono i clienti.
+        </p>
+        <div className="row-actions">
+          <Link href="/app/catalogo" className="btn btn-primary">Carica il catalogo</Link>
+          <SampleCatalogButton then="/app/nuovo?esempio=1" />
+        </div>
       </div>
     );
   }

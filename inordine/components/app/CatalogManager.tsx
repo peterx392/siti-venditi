@@ -3,6 +3,7 @@
 import { LoaderCircle, Plus, Trash2, Upload } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { SampleCatalogButton } from "@/components/app/SampleCatalogButton";
 
 type Item = { id: string; code: string; description: string; unit: string | null; keywords: string | null };
 
@@ -71,8 +72,10 @@ export function CatalogManager({ items }: { items: Item[] }) {
             <button type="button" className="btn btn-primary" disabled={busy || !csv.trim()} onClick={async () => { if (await post({ csv, replace })) { setCsv(""); setShowImport(false); } }}>
               {busy ? <LoaderCircle size={18} className="spin" aria-hidden="true" /> : <Upload size={18} aria-hidden="true" />} Importa
             </button>
-            {items.length > 0 && (
+            {items.length > 0 ? (
               <button type="button" className="btn btn-ghost" onClick={() => setShowImport(false)}>Annulla</button>
+            ) : (
+              <SampleCatalogButton label="Non ce l'hai ora? Usa il catalogo d'esempio" />
             )}
           </div>
         </section>

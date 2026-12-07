@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { themeColor } from "@/lib/brand";
 import { fontClasses } from "@/lib/fonts";
 import { site } from "@/lib/site";
@@ -37,7 +38,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Le animazioni di ingresso partono solo se il JS è attivo: senza JS il contenuto resta visibile. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Conteggio visite cookieless: attivo solo sul deploy Vercel (in locale lo script non esiste). */}
+        {process.env.VERCEL ? <Analytics /> : null}
+      </body>
     </html>
   );
 }

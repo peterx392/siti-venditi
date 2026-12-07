@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { ArrowRight, Download, FileText, LoaderCircle, ScanText, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -95,6 +96,7 @@ export function Demo() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Analisi non riuscita");
       setResult(json);
+      track("demo_completata");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Analisi non riuscita");
     } finally {

@@ -1,0 +1,5 @@
+# Inordine · Punti deboli del business plan (7 dicembre 2026)
+
+1. **Domanda mai misurata.** Zero clienti, zero demo, zero contatti (Supabase al 7/12/2026). I 6-10 minuti per ordine, il mix dei piani e l'abbandono del 3% sono ipotesi. Prova da aggiungere: 10 interviste con `docs/ux/traccia-intervista.md` e un pilota cronometrato (tempo per ordine prima e dopo, righe giuste al primo colpo).
+2. **SAM stimato con una percentuale inventata (35%).** Il TAM viene da dati del Registro Imprese, ma la quota di distributori "adatti" non ha fonte. Prova da aggiungere: suddivisione per codice ATECO a 4 cifre (46.69, 46.74, 46.76, 46.43…) e verifica su un campione di 50 siti aziendali di come ricevono gli ordini.
+3. **Canale di acquisizione e CAC non provati.** Il modello assume 1-6 nuovi clienti al mese nel 2027 con sola vendita del fondatore e 500 € di marketing, e il CAC esclude il tempo del fondatore. Prova da aggiungere: le prime 20 chiamate registrate nel foglio "Pipeline vendite" (tasso chiamata → prova → abbonamento) e una risposta da almeno un rivenditore di gestionale sulla partnership.

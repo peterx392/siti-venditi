@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+
+/** Una pagina 404 non va indicizzata e non deve dichiarare la home come versione canonica. */
+export const metadata: Metadata = {
+  title: "Pagina non trovata",
+  robots: { index: false, follow: true },
+  alternates: { canonical: null },
+};
 
 export default function NotFound() {
   return (

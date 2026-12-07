@@ -74,13 +74,21 @@ export function OrderReview({ order, catalog, customers }: { order: Order; catal
           </p>
         )}
         <div className="table-wrap">
-          <table className="tbl tbl-cards">
+          <table className="tbl tbl-cards tbl-fixed">
+            {/* Larghezze esplicite per colonna (registro pattern: tabelle dati): l'unità non viene più tagliata. */}
+            <colgroup>
+              <col />
+              <col className="col-code" />
+              <col className="col-qty" />
+              <col className="col-unit" />
+              {!locked && <col className="col-act" />}
+            </colgroup>
             <thead>
               <tr>
                 <th>Scritto dal cliente</th>
-                <th style={{ minWidth: 150 }}>Codice</th>
-                <th className="num" style={{ width: 90 }}>Q.tà</th>
-                <th style={{ width: 90 }}>Unità</th>
+                <th>Codice</th>
+                <th className="num">Q.tà</th>
+                <th>Unità</th>
                 {!locked && <th aria-label="Azioni" />}
               </tr>
             </thead>
@@ -127,7 +135,7 @@ export function OrderReview({ order, catalog, customers }: { order: Order; catal
                       ) : (
                         <input list="catalogo-codici" value={l.code ?? ""} onChange={(e) => setCode(i, e.target.value)} aria-label="Codice articolo" />
                       )}
-                      <div className="field-hint">{l.description ?? "—"}</div>
+                      <div className="field-hint">{l.description ?? (l.code ? "Codice non trovato nel catalogo" : "Nessun articolo abbinato")}</div>
                     </td>
                     <td className="num" data-label="Quantità">
                       {locked ? (

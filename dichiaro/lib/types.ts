@@ -62,6 +62,8 @@ export type GuideSection = { heading: string; body: string[]; list?: string[] };
 export type Guide = {
   slug: string;
   title: string;
+  /** Titolo breve per il tag <title> (la pagina mostra comunque `title`): resta sotto i 60 caratteri con il nome del sito. */
+  seoTitle?: string;
   description: string;
   updated: string;
   readingMinutes: number;

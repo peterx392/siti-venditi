@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { CircleCheck, LoaderCircle, Send } from "lucide-react";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
@@ -33,6 +34,7 @@ export function LeadForm({
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Invio non riuscito");
       setStatus("ok");
+      track("contatto_inviato", { pagina: window.location.pathname });
       form.reset();
     } catch (err) {
       setStatus("error");

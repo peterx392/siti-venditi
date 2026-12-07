@@ -3,6 +3,7 @@ import type { Guide } from "./types";
 export const guides: Guide[] = [
   {
     slug: "automatizzare-inserimento-ordini-email-gestionale",
+    seoTitle: "Automatizzare gli ordini da email al gestionale",
     title: "Come automatizzare l'inserimento degli ordini da email nel gestionale",
     description:
       "Le tre strade possibili per smettere di ricopiare gli ordini dei clienti, cosa chiedere a un fornitore e come misurare se ripaga.",
@@ -74,6 +75,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "estrarre-ordini-da-pdf-e-foto-con-ai",
+    seoTitle: "Ordini da PDF e foto con l'AI: come funziona",
     title: "Estrarre ordini da PDF e foto con l'AI: come funziona e dove sbaglia",
     description:
       "Cosa fa davvero un modello AI quando legge un ordine, gli errori più comuni e come un buon sistema li intercetta prima che diventino spedizioni sbagliate.",
@@ -132,6 +134,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "danea-easyfatt-importare-ordini",
+    seoTitle: "Danea Easyfatt: importare gli ordini",
     title: "Danea Easyfatt: come importare gli ordini senza ricopiarli",
     description:
       "Le opzioni di importazione degli ordini in Easyfatt, i limiti da conoscere e come collegarle a un sistema che legge gli ordini dalle email.",

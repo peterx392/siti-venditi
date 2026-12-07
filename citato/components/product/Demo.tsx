@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { ArrowRight, CircleCheck, CircleX, LoaderCircle, Radar, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
@@ -121,6 +122,7 @@ export function Demo() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Audit non riuscito");
       setResult(json);
+      track("demo_completata");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Audit non riuscito");
     } finally {

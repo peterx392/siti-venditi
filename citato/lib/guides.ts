@@ -3,6 +3,7 @@ import type { Guide } from "./types";
 export const guides: Guide[] = [
   {
     slug: "comparire-risposte-chatgpt-claude-guida-geo",
+    seoTitle: "Comparire nelle risposte di ChatGPT e Claude",
     title: "Come comparire nelle risposte di ChatGPT e Claude: guida GEO per PMI",
     description:
       "Cos'è la generative engine optimization, come scelgono le fonti gli assistenti AI e le azioni concrete per farsi citare, anche con budget piccoli.",
@@ -76,6 +77,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "bot-ai-robots-txt-gptbot-claudebot",
+    seoTitle: "Bot delle AI nel robots.txt: quali lasciare aperti",
     title: "I bot delle AI nel robots.txt: quali lasciare aperti",
     description:
       "GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot e gli altri: a cosa serve ciascun bot e come configurare il robots.txt per essere trovati senza rinunciare al controllo.",
@@ -135,6 +137,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "attivita-locali-ai-recensioni-fonti",
+    seoTitle: "Attività locali e AI: recensioni e fonti",
     title: "Attività locali e AI: perché recensioni e fonti esterne contano più del sito",
     description:
       "Da dove pescano gli assistenti AI quando qualcuno chiede un ristorante, un negozio o un artigiano, e cosa può fare un'attività locale per essere consigliata.",

@@ -3,6 +3,7 @@ import type { Guide } from "./types";
 export const guides: Guide[] = [
   {
     slug: "ppwr-obblighi-distributori-imballaggi",
+    seoTitle: "PPWR: obblighi dei distributori di imballaggi",
     title: "PPWR: cosa devono fare i distributori di imballaggi dal 12 agosto 2026",
     description:
       "Gli obblighi del Regolamento (UE) 2025/40 spiegati dal punto di vista di chi compra e rivende imballaggi: documenti da avere, verifiche, rapporti con fornitori e clienti.",
@@ -85,6 +86,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "fabbricante-ppwr-chi-marchia-imballaggio",
+    seoTitle: "Fabbricante PPWR: il test del logo stampato",
     title: "Sei fabbricante ai sensi del PPWR? Il test del logo stampato",
     description:
       "Come capire se la tua azienda è fabbricante di imballaggi per il Regolamento (UE) 2025/40, anche se non produce nulla, e cosa comporta.",
@@ -142,6 +144,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "dichiarazione-conformita-ppwr-contenuto-conservazione",
+    seoTitle: "Dichiarazione di conformità PPWR: contenuto",
     title: "Dichiarazione di conformità PPWR: cosa contiene e quanto conservarla",
     description:
       "Cos'è la dichiarazione UE di conformità degli imballaggi, chi la firma, cosa ci va dentro e per quanto tempo tenerla, con le date dei prossimi obblighi.",

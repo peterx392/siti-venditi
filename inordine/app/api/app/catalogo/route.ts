@@ -1,5 +1,6 @@
 import { apiSubscriber } from "@/lib/account";
-import { insert, remove, select } from "@/lib/db";
+import { catalog as sampleCatalog } from "@/lib/catalog";
+import { count, insert, remove, select } from "@/lib/db";
 import { parseCatalogCsv, type CatalogRow } from "@/lib/orders";
 
 const MAX_ITEMS = 5000;
@@ -12,7 +13,21 @@ export async function POST(req: Request) {
     csv?: string;
     replace?: boolean;
     item?: { code?: string; description?: string; unit?: string; keywords?: string };
+    esempio?: boolean;
   };
+
+  // Catalogo d'esempio: serve a vedere subito una revisione d'ordine prima di esportare il proprio listino.
+  // Si carica solo su un catalogo vuoto, per non mescolare codici inventati con quelli veri.
+  if (body.esempio) {
+    if ((await count("io_catalog", { account_id: account.id })) > 0) {
+      return Response.json({ error: "Il catalogo contiene già degli articoli: l'esempio si carica solo su un catalogo vuoto." }, { status: 409 });
+    }
+    await insert(
+      "io_catalog",
+      sampleCatalog.map((c) => ({ account_id: account.id, code: c.code, description: c.description, unit: c.unit, keywords: null })),
+    );
+    return Response.json({ ok: true, added: sampleCatalog.length, skipped: 0 });
+  }
 
   if (body.item) {
     const code = String(body.item.code ?? "").trim().slice(0, 60);

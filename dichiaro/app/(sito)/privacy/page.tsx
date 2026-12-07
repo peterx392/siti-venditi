@@ -50,6 +50,11 @@ export default function Privacy() {
         </p>
         <h2 className="h2-article">Cookie</h2>
         <p>Il sito non usa cookie di profilazione né strumenti di tracciamento pubblicitario.</p>
+        <p>
+          Per contare le visite usiamo Vercel Web Analytics, che non usa cookie e non salva l&apos;indirizzo IP: raccoglie in
+          forma aggregata la pagina vista, il sito di provenienza, il paese e il tipo di dispositivo, più due eventi anonimi
+          (demo completata, richiesta di contatto inviata).
+        </p>
       </div>
     </section>
   );

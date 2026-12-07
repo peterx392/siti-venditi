@@ -29,17 +29,36 @@ export function websiteSchema() {
   };
 }
 
+/** Prezzo leggibile ("149 €", "Da 590 €") → numero; "Da" diventa un prezzo minimo. */
+function parsePrice(label: string): { value: string; from: boolean } | null {
+  const value = label.replace(/[^\d,.]/g, "").replace(/\./g, "").replace(",", ".");
+  if (!value || Number.isNaN(Number(value))) return null;
+  return { value, from: /^\s*da\b/i.test(label) };
+}
+
 export function softwareSchema() {
-  const offers = site.pricing.plans
-    .map((p) => ({ name: p.name, price: p.price.replace(/[^\d,.]/g, "").replace(",", ".") }))
-    .filter((o) => o.price && !Number.isNaN(Number(o.price)))
-    .map((o) => ({
-      "@type": "Offer",
-      name: o.name,
-      price: o.price,
-      priceCurrency: "EUR",
-      url: absoluteUrl("/#prezzi"),
-    }));
+  const offers = site.pricing.plans.flatMap((p) => {
+    const parsed = parsePrice(p.price);
+    if (!parsed) return [];
+    const monthly = /mese/i.test(p.period);
+    return [
+      {
+        "@type": "Offer",
+        name: p.name,
+        description: p.description,
+        url: absoluteUrl("/#prezzi"),
+        priceCurrency: "EUR",
+        ...(parsed.from ? {} : { price: parsed.value }),
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          ...(parsed.from ? { minPrice: parsed.value } : { price: parsed.value }),
+          priceCurrency: "EUR",
+          valueAddedTaxIncluded: false,
+          ...(monthly ? { unitCode: "MON", unitText: "mese", billingDuration: "P1M" } : {}),
+        },
+      },
+    ];
+  });
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
