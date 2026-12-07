@@ -1,11 +1,10 @@
 import { ArrowRight, Bell, Check, Layers, ListChecks, Mail, Minus, QrCode, ScanText } from "lucide-react";
 import Link from "next/link";
+import { FascicoloDemo } from "@/components/ed/FascicoloDemo";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/LeadForm";
 import { Plans } from "@/components/Plans";
-import { Reveal } from "@/components/Reveal";
-import { Facts, Head, Rail, Stack, TwoTone, type StackItem, type TileData } from "@/components/Sv";
 import { Extra } from "@/components/product/Extra";
 import { guides } from "@/lib/guides";
 import { faqSchema, softwareSchema } from "@/lib/schema";
@@ -35,6 +34,24 @@ const regole = [
   },
 ];
 
+const fatti = [
+  {
+    value: "1 per tipo",
+    text: "Di imballaggio: dichiarazione di conformità per ogni unità o gruppo di unità, con tutti i componenti.",
+    ref: "Reg. (UE) 2025/40 · art. 39",
+  },
+  {
+    value: "5 o 10 anni",
+    text: "Di conservazione dei documenti: 5 per gli imballaggi monouso, 10 per quelli riutilizzabili.",
+    ref: "Reg. (UE) 2025/40 · conservazione",
+  },
+  {
+    value: "Chi marchia",
+    text: "È fabbricante: se un cliente fa stampare il suo logo sull'imballaggio, gli obblighi principali sono suoi.",
+    ref: "Reg. (UE) 2025/40 · art. 3",
+  },
+];
+
 const fa = [
   "Legge schede tecniche e dichiarazioni dei fornitori ed estrae materiali, componenti e date.",
   "Collega ogni documento al tuo codice articolo e tiene lo storico delle versioni.",
@@ -49,129 +66,141 @@ const nonFa = [
   "Non ti chiede di cambiare gestionale: basta un Excel o un CSV degli articoli.",
 ];
 
-/** Un articolo d'esempio (dati fittizi) che attraversa la pagina. */
-const tiles: TileData[] = [
-  {
-    tone: "t1",
-    label: "Scheda tecnica",
-    title: "Legge le schede dei fornitori",
-    body: (
-      <>
-        <p className="mono sv-mini-muted">scheda_SCT6040_v3.pdf</p>
-        <div className="sv-mini-row" style={{ marginTop: 8 }}><span className="sv-mini-muted">Materiale</span><span>cartone doppia onda</span></div>
-        <div className="sv-mini-row"><span className="sv-mini-muted">Componenti</span><span>3</span></div>
-      </>
-    ),
-  },
-  {
-    tone: "ink",
-    label: "Collegamento",
-    title: "Ogni documento al suo codice",
-    body: (
-      <>
-        <p className="mono">DoC_fornitore_2024.pdf</p>
-        <p className="sv-mini-muted" style={{ margin: "6px 0" }}>collegato a</p>
-        <p className="mono" style={{ fontWeight: 600 }}>SCT-6040 · Scatola 60×40×40</p>
-      </>
-    ),
-  },
-  {
-    tone: "t2",
-    label: "Componenti",
-    title: "L'imballaggio intero, non un pezzo",
-    body: (
-      <>
-        <div className="sv-mini-row"><span>Cartone</span><span className="sv-tag sv-tag--ok">presente</span></div>
-        <div className="sv-mini-row"><span>Colla d&apos;amido</span><span className="sv-tag sv-tag--ok">presente</span></div>
-        <div className="sv-mini-row"><span>Inchiostri</span><span className="sv-tag sv-tag--ok">presente</span></div>
-      </>
-    ),
-  },
-  {
-    tone: "t4",
-    label: "Cosa manca",
-    title: "I vuoti, articolo per articolo",
-    body: (
-      <>
-        <p>Dati su sostanze e metalli pesanti</p>
-        <span className="sv-tag sv-tag--warn" style={{ marginTop: 8 }}>da chiedere</span>
-      </>
-    ),
-  },
-  {
-    tone: "t3",
-    label: "Fornitori",
-    title: "Le richieste, già scritte",
-    body: (
-      <>
-        <p className="sv-mini-muted">A: Cartotecnica Esempio</p>
-        <p style={{ fontWeight: 600, margin: "4px 0" }}>Documentazione PPWR · SCT-6040</p>
-        <p className="sv-mini-muted">sollecito automatico tra 7 giorni</p>
-      </>
-    ),
-  },
-  {
-    tone: "t1",
-    label: "Clienti",
-    title: "Un link per chi ti compra",
-    body: (
-      <>
-        <div className="sv-mini-row"><span>Fascicolo SCT-6040</span><QrCode size={18} aria-hidden="true" /></div>
-        <div className="sv-mini-row"><span className="sv-mini-muted">4 documenti</span><span>Scarica</span></div>
-      </>
-    ),
-  },
-];
-
-const visuals = [
-  <div key="v1" className="sv-mini">
-    <div className="sv-mini-row"><span style={{ fontWeight: 600 }}>Caricati</span><span className="sv-tag">5 file</span></div>
-    <div className="sv-mini-row mono"><span>scheda_SCT6040_v3.pdf</span></div>
-    <div className="sv-mini-row mono"><span>DoC_fornitore_2024.pdf</span></div>
-    <div className="sv-mini-row mono"><span>listino_imballaggi.xlsx</span></div>
-    <div className="sv-mini-row mono"><span>Re: dichiarazione nastri (4).eml</span></div>
-  </div>,
-  <div key="v2" className="sv-mini">
-    <p className="mono sv-mini-muted" style={{ marginBottom: 10 }}>scheda_SCT6040_v3.pdf</p>
-    <div className="sv-mini-row"><span className="sv-mini-muted">Articolo</span><span className="mono">SCT-6040</span></div>
-    <div className="sv-mini-row"><span className="sv-mini-muted">Materiale</span><span>cartone doppia onda</span></div>
-    <div className="sv-mini-row"><span className="sv-mini-muted">Contatto alimenti</span><span>no</span></div>
-    <div className="sv-mini-row"><span className="sv-mini-muted">Fornitore</span><span>Cartotecnica Esempio</span></div>
-  </div>,
-  <div key="v3" className="sv-mini">
-    <div className="sv-mini-row"><span>Dichiarazione del fornitore</span><span className="sv-tag sv-tag--ok">presente</span></div>
-    <div className="sv-mini-row"><span>Documentazione tecnica</span><span className="sv-tag sv-tag--ok">presente</span></div>
-    <div className="sv-mini-row"><span>Logo del cliente stampato</span><span className="sv-tag">nota</span></div>
-    <div className="sv-mini-row"><span>Sostanze e metalli pesanti</span><span className="sv-tag sv-tag--warn">da chiedere</span></div>
-  </div>,
-  <div key="v4" className="sv-mini">
-    <div className="sv-mini-row"><span style={{ fontWeight: 600 }}>Fascicolo SCT-6040</span><QrCode size={20} aria-hidden="true" /></div>
-    <div className="sv-mini-row"><span className="sv-mini-muted">Documenti</span><span>4</span></div>
-    <div className="sv-mini-row"><span className="sv-mini-muted">Link per il cliente</span><span className="sv-tag sv-tag--accent">attivo</span></div>
-  </div>,
-];
+/** Le quattro scene di "Come funziona": un articolo d'esempio con dati fittizi. */
+function Panels() {
+  const { items } = site.steps;
+  const copy = (i: number) => (
+    <div className="dx-step-copy">
+      <span className="dx-mono">Passo {String(i + 1).padStart(2, "0")}</span>
+      <h3>{items[i].title}</h3>
+      <p>{items[i].text}</p>
+    </div>
+  );
+  return (
+    <div className="dx-stage">
+      <div className="dx-panel" data-tab="Caricati · 5 file">
+        {copy(0)}
+        <p className="dx-panel-big">I documenti che hai già, così come sono.</p>
+        <ul className="dx-kv">
+          {["scheda_SCT6040_v3.pdf", "DoC_fornitore_2024.pdf", "listino_imballaggi.xlsx", "Re: dichiarazione nastri (4).eml", "foto_etichetta_bobina.jpg"].map((f) => (
+            <li key={f}>
+              <span className="file">{f}</span>
+              <span className="dx-pill">caricato</span>
+            </li>
+          ))}
+        </ul>
+        <p className="dx-panel-foot dx-mono">Esempio · nomi di file fittizi</p>
+      </div>
+      <div className="dx-panel" data-tab="Lettura · scheda_SCT6040_v3.pdf">
+        {copy(1)}
+        <p className="dx-panel-big">Dalla scheda, i campi che servono.</p>
+        <ul className="dx-kv">
+          <li>
+            <span>Articolo</span>
+            <span className="file">SCT-6040</span>
+          </li>
+          <li>
+            <span>Materiale</span>
+            <span>cartone doppia onda</span>
+          </li>
+          <li>
+            <span>Contatto con alimenti</span>
+            <span>no</span>
+          </li>
+          <li>
+            <span>Fornitore</span>
+            <span>Cartotecnica Esempio</span>
+          </li>
+        </ul>
+        <p className="dx-panel-foot dx-mono">Collegato al tuo codice articolo</p>
+      </div>
+      <div className="dx-panel" data-tab="Fascicolo · SCT-6040">
+        {copy(2)}
+        <p className="dx-panel-big">Presente, da verificare, da chiedere.</p>
+        <ul className="dx-kv">
+          <li>
+            <span>Dichiarazione del fornitore</span>
+            <span className="dx-pill ok">presente</span>
+          </li>
+          <li>
+            <span>Documentazione tecnica</span>
+            <span className="dx-pill ok">presente</span>
+          </li>
+          <li>
+            <span>Logo del cliente stampato</span>
+            <span className="dx-pill">nota</span>
+          </li>
+          <li>
+            <span>Sostanze e metalli pesanti</span>
+            <span className="dx-pill todo">da chiedere</span>
+          </li>
+        </ul>
+        <p className="dx-panel-foot dx-mono">Email al fornitore già scritta · sollecito tra 7 giorni</p>
+      </div>
+      <div className="dx-panel" data-tab="Link per il cliente">
+        {copy(3)}
+        <p className="dx-panel-big">Un link per chi ti compra, senza telefonate.</p>
+        <ul className="dx-kv">
+          <li>
+            <span>Fascicolo SCT-6040</span>
+            <QrCode size={22} aria-hidden="true" />
+          </li>
+          <li>
+            <span>Documenti</span>
+            <span>4</span>
+          </li>
+          <li>
+            <span>Link per il cliente</span>
+            <span className="dx-pill dark">attivo</span>
+          </li>
+          <li>
+            <span>Revoca</span>
+            <span>quando vuoi</span>
+          </li>
+        </ul>
+        <p className="dx-panel-foot dx-mono">Sola lettura · esempio con dati fittizi</p>
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   const { hero, steps, features, pricing, finalCta } = site;
-  const stack: StackItem[] = steps.items.map((s, i) => ({
-    title: s.title,
-    text: s.text,
-    tone: (["t1", "t4", "t2", "ink"] as const)[i % 4],
-    visual: visuals[i],
-  }));
 
   return (
     <>
-      <section className="sv-hero" aria-labelledby="titolo">
-        <div className="sv-wrap">
-          <p className="sv-kicker">{hero.eyebrow}</p>
-          <h1 id="titolo" className="sv-h1 sv-rise is-now" style={{ maxWidth: "15ch" }}>
-            <TwoTone a={hero.title} b={hero.titleAccent} />
-          </h1>
-          <div className="sv-hero-foot">
+      <section className="dx-hero" aria-labelledby="titolo">
+        <div className="dx-wrap">
+          <div className="dx-hero-ref dx-mono">
+            <span>
+              <b>Reg. (UE) 2025/40</b> · in applicazione dal 12 agosto 2026
+            </span>
+            <span>Il fascicolo PPWR per chi vende imballaggi</span>
+          </div>
+          <div className="dx-hero-grid">
             <div>
-              <p className="sv-lead">{hero.subtitle}</p>
-              <ul className="sv-proof">
+              <h1 id="titolo" className="dx-h1 dx-pre">
+                <span className="dx-line-mask" style={{ display: "block" }}>
+                  <span style={{ display: "block" }}>{hero.title}</span>
+                </span>
+                <span className="dx-line-mask" style={{ display: "block" }}>
+                  <span style={{ display: "block" }}>
+                    <em>{hero.titleAccent}</em>
+                  </span>
+                </span>
+              </h1>
+              <p className="dx-lead dx-pre" data-dx-fade="">
+                {hero.subtitle}
+              </p>
+              <div className="sv-actions dx-actions dx-pre" data-dx-fade="">
+                <Link href="/demo" className="sv-btn sv-btn--kraft sv-btn--lg">
+                  {hero.primaryCta} <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+                <Link href="/contatti" className="sv-btn sv-btn--line sv-btn--lg">
+                  {hero.secondaryCta}
+                </Link>
+              </div>
+              <ul className="dx-proof dx-pre" data-dx-fade="">
                 {hero.proof.map((p) => (
                   <li key={p}>
                     <Check size={16} aria-hidden="true" /> {p}
@@ -179,161 +208,180 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <div className="sv-actions">
-              <Link href="/demo" className="sv-btn sv-btn--dark sv-btn--lg">
-                {hero.primaryCta} <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-              <Link href="/contatti" className="sv-btn sv-btn--light sv-btn--lg">
-                {hero.secondaryCta}
-              </Link>
-            </div>
+            <FascicoloDemo />
           </div>
         </div>
-        <Rail tiles={tiles} label="Un articolo d'esempio, dalla scheda del fornitore al link per il cliente" note="Esempi con nomi e dati fittizi." />
       </section>
 
-      <section className="sv-section" aria-label="Il PPWR in tre numeri">
-        <div className="sv-wrap">
-          <Facts
-            label="Il PPWR in tre numeri"
-            items={[
-              { value: "1 per tipo", text: "Di imballaggio: dichiarazione di conformità per ogni unità o gruppo di unità, con tutti i componenti. Reg. (UE) 2025/40, art. 39." },
-              { value: "5 o 10 anni", text: "Di conservazione dei documenti: 5 per gli imballaggi monouso, 10 per quelli riutilizzabili." },
-              { value: "Chi marchia", text: "È fabbricante: se un cliente fa stampare il suo logo sull'imballaggio, gli obblighi principali sono suoi. Reg. (UE) 2025/40, art. 3." },
-            ]}
-          />
-        </div>
-      </section>
-
-      <section className="sv-section--tight" style={{ paddingTop: 0 }} aria-label="Il problema">
-        <div className="sv-wrap">
-          <p className="sv-statement" data-sv-words>
-            <TwoTone
-              a="Dal 12 agosto 2026 servono documenti, non promesse."
-              b="Per un distributore con centinaia di articoli e decine di fornitori, il difficile è tenere tutto in ordine."
-            />
+      <section className="dx-section" aria-labelledby="numeri-title">
+        <div className="dx-wrap">
+          <div className="dx-head">
+            <p className="dx-tab">
+              <b>01</b> Il PPWR in tre numeri
+            </p>
+            <h2 id="numeri-title" className="dx-h2" data-dx-split="">
+              Dal 12 agosto 2026 servono documenti, <em>non promesse</em>
+            </h2>
+            <p>{site.problem.intro}</p>
+          </div>
+          <div className="dx-facts" role="list">
+            {fatti.map((f, i) => (
+              <div key={f.value} className="dx-fact" role="listitem" data-dx-in={i}>
+                <strong>{f.value}</strong>
+                <p>{f.text}</p>
+                <span className="dx-ref">{f.ref}</span>
+              </div>
+            ))}
+          </div>
+          <p className="dx-statement" data-dx-words="" style={{ marginTop: "clamp(96px, 12vw, 168px)" }}>
+            Per un distributore con centinaia di articoli e decine di fornitori, <em>il difficile è tenere tutto in ordine.</em>
           </p>
         </div>
       </section>
 
-      <section className="sv-section" style={{ paddingTop: 0 }} aria-label="Scegli il tuo caso">
-        <div className="sv-wrap sv-duo">
-          <Reveal>
-            <Link href="#come-funziona" className="sv-big-tile" data-tone="t2" style={{ height: "100%" }}>
-              <p className="sv-label" style={{ color: "inherit", opacity: 0.8 }}>Vendo imballaggi</p>
-              <h2 className="sv-h3">Sono un distributore</h2>
-              <p>Centinaia di articoli, decine di fornitori: un fascicolo per ogni codice e un link per i tuoi clienti.</p>
-              <span className="sv-arrow" aria-hidden="true">
-                <ArrowRight size={22} />
-              </span>
-            </Link>
-          </Reveal>
-          <Reveal delay={80}>
-            <Link href="#quiz" className="sv-big-tile" data-tone="ink" style={{ height: "100%" }}>
-              <p className="sv-label" style={{ color: "inherit", opacity: 0.8 }}>Compro con il mio marchio</p>
-              <h2 className="sv-h3">Faccio stampare il mio marchio sugli imballaggi</h2>
-              <p>Il tuo fornitore ti ha parlato del PPWR? Scopri in 30 secondi se sei &quot;fabbricante&quot; e cosa ti serve.</p>
-              <span className="sv-arrow" aria-hidden="true">
-                <ArrowRight size={22} />
-              </span>
-            </Link>
-          </Reveal>
+      <section className="dx-section" style={{ paddingTop: 0 }} aria-label="Scegli il tuo caso">
+        <div className="dx-wrap dx-paths">
+          <Link href="#come-funziona" className="dx-path" data-tab="Vendo imballaggi" data-dx-file="">
+            <h2>Sono un distributore</h2>
+            <p>Centinaia di articoli, decine di fornitori: un fascicolo per ogni codice e un link per i tuoi clienti.</p>
+            <span className="dx-go">
+              Come funziona <ArrowRight size={20} aria-hidden="true" />
+            </span>
+          </Link>
+          <Link href="#quiz" className="dx-path dx-path--dark" data-tab="Compro con il mio marchio" data-dx-file="">
+            <h2>Faccio stampare il mio marchio sugli imballaggi</h2>
+            <p>Il tuo fornitore ti ha parlato del PPWR? Scopri in 30 secondi se sei &quot;fabbricante&quot; e cosa ti serve.</p>
+            <span className="dx-go">
+              Fai il test <ArrowRight size={20} aria-hidden="true" />
+            </span>
+          </Link>
         </div>
       </section>
 
-      <section className="sv-section sv-section--gray" aria-labelledby="regole-title">
-        <div className="sv-wrap">
-          <Head
-            id="regole-title"
-            label="Cosa chiede il PPWR"
-            title="Quattro regole che cambiano il tuo archivio"
-            intro={`Estratti in parole semplici, con il riferimento accanto. Date e articoli ${VERIFIED}.`}
-          />
-          <Reveal>
-            <ol className="sv-rows">
-              {regole.map((r, i) => (
-                <li key={r.ref + i}>
-                  <span className="sv-rows-n">{String(i + 1).padStart(2, "0")}</span>
-                  <p className="sv-rows-text">{r.text}</p>
-                  <span className="sv-rows-meta">
-                    <strong>{r.ref}</strong>
-                    {VERIFIED}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
+      <section className="dx-section dx-tinted" aria-labelledby="regole-title">
+        <div className="dx-wrap">
+          <div className="dx-head">
+            <p className="dx-tab">
+              <b>02</b> Cosa chiede il PPWR
+            </p>
+            <h2 id="regole-title" className="dx-h2" data-dx-split="">
+              Quattro regole che cambiano <em>il tuo archivio</em>
+            </h2>
+            <p>Estratti in parole semplici, con il riferimento accanto. Date e articoli {VERIFIED}.</p>
+          </div>
+          <ol className="dx-rules">
+            {regole.map((r, i) => (
+              <li key={r.ref + i}>
+                <span className="n" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <p>{r.text}</p>
+                <span className="ref">
+                  <strong>{r.ref}</strong>
+                  {VERIFIED}
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section id="come-funziona" className="sv-section" aria-labelledby="come-funziona-title">
-        <div className="sv-wrap">
-          <Head id="come-funziona-title" label="Come funziona" title={steps.title} intro={steps.intro} />
-          <Stack items={stack} />
-          <Reveal>
-            <div className="sv-actions" style={{ marginTop: 48 }}>
-              <Link href="/demo" className="sv-btn sv-btn--dark sv-btn--lg">
-                {hero.primaryCta} <ArrowRight size={18} aria-hidden="true" />
-              </Link>
+      <section id="come-funziona" className="dx-steps dx-section" aria-labelledby="come-funziona-title">
+        <div className="dx-wrap">
+          <div className="dx-head" style={{ marginBottom: 0 }}>
+            <p className="dx-tab">
+              <b>03</b> Come funziona
+            </p>
+            <h2 id="come-funziona-title" className="dx-h2" data-dx-split="">
+              {steps.title}
+            </h2>
+            <p>{steps.intro}</p>
+          </div>
+          <div className="dx-steps-track">
+            <div className="dx-steps-sticky">
+              <div className="dx-steps-col">
+                <span className="dx-steps-bar" aria-hidden="true" />
+                <ol className="dx-steps-list">
+                  {steps.items.map((s, i) => (
+                    <li key={s.title}>
+                      <span className="n dx-mono">Passo {String(i + 1).padStart(2, "0")}</span>
+                      <h3>{s.title}</h3>
+                      <p>{s.text}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <Panels />
             </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="sv-section" style={{ paddingTop: 0 }} aria-labelledby="registro-title">
-        <div className="sv-wrap">
-          <Head
-            id="registro-title"
-            label="Il perimetro"
-            title="Cosa fa Dichiaro, e cosa no"
-            intro="Ti diciamo prima dove finisce il nostro lavoro: è il modo più semplice per fidarti del resto."
-          />
-          <div className="sv-duo">
-            <Reveal>
-              <div className="sv-scope" data-tone="t1">
-                <h3 className="sv-h3">Fa</h3>
-                <ul>
-                  {fa.map((f) => (
-                    <li key={f}>
-                      <Check size={20} aria-hidden="true" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-            <Reveal delay={80}>
-              <div className="sv-scope" data-tone="ink">
-                <h3 className="sv-h3">Non fa</h3>
-                <ul>
-                  {nonFa.map((f) => (
-                    <li key={f}>
-                      <Minus size={20} aria-hidden="true" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
+          </div>
+          <div className="sv-actions" style={{ marginTop: 48 }}>
+            <Link href="/demo" className="sv-btn sv-btn--dark sv-btn--lg">
+              {hero.primaryCta} <ArrowRight size={18} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="sv-section sv-section--gray" aria-labelledby="scheda">
-        <div className="sv-wrap">
-          <Head id="scheda" label="Cosa sa fare" title={features.title} intro={features.intro} />
-          <ul className="sv-grid">
+      <section className="dx-section dx-dark dx-on-dark" aria-labelledby="registro-title">
+        <div className="dx-wrap">
+          <div className="dx-head">
+            <p className="dx-tab">
+              <b>04</b> Il perimetro
+            </p>
+            <h2 id="registro-title" className="dx-h2" data-dx-split="">
+              Cosa fa Dichiaro, <em>e cosa no</em>
+            </h2>
+            <p>Ti diciamo prima dove finisce il nostro lavoro: è il modo più semplice per fidarti del resto.</p>
+          </div>
+          <div className="dx-scope">
+            <div data-dx-in="0">
+              <h3>Fa</h3>
+              <ul>
+                {fa.map((f) => (
+                  <li key={f}>
+                    <Check size={20} aria-hidden="true" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div data-dx-in="1">
+              <h3>Non fa</h3>
+              <ul>
+                {nonFa.map((f) => (
+                  <li key={f}>
+                    <Minus size={20} aria-hidden="true" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="dx-section" aria-labelledby="scheda">
+        <div className="dx-wrap">
+          <div className="dx-head">
+            <p className="dx-tab">
+              <b>05</b> Cosa sa fare
+            </p>
+            <h2 id="scheda" className="dx-h2" data-dx-split="">
+              {features.title}
+            </h2>
+            <p>{features.intro}</p>
+          </div>
+          <ul className="dx-features">
             {features.items.map((f, i) => {
               const Icon = icons[f.icon as keyof typeof icons] ?? Check;
               return (
-                <li key={f.title}>
-                  <Reveal delay={(i % 3) * 70}>
-                    <span className="sv-grid-icon">
-                      <Icon size={22} aria-hidden="true" />
-                    </span>
-                    <h3 className="sv-h4">{f.title}</h3>
-                    <p>{f.text}</p>
-                  </Reveal>
+                <li key={f.title} data-dx-in={i % 3}>
+                  <div className="i">
+                    <Icon size={24} aria-hidden="true" />
+                    <span>{String(i + 1).padStart(2, "0")}</span>
+                  </div>
+                  <h3>{f.title}</h3>
+                  <p>{f.text}</p>
                 </li>
               );
             })}
@@ -343,71 +391,85 @@ export default function Home() {
 
       <Extra />
 
-      <section id="prezzi" className="sv-section" style={{ paddingTop: 0 }} aria-labelledby="prezzi-title">
-        <div className="sv-wrap">
-          <Head id="prezzi-title" label="Prezzi" title={pricing.title} intro={pricing.intro} />
+      <section id="prezzi" className="dx-section" aria-labelledby="prezzi-title">
+        <div className="dx-wrap">
+          <div className="dx-head">
+            <p className="dx-tab">
+              <b>06</b> Prezzi · IVA esclusa
+            </p>
+            <h2 id="prezzi-title" className="dx-h2" data-dx-split="">
+              {pricing.title}
+            </h2>
+            <p>{pricing.intro}</p>
+          </div>
           <Plans />
           <p className="sv-small sv-plans-note">{pricing.note}</p>
         </div>
       </section>
 
-      <section id="faq" className="sv-section sv-section--gray" aria-labelledby="faq-title">
-        <div className="sv-wrap sv-faq-grid">
-          <Reveal>
-            <p className="sv-label" style={{ marginBottom: 16 }}>Domande</p>
-            <h2 id="faq-title" className="sv-h2">
-              Domande frequenti
+      <section id="faq" className="dx-section dx-tinted" aria-labelledby="faq-title">
+        <div className="dx-wrap sv-faq-grid">
+          <div>
+            <p className="dx-tab" style={{ marginBottom: 20 }}>
+              <b>07</b> Domande
+            </p>
+            <h2 id="faq-title" className="dx-h2" data-dx-split="">
+              Domande <em>frequenti</em>
             </h2>
-            <p className="sv-lead">
+            <p className="sv-lead" style={{ marginTop: 24 }}>
               Non trovi la risposta? <Link href="/contatti">Scrivici</Link>: rispondiamo noi, da Bergamo, non un bot.
             </p>
-          </Reveal>
+          </div>
           <Faq items={site.faq} />
         </div>
       </section>
 
-      <section className="sv-section" aria-labelledby="guide-title">
-        <div className="sv-wrap">
-          <Head id="guide-title" label="Guide" title="Guide pratiche sul PPWR" intro="Risposte chiare, con data di aggiornamento e fonti ufficiali." />
-          <Reveal>
-            <ol className="sv-links">
-              {guides.map((g) => (
-                <li key={g.slug}>
-                  <Link href={`/guide/${g.slug}`}>
-                    <span className="sv-links-title">
-                      {g.title}
-                      <span className="sv-links-desc">{g.description}</span>
-                    </span>
-                    <span className="sv-links-meta">{g.readingMinutes} min di lettura</span>
-                    <span className="sv-arrow" aria-hidden="true">
-                      <ArrowRight size={20} />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
+      <section className="dx-section" aria-labelledby="guide-title">
+        <div className="dx-wrap">
+          <div className="dx-head">
+            <p className="dx-tab">
+              <b>08</b> Guide
+            </p>
+            <h2 id="guide-title" className="dx-h2" data-dx-split="">
+              Guide pratiche <em>sul PPWR</em>
+            </h2>
+            <p>Risposte chiare, con data di aggiornamento e fonti ufficiali.</p>
+          </div>
+          <ol className="sv-links">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/guide/${g.slug}`}>
+                  <span className="sv-links-title">
+                    {g.title}
+                    <span className="sv-links-desc">{g.description}</span>
+                  </span>
+                  <span className="sv-links-meta">{g.readingMinutes} min di lettura</span>
+                  <span className="sv-arrow" aria-hidden="true">
+                    <ArrowRight size={20} />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section className="sv-section" style={{ paddingTop: 0 }} aria-labelledby="cta-title">
-        <div className="sv-wrap">
-          <Reveal>
-            <div className="sv-cta">
-              <div>
-                <p className="sv-label" style={{ color: "var(--sv-on-ink-muted)", marginBottom: 20 }}>
-                  La prova
-                </p>
-                <h2 id="cta-title" className="sv-h2">
-                  {finalCta.title}
-                </h2>
-                <p className="sv-lead">{finalCta.text}</p>
-              </div>
-              <div className="sv-cta-form">
-                <LeadForm topics={site.contact.topics} compact />
-              </div>
+      <section className="dx-section" style={{ paddingTop: 0 }} aria-labelledby="cta-title">
+        <div className="dx-wrap" style={{ paddingTop: 30 }}>
+          <div className="sv-cta dx-cta" data-dx-file="">
+            <div>
+              <p className="sv-label" style={{ color: "var(--forest-muted)", marginBottom: 20 }}>
+                La prova
+              </p>
+              <h2 id="cta-title" className="sv-h2">
+                {finalCta.title}
+              </h2>
+              <p className="sv-lead">{finalCta.text}</p>
             </div>
-          </Reveal>
+            <div className="sv-cta-form">
+              <LeadForm topics={site.contact.topics} compact />
+            </div>
+          </div>
         </div>
       </section>
 

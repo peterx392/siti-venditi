@@ -3,9 +3,11 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { Motion } from "@/components/Motion";
+import { IoMotion } from "@/components/ed/IoMotion";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 import "../site.css";
+import "../inordine-ed.css";
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
@@ -17,6 +19,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <main id="contenuto">{children}</main>
       <Footer />
       <Motion />
+      <IoMotion />
       <JsonLd data={organizationSchema()} />
       <JsonLd data={websiteSchema()} />
     </div>
