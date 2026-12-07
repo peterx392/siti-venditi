@@ -1,3 +1,4 @@
+import { jsonrepair } from "jsonrepair";
 import Anthropic from "@anthropic-ai/sdk";
 
 let client: Anthropic | null | undefined;
@@ -28,7 +29,13 @@ export function parseJson<T>(raw: string): T {
   const start = body.indexOf("{");
   const end = body.lastIndexOf("}");
   if (start === -1 || end === -1) throw new Error("Risposta del modello senza JSON");
-  return JSON.parse(body.slice(start, end + 1)) as T;
+  const slice = body.slice(start, end + 1);
+  try {
+    return JSON.parse(slice) as T;
+  } catch {
+    // Il modello a volte lascia virgolette non escapate o virgole mancanti: si ripara invece di fallire.
+    return JSON.parse(jsonrepair(slice)) as T;
+  }
 }
 
 export type UploadedFile = { name: string; type: string; data: string };
