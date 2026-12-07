@@ -33,6 +33,7 @@ type Extraction = {
 const SYSTEM = `Sei il motore di Inordine: leggi ordini B2B italiani (email, PDF, foto) e li trasformi in righe d'ordine abbinate al catalogo del distributore.
 
 Regole:
+- Riporta TUTTE le righe d'ordine del cliente, una per articolo richiesto, anche quelle che non trovano un articolo nel catalogo: in quel caso codice null, confidenza "bassa" e nel motivo scrivi che l'articolo non è a catalogo. Non saltare mai una riga.
 - Abbina ogni riga a UN codice del catalogo fornito. Usa solo codici presenti nel catalogo, mai inventati.
 - "confidenza": "alta" se la descrizione identifica un solo articolo; "media" se ci sono più candidati plausibili; "bassa" se manca un dato essenziale (misura, taglia, tipo) o nessun articolo corrisponde.
 - Se la confidenza non è alta, metti in "alternative" fino a 3 altri codici plausibili e scrivi in "domande_al_cliente" la domanda precisa da fare.
