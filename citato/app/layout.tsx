@@ -12,7 +12,7 @@ import "./app.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: `${site.name} · ${site.tagline}`, template: `%s · ${site.name}` },
-  description: site.description,
+  description: site.metaDescription,
   keywords: site.keywords,
   applicationName: site.name,
   alternates: { canonical: "/" },
@@ -21,12 +21,18 @@ export const metadata: Metadata = {
     locale: site.locale,
     siteName: site.name,
     title: `${site.name} · ${site.tagline}`,
-    description: site.description,
+    description: site.metaDescription,
     url: "/",
   },
-  twitter: { card: "summary_large_image", title: site.name, description: site.description },
+  twitter: { card: "summary_large_image", title: site.name, description: site.metaDescription },
   robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   formatDetection: { telephone: false },
+  // Verifica di Google Search Console e Bing Webmaster Tools con il meta tag: su un sottodominio vercel.app la verifica DNS non è possibile.
+  // Basta impostare le variabili su Vercel e ripubblicare; senza variabili non viene scritto nulla.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export const viewport: Viewport = { themeColor, width: "device-width", initialScale: 1 };

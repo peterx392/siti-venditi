@@ -20,12 +20,12 @@ function YesNo({ label, hint, value, onChange }: { label: string; hint: string; 
   );
 }
 
-export function Analyze({ articles, preselect }: { articles: A[]; preselect: string }) {
+export function Analyze({ articles, preselect, example }: { articles: A[]; preselect: string; example?: string }) {
   const router = useRouter();
   const pre = articles.find((a) => a.id === preselect);
   const [articleId, setArticleId] = useState(pre?.id ?? "");
   const [file, setFile] = useState<PickedFile | null>(null);
-  const [text, setText] = useState("");
+  const [text, setText] = useState(example ?? "");
   const [ownBrand, setOwnBrand] = useState(pre?.own_brand ?? false);
   const [food, setFood] = useState(pre?.food_contact ?? false);
   const [reusable, setReusable] = useState(pre?.reusable ?? false);
@@ -67,6 +67,12 @@ export function Analyze({ articles, preselect }: { articles: A[]; preselect: str
   return (
     <form className="app-grid-main" onSubmit={submit}>
       <section className="card stack">
+        {example && (
+          <p className="alert alert-info" style={{ margin: 0 }}>
+            Scheda d&apos;esempio: fornitore e dati sono inventati, servono solo a vedere come nasce un fascicolo. Premi &quot;Analizza&quot; e poi elimina il
+            fascicolo quando vuoi.
+          </p>
+        )}
         <div className="field">
           Documento del fornitore
           <FilePicker value={file} onChange={setFile} hint="PDF, foto o TXT · max 3,5 MB" />

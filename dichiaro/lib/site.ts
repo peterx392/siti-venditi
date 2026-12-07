@@ -7,6 +7,8 @@ export const site: SiteConfig = {
   tagline: "Il fascicolo PPWR per chi vende imballaggi",
   description:
     "Dichiaro raccoglie e organizza dichiarazioni di conformità e schede tecniche dei fornitori per ogni articolo di imballaggio, segnala cosa manca per il Regolamento (UE) 2025/40 e le mette a disposizione dei tuoi clienti con un link.",
+  metaDescription:
+    "Dichiaro raccoglie schede e dichiarazioni dei fornitori per ogni imballaggio, segnala cosa manca per il PPWR (Reg. UE 2025/40) e le condivide con i clienti.",
   keywords: [
     "PPWR",
     "regolamento imballaggi 2025/40",
@@ -111,7 +113,7 @@ export const site: SiteConfig = {
     },
     {
       q: "Quali sono le sanzioni in Italia?",
-      a: "Il PPWR lascia agli Stati membri la definizione delle sanzioni, da notificare alla Commissione entro il 12 febbraio 2027. In Italia la delega per il decreto sanzionatorio (art. 14 della legge 17 marzo 2026 n. 36) ha scadenza 9 dicembre 2026: verifica in Gazzetta Ufficiale se il decreto è stato pubblicato, con importi e autorità competenti.",
+      a: "Il PPWR lascia agli Stati membri la definizione delle sanzioni, da notificare alla Commissione entro il 12 febbraio 2027. In Italia la delega è nell'art. 14 della legge 17 marzo 2026 n. 36: il 3 dicembre 2026 il Consiglio dei ministri ha approvato in esame preliminare lo schema di decreto legislativo, che introduce il sistema sanzionatorio e indica il Ministero dell'Ambiente come autorità competente; gli importi non sono ancora pubblicati. Verifica il testo definitivo in Gazzetta Ufficiale.",
     },
     {
       q: "Dichiaro certifica che i miei imballaggi sono conformi?",

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Info } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { Demo } from "@/components/product/Demo";
+import { demoSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,6 +14,7 @@ export const metadata: Metadata = {
 export default function DemoPage() {
   return (
     <section className="section page-top">
+      <JsonLd data={demoSchema()} />
       <div className="container">
         <p className="eyebrow">Demo gratuita</p>
         <h1 className="h1">{site.demo.title}</h1>

@@ -24,7 +24,7 @@
 - Non certifica la conformità: organizza e verifica i documenti. La responsabilità resta dell'operatore economico.
 
 ## Schermate
-- Panoramica · Articoli · Fascicolo (dettaglio) · Analizza scheda · Fornitori e richieste · Impostazioni e abbonamento · Pagina pubblica /f/[codice]
+- Panoramica (con "Primi passi" finché non sono fatti: prima scheda, ruolo, richiesta al fornitore, link al cliente; scheda d'esempio in `/app/analizza?esempio=1`) · Articoli · Fascicolo (dettaglio) · Analizza scheda · Fornitori e richieste · Impostazioni e abbonamento · Pagina pubblica /f/[codice]
 
 ## Piani e limiti
 - Distributore 149 €/mese: 300 articoli · Distributore Pro 349 €/mese: 2.000 articoli e link per i clienti. Check PPWR (290 € una tantum) resta un servizio su contatto.

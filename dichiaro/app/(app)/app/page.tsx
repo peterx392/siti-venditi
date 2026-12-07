@@ -1,6 +1,7 @@
-import { ArrowRight, FileSearch } from "lucide-react";
+import { FileSearch } from "lucide-react";
 import Link from "next/link";
 import { PageHead } from "@/components/app/AppShell";
+import { SetupGuide, type SetupStep } from "@/components/app/SetupGuide";
 import { planOf, requireSubscriber } from "@/lib/account";
 import { select } from "@/lib/db";
 import type { Article, RequestRow } from "@/lib/fascicolo";
@@ -10,7 +11,7 @@ export const metadata = { title: "Panoramica" };
 
 const DATES = [
   { when: "12 agosto 2026", what: "Il PPWR si applica: dichiarazione UE e documentazione tecnica per ogni imballaggio." },
-  { when: "9 dicembre 2026", what: "Scadenza della delega per il decreto italiano sulle sanzioni (legge 36/2026, art. 14): verifica in Gazzetta Ufficiale." },
+  { when: "3 dicembre 2026", what: "Il Consiglio dei ministri approva in esame preliminare lo schema di decreto italiano (sistema sanzionatorio, banca dati nazionale degli imballaggi): importi non ancora pubblicati, verifica in Gazzetta Ufficiale." },
   { when: "12 febbraio 2027", what: "Gli Stati membri notificano le sanzioni alla Commissione." },
   { when: "12 agosto 2028", what: "Etichettatura armonizzata UE obbligatoria." },
 ];
@@ -29,6 +30,61 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
   const late = open.filter((r) => r.sent_at && Date.now() - new Date(r.sent_at).getTime() > 10 * 864e5);
   const drafts = requests.filter((r) => r.status === "bozza");
   const worst = [...withGaps].sort((a, b) => a.completeness - b.completeness).slice(0, 6);
+  const canShare = !!plan?.caps.share;
+  const unclear = articles.find((a) => a.role === "da_capire");
+  const target = unclear ?? worst[0] ?? articles[0];
+
+  // Primi passi (setup assistant): ogni passo si segna da solo dai dati dell'account.
+  const steps: SetupStep[] = [
+    {
+      title: "Analizza la prima scheda tecnica",
+      done: articles.length > 0,
+      body: (
+        <p>
+          Carica la scheda o la dichiarazione del fornitore di un articolo che vendi spesso. Dichiaro crea il fascicolo, legge componenti e documenti e segna
+          cosa manca. Non hai una scheda a portata di mano? Prova con quella d&apos;esempio.
+        </p>
+      ),
+      actions: (
+        <>
+          <Link href="/app/analizza" className="btn btn-primary">Analizza una scheda</Link>
+          <Link href="/app/analizza?esempio=1" className="btn btn-ghost">Prova con una scheda d&apos;esempio</Link>
+        </>
+      ),
+    },
+    {
+      title: "Chiarisci il tuo ruolo sull'articolo",
+      done: articles.length > 0 && !unclear,
+      body: (
+        <p>
+          Se sull&apos;imballaggio c&apos;è il tuo marchio o quello di un tuo cliente, chi lo fa fabbricare è il fabbricante e redige la dichiarazione UE.
+          Rispondi alla domanda in cima al fascicolo: le voci da raccogliere dipendono da questo.
+        </p>
+      ),
+      actions: target ? <Link href={`/app/articoli/${target.id}`} className="btn btn-primary">Apri il fascicolo {target.code}</Link> : undefined,
+    },
+    {
+      title: "Prepara la richiesta al fornitore",
+      done: requests.length > 0,
+      body: (
+        <p>
+          Dal fascicolo, &quot;Chiedi al fornitore&quot; prepara l&apos;email con i documenti mancanti. La mandi tu; Dichiaro tiene il conto delle risposte e
+          dei solleciti.
+        </p>
+      ),
+      actions: target ? <Link href={`/app/articoli/${target.id}`} className="btn btn-primary">Vai al fascicolo</Link> : undefined,
+    },
+    ...(canShare
+      ? [
+          {
+            title: "Condividi un fascicolo con un cliente",
+            done: articles.some((a) => a.share_enabled),
+            body: <p>Accendi &quot;Condividi il fascicolo&quot;: il cliente vede checklist e documenti da un link in sola lettura, che puoi spegnere quando vuoi.</p>,
+            actions: target ? <Link href={`/app/articoli/${target.id}`} className="btn btn-primary">Apri il fascicolo {target.code}</Link> : undefined,
+          },
+        ]
+      : []),
+  ];
 
   return (
     <>
@@ -41,19 +97,11 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
           </Link>
         }
       />
-      {benvenuto && <p className="alert alert-info">Abbonamento attivo. Parti caricando la scheda tecnica di un articolo che vendi spesso.</p>}
+      {benvenuto && <p className="alert alert-info">Abbonamento attivo. Qui sotto trovi i primi passi: in pochi minuti hai il primo fascicolo e la richiesta per il fornitore.</p>}
 
-      {articles.length === 0 ? (
-        <div className="app-empty">
-          <FileSearch size={28} aria-hidden="true" />
-          <h2 className="h3">Il primo fascicolo in due minuti</h2>
-          <p>Carica la scheda tecnica di un imballaggio (PDF o foto). Dichiaro legge componenti e documenti, segna cosa manca e prepara la richiesta al fornitore.</p>
-          <div className="row-actions">
-            <Link href="/app/analizza" className="btn btn-primary">Analizza una scheda <ArrowRight size={18} aria-hidden="true" /></Link>
-            <Link href="/app/articoli" className="btn btn-ghost">Oppure importa l&apos;elenco articoli</Link>
-          </div>
-        </div>
-      ) : (
+      <SetupGuide steps={steps} />
+
+      {articles.length > 0 && (
         <>
           <div className="kpis">
             <div className="kpi">

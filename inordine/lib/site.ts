@@ -7,6 +7,8 @@ export const site: SiteConfig = {
   tagline: "Gli ordini dei clienti, già nel gestionale",
   description:
     "Inordine legge gli ordini che arrivano via email, PDF, foto e WhatsApp, trova i codici articolo giusti nel tuo catalogo e li prepara per il gestionale. Tu confermi con un clic.",
+  metaDescription:
+    "Inordine legge gli ordini da email, PDF e foto, abbina i codici del tuo catalogo e li prepara per il gestionale. Tu controlli e confermi con un clic.",
   keywords: [
     "automazione inserimento ordini",
     "ordini da email a gestionale",

@@ -4,7 +4,18 @@ import { Copy, FileText, Link2, Send, Trash2, Upload } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ROLE_LABEL, STATUS_BADGE, STATUS_LABEL, type Article, type Status } from "@/lib/fascicolo-types";
+import { ROLE_LABEL, STATUS_LABEL, type Article, type Status } from "@/lib/fascicolo-types";
+
+/**
+ * Stato delle voci come in una task list (GOV.UK Design System, docs/design/pattern.md):
+ * colore solo su ciò che chiede un'azione, "Presente" in testo semplice, "Non serve" grigio e non attivo.
+ */
+const TASK_CLASS: Record<Status, string> = {
+  mancante: "task-todo",
+  da_verificare: "task-check",
+  presente: "task-done",
+  non_applicabile: "task-off",
+};
 
 type Doc = { id: string; name: string; kind: string | null; date: string | null; created_at: string; hasFile: boolean };
 
@@ -39,6 +50,15 @@ export function Fascicolo({
   }
 
   const gaps = article.checklist.filter((c) => c.status === "mancante" || c.status === "da_verificare").length;
+  const relevant = article.checklist.filter((c) => c.status !== "non_applicabile");
+  const nDone = relevant.filter((c) => c.status === "presente").length;
+  const nTodo = relevant.filter((c) => c.status === "mancante").length;
+  const nCheck = relevant.filter((c) => c.status === "da_verificare").length;
+  const summary = [
+    `${nDone} di ${relevant.length} voci a posto`,
+    nTodo ? `${nTodo} da chiedere` : "",
+    nCheck ? `${nCheck} da verificare` : "",
+  ].filter(Boolean).join(" · ");
 
   return (
     <div className="app-grid-main">
@@ -46,7 +66,10 @@ export function Fascicolo({
         {msg && <p className="alert alert-warn" role="alert">{msg}</p>}
         <section className="card">
           <div className="row-actions" style={{ justifyContent: "space-between" }}>
-            <h2 className="h3" style={{ margin: 0 }}>Checklist PPWR</h2>
+            <div>
+              <h2 className="h3" style={{ margin: 0 }}>Checklist PPWR</h2>
+              <p className="task-summary" aria-live="polite">{summary}</p>
+            </div>
             <div className="row-actions">
               <Link href={`/app/analizza?articolo=${article.id}`} className="btn btn-secondary btn-sm">
                 <Upload size={16} aria-hidden="true" /> Aggiungi un documento
@@ -58,9 +81,22 @@ export function Fascicolo({
               )}
             </div>
           </div>
-          <ul className="list-plain mt-24">
+          {article.role === "da_capire" && (
+            <div className="role-ask mt-24" role="group" aria-labelledby="role-ask-q">
+              <p className="role-ask-kicker">Prima una domanda</p>
+              <p className="role-ask-q" id="role-ask-q">Sull&apos;imballaggio c&apos;è il tuo marchio o quello di un tuo cliente?</p>
+              <p className="field-hint" style={{ margin: 0 }}>
+                Chi fa fabbricare un imballaggio con il proprio nome o marchio è il fabbricante e redige la dichiarazione UE (art. 3). Puoi cambiare risposta quando vuoi.
+              </p>
+              <div className="row-actions">
+                <button type="button" className="btn btn-secondary" onClick={() => patch({ own_brand: true })}>Sì, c&apos;è un marchio</button>
+                <button type="button" className="btn btn-secondary" onClick={() => patch({ own_brand: false, role: "distributore" })}>No, lo vendo com&apos;è</button>
+              </div>
+            </div>
+          )}
+          <ul className="task-list mt-24">
             {article.checklist.map((c) => (
-              <li key={c.key} className={`check-row ${c.status === "non_applicabile" ? "is-done" : ""}`}>
+              <li key={c.key} className={`task-row ${TASK_CLASS[c.status]}`}>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <p className="check-title">{c.label}</p>
                   <p className="field-hint" style={{ margin: "2px 0 0" }}>{c.ref} · {help[c.key]}</p>
@@ -68,17 +104,17 @@ export function Fascicolo({
                   {c.source && <p className="field-hint" style={{ margin: "4px 0 0" }}>Fonte: {c.source}</p>}
                 </div>
                 {c.status === "non_applicabile" ? (
-                  <span className={`badge ${STATUS_BADGE[c.status]}`}>{STATUS_LABEL[c.status]}</span>
+                  <span className="task-status">{STATUS_LABEL[c.status]}</span>
                 ) : (
                   <select
-                    className={`status-select ${STATUS_BADGE[c.status]}`}
+                    className={`task-select ${TASK_CLASS[c.status]}`}
                     value={c.status}
                     aria-label={`Stato di ${c.label}`}
                     onChange={(e) => patch({ item: { key: c.key, status: e.target.value as Status } })}
                   >
                     <option value="presente">Presente</option>
                     <option value="da_verificare">Da verificare</option>
-                    <option value="mancante">Manca</option>
+                    <option value="mancante">Da chiedere</option>
                   </select>
                 )}
               </li>

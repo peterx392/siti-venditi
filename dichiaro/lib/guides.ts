@@ -7,7 +7,7 @@ export const guides: Guide[] = [
     title: "PPWR: cosa devono fare i distributori di imballaggi dal 12 agosto 2026",
     description:
       "Gli obblighi del Regolamento (UE) 2025/40 spiegati dal punto di vista di chi compra e rivende imballaggi: documenti da avere, verifiche, rapporti con fornitori e clienti.",
-    updated: "2026-12-06",
+    updated: "2026-12-07",
     readingMinutes: 8,
     answer:
       "Dal 12 agosto 2026 il PPWR si applica in tutta l'UE. Chi immette imballaggi sul mercato deve poter esibire una dichiarazione UE di conformità supportata da documentazione tecnica, redatta dal fabbricante per ogni unità o gruppo di unità di imballaggio. Il distributore non la firma, ma deve verificare che esista, raccogliere i documenti dai fornitori e metterli a disposizione dei clienti, soprattutto di quelli che fanno stampare il proprio marchio e diventano fabbricanti.",
@@ -16,7 +16,7 @@ export const guides: Guide[] = [
       "La dichiarazione di conformità la redige il fabbricante, non il distributore.",
       "Chi fa stampare il proprio marchio sull'imballaggio è considerato fabbricante.",
       "La documentazione va conservata 5 anni (monouso) o 10 anni (riutilizzabili).",
-      "Le sanzioni italiane dipendono dal decreto attuativo, atteso entro il 9 dicembre 2026: verifica la Gazzetta Ufficiale.",
+      "Le sanzioni italiane arriveranno con il decreto legislativo approvato in esame preliminare il 3 dicembre 2026: gli importi non sono ancora pubblicati.",
     ],
     sections: [
       {
@@ -57,7 +57,7 @@ export const guides: Guide[] = [
       {
         heading: "Le sanzioni",
         body: [
-          "Il PPWR lascia agli Stati membri il compito di definire sanzioni effettive, proporzionate e dissuasive, da notificare alla Commissione entro il 12 febbraio 2027. In Italia la delega per il decreto è contenuta nell'art. 14 della legge 17 marzo 2026 n. 36, con scadenza 9 dicembre 2026. Controlla il testo pubblicato in Gazzetta Ufficiale per importi e autorità competenti.",
+          "Il PPWR lascia agli Stati membri il compito di definire sanzioni effettive, proporzionate e dissuasive, da notificare alla Commissione entro il 12 febbraio 2027. In Italia la delega per il decreto è contenuta nell'art. 14 della legge 17 marzo 2026 n. 36: il 3 dicembre 2026 il Consiglio dei ministri ha approvato in esame preliminare lo schema di decreto legislativo, che introduce il sistema sanzionatorio e indica il Ministero dell'Ambiente come autorità competente; gli importi non sono ancora pubblicati. Lo schema prevede anche una banca dati nazionale degli imballaggi e limita gli obblighi di responsabilità estesa ai produttori. Controlla il testo definitivo in Gazzetta Ufficiale per importi e fattispecie.",
         ],
       },
     ],
@@ -82,6 +82,7 @@ export const guides: Guide[] = [
       { title: "ItaliaOggi: chi marchia l'imballaggio è detto fabbricante", url: "https://www.italiaoggi.it/diritto-e-fisco/diritto-e-impresa/chi-marchia-limballaggio-e-detto-fabbricante-chi-lo-fa-e-il-fornitore-bohrywts" },
       { title: "ItaliaOggi: imballaggi già immessi sul mercato", url: "https://www.italiaoggi.it/diritto-e-fisco/diritto-e-impresa/un-imballaggio-e-considerato-gia-sul-mercato-anche-se-resta-in-magazzino-roa96f3o" },
       { title: "Foodtimes: PPWR e sanzioni nazionali", url: "https://www.foodtimes.eu/it/sistemi-alimentari/ppwr-rappresentante-autorizzato-mercato-interno-riforma-urgente/" },
+      { title: "Certifico: imballaggi, schema di decreto di adeguamento alle nuove regole UE (CdM 3/12/2026)", url: "https://certifico.com/ambiente/legislazione-ambiente/imballaggi-schema-di-decreto-di-adeguamento-alle-nuove-regole-ue" },
     ],
   },
   {

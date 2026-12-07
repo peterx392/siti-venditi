@@ -25,6 +25,8 @@ export type SiteConfig = {
   domain: string;
   tagline: string;
   description: string;
+  /** Descrizione breve per i risultati di ricerca (meta description, massimo ~155 caratteri). */
+  metaDescription: string;
   keywords: string[];
   locale: "it_IT";
   /** Etichette dei pulsanti dell'header: al massimo due CTA coerenti in tutto il sito. */

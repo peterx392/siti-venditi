@@ -127,6 +127,26 @@ Rispondi SOLO con JSON:
  "docKind":"scheda tecnica|dichiarazione di conformità|certificato|altro",
  "docDate":"AAAA-MM-GG o null"}`;
 
+/** Lettura minima senza AI: codice articolo, nome e fornitore dalle righe del testo. */
+export function guessFromText(text: string): { code: string | null; name: string | null; supplier: string | null } {
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const supplierLine = lines.find((l) => /^(fornitore|produttore|fabbricante|ditta)\s*:/i.test(l));
+  const headed = lines[0]?.match(/^scheda tecnica\s*[–—-]\s*(.+)$/i)?.[1];
+  const supplier = (supplierLine ? supplierLine.replace(/^[^:]+:\s*/, "") : headed ?? "").slice(0, 120).trim() || null;
+  const codeRe = /\b([A-Z]{2,6}[-/]?\d{2,6}(?:[-/][A-Z0-9]{1,6})?)\b/;
+  const codeLine = lines.find((l) => codeRe.test(l) && !/^(revisione|rev\.|data)\b/i.test(l));
+  const code = codeLine?.match(codeRe)?.[1] ?? null;
+  let name: string | null = null;
+  if (codeLine && code) {
+    name = codeLine.slice(codeLine.indexOf(code) + code.length).replace(/^[\s:·.\-–]+/, "").split(/[.;]/)[0].trim() || null;
+  }
+  if (!name) {
+    const art = lines.find((l) => /^(articolo|prodotto|descrizione)\s*:/i.test(l));
+    name = art ? art.replace(/^[^:]+:\s*/, "").trim() || null : null;
+  }
+  return { code, name: name ? name.slice(0, 120) : null, supplier };
+}
+
 export type AnalyzeInput = {
   text: string;
   file: UploadedFile | null;
@@ -138,11 +158,18 @@ export async function analyzeSheet(input: AnalyzeInput): Promise<{ ok: true; dat
   const ai = anthropic();
   if (!ai) {
     // Senza AI: fascicolo vuoto da compilare a mano, così l'app resta usabile.
+    // Dal testo incollato si ricavano almeno codice, nome e fornitore, così il fascicolo non nasce anonimo.
+    const guess = guessFromText(input.text);
     return {
       ok: true,
       usedAi: false,
       data: {
-        article: { name: input.known?.name || input.file?.name?.replace(/\.[a-z]+$/i, "") || "Nuovo articolo", code: input.known?.code ?? null, supplier: null, use: "" },
+        article: {
+          name: input.known?.name || guess.name || input.file?.name?.replace(/\.[a-z]+$/i, "") || "Nuovo articolo",
+          code: input.known?.code ?? guess.code,
+          supplier: guess.supplier,
+          use: "",
+        },
         components: [],
         checks: [],
         missing: [],

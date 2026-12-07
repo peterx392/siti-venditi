@@ -8,7 +8,7 @@ const deadlines = [
     text: "Applicazione generale: dichiarazione di conformità e documentazione tecnica, limiti su PFAS negli imballaggi a contatto con alimenti e su metalli pesanti.",
     now: true,
   },
-  { date: "Dicembre 2026", text: "Decreto italiano sulle sanzioni: delega con scadenza 9 dicembre 2026 (legge 36/2026, art. 14). Verifica in Gazzetta Ufficiale se è stato pubblicato." },
+  { date: "3 dicembre 2026", text: "Il Consiglio dei ministri approva in esame preliminare lo schema di decreto italiano (legge 36/2026, art. 14): sistema sanzionatorio e Ministero dell'Ambiente autorità competente. Importi non ancora pubblicati." },
   { date: "12 febbraio 2027", text: "Termine per gli Stati membri per notificare alla Commissione il regime sanzionatorio." },
   { date: "12 agosto 2028", text: "Diventa obbligatoria l'etichettatura armonizzata per la raccolta differenziata." },
   { date: "Dal 2030", text: "Si applicano i criteri di progettazione per la riciclabilità e altri obblighi su riuso e riduzione." },

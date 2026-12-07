@@ -7,6 +7,8 @@ export const site: SiteConfig = {
   tagline: "Fatti consigliare dall'intelligenza artificiale",
   description:
     "Citato misura se ChatGPT, Claude, Gemini e Perplexity consigliano la tua attività quando i clienti chiedono, ti mostra chi compare al posto tuo e ti dà le azioni pronte per migliorare: sito, recensioni, fonti e social.",
+  metaDescription:
+    "Citato controlla se ChatGPT, Claude, Gemini e Perplexity consigliano la tua attività, mostra chi compare al posto tuo e ti dà le azioni per migliorare.",
   keywords: [
     "GEO",
     "generative engine optimization",

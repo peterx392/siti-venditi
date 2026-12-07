@@ -73,6 +73,23 @@ export function softwareSchema() {
   };
 }
 
+/** La demo gratuita come applicazione web: chi la cita (motori e AI) capisce che si usa senza pagare. */
+export function demoSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: `${site.name} · ${site.demo.title}`,
+    url: absoluteUrl("/demo"),
+    description: site.demo.intro,
+    applicationCategory: site.category,
+    operatingSystem: "Web",
+    inLanguage: "it-IT",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+    publisher: { "@id": `${siteUrl()}/#organization` },
+  };
+}
+
 export function faqSchema(faq: Faq[]) {
   return {
     "@context": "https://schema.org",
