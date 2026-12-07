@@ -2,9 +2,9 @@
 
 import { track } from "@vercel/analytics";
 import { ArrowRight, Download, FileText, LoaderCircle, ScanText, TriangleAlert } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 import { FilePicker, type PickedFile } from "@/components/FilePicker";
+import { LeadForm } from "@/components/LeadForm";
 import { catalog, sampleEmail } from "@/lib/catalog";
 
 type Line = {
@@ -283,10 +283,20 @@ export function Demo() {
               <button type="button" className="btn btn-secondary btn-sm" onClick={() => download("ordine.xml", toXml(result), "application/xml")}>
                 <Download size={16} aria-hidden="true" /> XML
               </button>
-              <Link href="/contatti" className="btn btn-primary btn-sm">
+              <a href="#prova-sui-tuoi-ordini" className="btn btn-primary btn-sm">
                 Provalo con il mio catalogo <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+              </a>
             </div>
+
+            {/* Esperimento E6 (docs/crescita.md): la richiesta di pilota è qui, subito dopo il risultato, invece che su un'altra pagina. */}
+            <section id="prova-sui-tuoi-ordini" className="result-block demo-pilot" aria-labelledby="pilota-titolo">
+              <h3 id="pilota-titolo">Ora sui tuoi ordini, gratis</h3>
+              <p className="small muted">
+                Questo era un catalogo d&apos;esempio. Mandaci il tuo listino (anche un export CSV) e 10 ordini veri: te li restituiamo letti e
+                abbinati ai tuoi codici, da controllare con te in una chiamata. Nessun abbonamento richiesto.
+              </p>
+              <LeadForm topics={["Pilota dalla demo: 10 ordini veri"]} compact />
+            </section>
           </>
         )}
       </div>

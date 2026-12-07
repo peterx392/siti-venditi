@@ -1,13 +1,24 @@
 "use client";
 
-import { Check, Download, LoaderCircle, Plus, RotateCcw, Trash2, X } from "lucide-react";
+import { ArrowDown, Check, Download, LoaderCircle, Plus, RotateCcw, Trash2, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Order, OrderLine } from "@/lib/orders";
 
 type Item = { code: string; description: string; unit: string | null };
 
 const CONF_CLASS = { alta: "", media: "is-mid", bassa: "is-low" } as const;
+
+const needsCheck = (l: OrderLine) => !l.code || !l.qty || l.confidence !== "alta";
+
+/** Posizione della frase della riga nel testo originale (prima uguale, poi senza maiuscole). */
+function findInSource(source: string, phrase: string): [number, number] | null {
+  const p = phrase.trim();
+  if (p.length < 3) return null;
+  let at = source.indexOf(p);
+  if (at < 0) at = source.toLowerCase().indexOf(p.toLowerCase());
+  return at < 0 ? null : [at, at + p.length];
+}
 
 export function OrderReview({ order, catalog, customers }: { order: Order; catalog: Item[]; customers: { id: string; name: string }[] }) {
   const router = useRouter();
@@ -21,7 +32,39 @@ export function OrderReview({ order, catalog, customers }: { order: Order; catal
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const locked = order.status !== "da_verificare";
-  const doubts = lines.filter((l) => !l.code || !l.qty || l.confidence !== "alta").length;
+  const doubts = lines.filter(needsCheck).length;
+  // Revisione riga per riga (registro pattern: UiPath Validation Station): la riga attiva è evidenziata
+  // nel testo originale e "Prossima da controllare" porta alla riga successiva ancora in dubbio.
+  const [active, setActive] = useState<number | null>(null);
+  const rowRefs = useRef<(HTMLTableRowElement | null)[]>([]);
+  const sourceRef = useRef<HTMLPreElement | null>(null);
+  const markRef = useRef<HTMLElement | null>(null);
+  const source = order.raw_excerpt ?? "";
+  const span = active !== null && lines[active] ? findInSource(source, lines[active].raw) : null;
+
+  useEffect(() => {
+    const pre = sourceRef.current;
+    const mark = markRef.current;
+    if (pre && mark) pre.scrollTop = Math.max(0, mark.offsetTop - pre.offsetTop - 48);
+  }, [span?.[0]]);
+
+  function goNext() {
+    const n = lines.length;
+    for (let k = 1; k <= n; k++) {
+      const i = ((active ?? -1) + k) % n;
+      if (needsCheck(lines[i])) {
+        setActive(i);
+        const row = rowRefs.current[i];
+        row?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+        row?.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
+        return;
+      }
+    }
+  }
+
+  function approve(i: number) {
+    setLine(i, { confidence: "alta", reason: "Controllato da te." });
+  }
 
   function setLine(i: number, patch: Partial<OrderLine>) {
     setLines((ls) => ls.map((l, j) => (j === i ? { ...l, ...patch } : l)));
@@ -63,15 +106,61 @@ export function OrderReview({ order, catalog, customers }: { order: Order; catal
     router.refresh();
   }
 
+  // In revisione il testo originale sta in cima alla colonna di destra; a ordine confermato contano i download.
+  const sourceCard = order.raw_excerpt ? (
+    <details className="card review-source" open={!locked}>
+      <summary className="strong small">Testo originale</summary>
+      {!locked && <p className="field-hint">La riga che stai controllando è evidenziata qui.</p>}
+      <pre className="raw-text" ref={sourceRef}>
+        {span ? (
+          <>
+            {source.slice(0, span[0])}
+            <mark className="raw-mark" ref={markRef}>
+              {source.slice(span[0], span[1])}
+            </mark>
+            {source.slice(span[1])}
+          </>
+        ) : (
+          source
+        )}
+      </pre>
+    </details>
+  ) : null;
+
   return (
     <div className="app-grid-main">
       <div className="stack">
-        {!locked && (
-          <p className={`alert ${doubts ? "alert-warn" : "alert-info"}`}>
-            {doubts
-              ? `${doubts} ${doubts === 1 ? "riga da controllare" : "righe da controllare"}: sono evidenziate. Le correzioni vengono ricordate per questo cliente.`
-              : "Tutte le righe sono abbinate con sicurezza. Dai un'occhiata e conferma."}
-          </p>
+        {!locked && lines.length > 0 && (
+          <section className={`review-bar ${doubts ? "" : "is-done"}`} aria-label="Controllo delle righe">
+            <div className="review-bar-text">
+              <p className="review-bar-count" aria-live="polite">
+                {doubts ? (
+                  <>
+                    <strong>{lines.length - doubts} di {lines.length}</strong> righe a posto · {doubts === 1 ? "ne resta 1" : `ne restano ${doubts}`} da controllare
+                  </>
+                ) : (
+                  <>
+                    <strong>{lines.length} di {lines.length}</strong> righe a posto · puoi confermare l&apos;ordine
+                  </>
+                )}
+              </p>
+              <p className="review-bar-hint">Le correzioni vengono ricordate per questo cliente.</p>
+            </div>
+            <div className="review-bar-seg" aria-hidden="true">
+              {lines.map((l, i) => (
+                <span key={i} className={`${needsCheck(l) ? "is-open" : "is-done"} ${active === i ? "is-active" : ""}`} />
+              ))}
+            </div>
+            {doubts > 0 ? (
+              <button type="button" className="btn btn-secondary btn-sm" onClick={goNext}>
+                <ArrowDown size={16} aria-hidden="true" /> Prossima da controllare
+              </button>
+            ) : (
+              <button type="button" className="btn btn-primary btn-sm" disabled={!!busy} onClick={() => send("confirm")}>
+                {busy === "confirm" ? <LoaderCircle size={16} className="spin" aria-hidden="true" /> : <Check size={16} aria-hidden="true" />} Conferma ordine
+              </button>
+            )}
+          </section>
         )}
         <div className="table-wrap">
           <table className="tbl tbl-cards tbl-fixed">
@@ -94,9 +183,17 @@ export function OrderReview({ order, catalog, customers }: { order: Order; catal
             </thead>
             <tbody>
               {lines.map((l, i) => {
-                const warn = !locked && (!l.code || !l.qty || l.confidence !== "alta");
+                const warn = !locked && needsCheck(l);
                 return (
-                  <tr key={i} className={warn ? "is-warn" : ""}>
+                  <tr
+                    key={i}
+                    ref={(el) => {
+                      rowRefs.current[i] = el;
+                    }}
+                    className={`${warn ? "is-warn" : ""} ${!locked && active === i ? "is-active" : ""}`}
+                    onFocus={() => setActive(i)}
+                    onClick={() => setActive(i)}
+                  >
                     <td>
                       <span className="small">{l.raw || <em className="muted">Riga aggiunta</em>}</span>
                       {!locked && (
@@ -128,6 +225,11 @@ export function OrderReview({ order, catalog, customers }: { order: Order; catal
                           })}
                         </div>
                       )}
+                      {warn && l.code && l.qty ? (
+                        <button type="button" className="btn btn-secondary btn-sm row-ok" onClick={() => approve(i)}>
+                          <Check size={16} aria-hidden="true" /> Va bene così
+                        </button>
+                      ) : null}
                     </td>
                     <td className="wide" data-label="Codice">
                       {locked ? (
@@ -182,7 +284,8 @@ export function OrderReview({ order, catalog, customers }: { order: Order; catal
         )}
       </div>
 
-      <aside className="stack">
+      <aside className="stack review-aside">
+        {!locked && sourceCard}
         <section className="card stack-sm">
           <label className="field">
             Cliente
@@ -210,7 +313,7 @@ export function OrderReview({ order, catalog, customers }: { order: Order; catal
           </label>
           <label className="field">
             Note
-            <textarea value={notes} onChange={(e) => setNotes(e.target.value)} disabled={locked} rows={3} />
+            <textarea value={notes} onChange={(e) => setNotes(e.target.value)} disabled={locked} rows={2} />
           </label>
           {error && <p className="form-error" role="alert">{error}</p>}
           {!locked ? (
@@ -245,12 +348,7 @@ export function OrderReview({ order, catalog, customers }: { order: Order; catal
             </div>
           )}
         </section>
-        {order.raw_excerpt && (
-          <details className="card" open={!locked}>
-            <summary className="strong small">Testo originale</summary>
-            <pre className="raw-text">{order.raw_excerpt}</pre>
-          </details>
-        )}
+        {locked && sourceCard}
       </aside>
     </div>
   );

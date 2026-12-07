@@ -113,3 +113,19 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
     })),
   };
 }
+
+export function demoSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: `${site.name} · ${site.demo.title}`,
+    url: absoluteUrl("/demo"),
+    description: site.demo.intro,
+    applicationCategory: site.category,
+    operatingSystem: "Web",
+    inLanguage: "it-IT",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+    publisher: { "@id": `${siteUrl()}/#organization` },
+  };
+}

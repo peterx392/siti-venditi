@@ -46,7 +46,7 @@ export type SiteConfig = {
   pricing: { title: string; intro: string; note: string; plans: Plan[] };
   faq: Faq[];
   finalCta: { title: string; text: string };
-  demo: { title: string; intro: string; disclaimer: string };
+  demo: { title: string; metaDescription?: string; intro: string; disclaimer: string };
   contact: { title: string; intro: string; topics: string[] };
   legal: {
     company: string;

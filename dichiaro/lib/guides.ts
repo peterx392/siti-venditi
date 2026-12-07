@@ -6,7 +6,7 @@ export const guides: Guide[] = [
     seoTitle: "PPWR: obblighi dei distributori di imballaggi",
     title: "PPWR: cosa devono fare i distributori di imballaggi dal 12 agosto 2026",
     description:
-      "Gli obblighi del Regolamento (UE) 2025/40 spiegati dal punto di vista di chi compra e rivende imballaggi: documenti da avere, verifiche, rapporti con fornitori e clienti.",
+      "Gli obblighi del Regolamento (UE) 2025/40 per chi compra e rivende imballaggi: documenti da avere, verifiche, rapporti con fornitori e clienti.",
     updated: "2026-12-07",
     readingMinutes: 8,
     answer:

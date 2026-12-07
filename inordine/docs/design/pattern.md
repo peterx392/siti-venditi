@@ -10,8 +10,8 @@ Ricerca del 7 dicembre 2026: pagine lette con WebFetch. Dove un premio non è st
 |---|---|---|
 | Onboarding (checklist di avvio) | Shopify · Setup guide | **implementato 2026-12-07** |
 | Stati vuoti (con contenuto d'esempio) | IBM Carbon · Empty states | **implementato 2026-12-07** |
-| Tabelle dati | GitHub Primer · DataTable | parziale 2026-12-07 (larghezze esplicite nella revisione); resto da fare |
-| Revisione riga per riga | UiPath · Compact Validation Station | da fare |
+| Tabelle dati | GitHub Primer · DataTable | parziale 2026-12-07 (larghezze esplicite nella revisione, Unità 128 px in serata); Ordini e Catalogo da fare |
+| Revisione riga per riga | UiPath · Compact Validation Station | **implementato 2026-12-07** (sera) |
 | Moduli e campi | GOV.UK Design System · Question pages | da fare |
 | Cruscotto / KPI | Stripe · Dashboard home | da fare |
 | Navigazione | Linear · design refresh | da fare |
@@ -52,6 +52,7 @@ Tipi ancora liberi: FAQ, footer, microinterazioni e movimento, layout delle imma
 - Perché è un riferimento: documentazione ufficiale di un prodotto di estrazione documentale (verificato).
 - Meccanismo: campi a sinistra e documento a destra; selezionando un valore si evidenzia la sua origine nel documento; confidenza in fasce; "salta alla prossima cella da confermare" con scorciatoie; le regole bloccanti impediscono l'invio, le altre sono avvisi.
 - Dove in Inordine: Revisione ordine (evidenziare nel testo originale la frase da cui viene la riga, comando "prossima riga da controllare").
+- **Implementato 2026-12-07 (sera)**: `components/app/OrderReview.tsx`, stili `.review-*` e `.raw-mark` in `_core/app/app.css`. Adattamento: barra di controllo con "x di n righe a posto" e un segmento per riga (stesso linguaggio della barra dei Primi passi), "Prossima da controllare", "Va bene così" per riga, frase della riga attiva evidenziata in ambra nel testo originale, che sta in cima alla colonna destra e resta visibile scorrendo; a righe tutte a posto la barra diventa verde e porta "Conferma ordine". Niente scorciatoie da tastiera per ora (da valutare con utenti veri). Nota UX: `docs/ux/2026-12-07-revisione-riga-per-riga.md`.
 
 ### 5. GOV.UK Design System · Question pages → moduli e campi
 - URL: https://design-system.service.gov.uk/patterns/question-pages

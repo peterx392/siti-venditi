@@ -131,6 +131,8 @@ export const site: SiteConfig = {
   },
   demo: {
     title: "Audit gratuito di visibilità AI",
+    metaDescription:
+      "Audit gratuito: chiediamo a Claude, con ricerca web, le domande tipiche dei tuoi clienti e controlliamo se il tuo sito è pronto per le AI.",
     intro:
       "Inserisci la tua attività: poniamo a Claude, con ricerca web, alcune domande tipiche dei tuoi clienti e controlliamo se il tuo sito è pronto per essere letto dalle AI. In circa un minuto.",
     disclaimer:

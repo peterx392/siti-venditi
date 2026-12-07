@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: site.demo.title,
-  description: site.demo.intro,
+  description: site.demo.metaDescription ?? site.demo.intro,
   alternates: { canonical: "/demo" },
 };
 

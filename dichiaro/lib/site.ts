@@ -130,6 +130,8 @@ export const site: SiteConfig = {
   },
   demo: {
     title: "Analizza una scheda tecnica",
+    metaDescription:
+      "Carica la scheda tecnica di un imballaggio: Dichiaro mostra componenti, ruolo probabile, documenti necessari e cosa chiedere al fornitore. Gratis.",
     intro:
       "Carica la scheda tecnica di un imballaggio o incollane il testo, rispondi a tre domande e Dichiaro ti mostra componenti, ruolo probabile, documenti necessari e cosa chiedere al fornitore.",
     disclaimer:

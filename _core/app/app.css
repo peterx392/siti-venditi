@@ -871,10 +871,11 @@ button.pill:focus-visible {
     width: 24%;
   }
   .tbl-fixed .col-qty {
-    width: 100px;
+    width: 92px;
   }
+  /* 128 px: "confezione" e "cartone" entrano interi nel campo (prima 104 px tagliavano l'unità). */
   .tbl-fixed .col-unit {
-    width: 104px;
+    width: 128px;
   }
   .tbl-fixed .col-act {
     width: 44px;
@@ -1045,5 +1046,107 @@ button.pill:focus-visible {
   .setup-chev,
   .setup-collapse svg {
     transition: none;
+  }
+}
+
+/* ---------- Revisione riga per riga (registro pattern: UiPath Validation Station) ---------- */
+.review-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--warn);
+  border-radius: var(--radius-md);
+}
+
+.review-bar.is-done {
+  border-left-color: var(--ok);
+}
+
+.review-bar-count {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.review-bar-hint {
+  margin: 2px 0 0;
+  font-size: var(--text-xs);
+  color: var(--fg-muted);
+}
+
+.review-bar-seg {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  order: 3;
+}
+
+.review-bar-seg span {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--warn-soft);
+  box-shadow: inset 0 0 0 1px var(--warn);
+}
+
+.review-bar-seg span.is-done {
+  background: var(--accent);
+  box-shadow: none;
+}
+
+.review-bar-seg span.is-active {
+  outline: 2px solid var(--fg);
+  outline-offset: 1px;
+}
+
+.tbl tr.is-active td:first-child {
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.row-ok {
+  margin-top: var(--space-3);
+}
+
+.raw-mark {
+  background: var(--warn-soft);
+  color: var(--fg);
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px var(--warn-soft);
+}
+
+@media (min-width: 901px) {
+  /* Il testo originale resta accanto alle righe mentre scorri la tabella: la colonna di destra è fissa
+     e scorre da sola se è più alta dello schermo. */
+  .review-aside {
+    position: sticky;
+    top: var(--space-4);
+    max-height: calc(100vh - 2 * var(--space-4));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .review-source .raw-text {
+    max-height: 34vh;
+  }
+}
+
+@media (max-width: 700px) {
+  .review-bar {
+    grid-template-columns: 1fr;
+  }
+  .review-bar .btn {
+    min-height: 44px;
+  }
+  .row-ok {
+    min-height: 44px;
+  }
+  .tbl-cards tr.is-active {
+    box-shadow: inset 4px 0 0 var(--accent);
+  }
+  .tbl-cards tr.is-active td:first-child {
+    box-shadow: none;
   }
 }

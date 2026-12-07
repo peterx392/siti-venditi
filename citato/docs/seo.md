@@ -53,3 +53,8 @@ Controllato sul nuovo design (HTML generato in locale): un solo H1 leggibile com
 - Visite e pagine di ingresso da Vercel Web Analytics; query e impressioni da Search Console (se verificata).
 - Rich Results Test sulla home: `SoftwareApplication` valido con le nuove offerte.
 - Ricerca di controllo su ChatGPT, Claude e Perplexity con 3 domande dei clienti: il sito viene citato? (oggi non misurato).
+
+## Correzioni applicate il 7 dicembre 2026 (4° giro, sera)
+1. **Meta description sotto i 160 caratteri** su `/demo` (187 → 138, campo `site.demo.metaDescription`; l'introduzione visibile resta uguale) e sulla guida ai bot AI (171 → 153). Nessuna promessa di posizione nei testi. Verifica: `<meta name="description">` delle due pagine.
+
+Controllato in locale su tutte le pagine della sitemap: un H1 per pagina, canonical presenti, JSON-LD WebApplication sulla demo, 404 vera sugli indirizzi inesistenti.

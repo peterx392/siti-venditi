@@ -51,3 +51,8 @@ Controllato sul nuovo design (HTML generato in locale): un solo H1, canonical e 
 - Visite e pagine di ingresso da Vercel Web Analytics; query e impressioni da Search Console (se verificata).
 - Rich Results Test sulla home: `SoftwareApplication` valido con le nuove offerte.
 - Ricerca di controllo su ChatGPT, Claude e Perplexity con 3 domande dei clienti: il sito viene citato? (oggi non misurato).
+
+## Correzioni applicate il 7 dicembre 2026 (4° giro, sera)
+1. **Frasi sui gestionali allineate a ciò che l'app fa davvero** (`lib/site.ts`: funzione "Il tuo gestionale", FAQ "Funziona con il mio gestionale?", prova "File pronti per il tuo gestionale"; le stesse frasi finiscono in `llms.txt` e nel JSON-LD FAQPage). Prima: "ci colleghiamo direttamente via API" e "integrazione via API dove disponibile", che l'app non fa; ora: XML per Danea Easyfatt, CSV per gli altri gestionali, collegamento diretto solo nel piano Su misura dopo una verifica. Perché conta per la GEO: le AI riportano le affermazioni del sito; una promessa falsa citata da un assistente costa fiducia e chiamate perse. Verifica: `llms.txt` e la FAQ della home non contengono "ci colleghiamo direttamente". Si chiude il punto "Alto" sulle funzioni promesse.
+
+Controllato in locale su tutte le pagine della sitemap: un H1 per pagina, canonical presenti, title ≤ 60 e description ≤ 160 caratteri (demo 153), 404 vera sugli indirizzi inesistenti.

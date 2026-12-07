@@ -28,7 +28,7 @@ export const site: SiteConfig = {
       "Inordine legge email, PDF e foto degli ordini, riconosce cliente, articoli e quantità, abbina i codici del tuo catalogo e prepara l'ordine per il gestionale. Un operatore controlla e conferma: niente entra senza una persona.",
     primaryCta: "Prova con un tuo ordine",
     secondaryCta: "Mandaci 10 ordini veri",
-    proof: ["Funziona con il tuo gestionale", "Conferma umana sempre", "Archivio dati in UE"],
+    proof: ["File pronti per il tuo gestionale", "Conferma umana sempre", "Archivio dati in UE"],
   },
   problem: {
     title: "L'inserimento manuale costa più di quanto sembra",
@@ -69,7 +69,7 @@ export const site: SiteConfig = {
       { icon: "Inbox", title: "Tutti i canali", text: "Email, allegati PDF ed Excel, foto da smartphone, messaggi inoltrati da WhatsApp." },
       { icon: "Search", title: "Abbinamento intelligente", text: "\"Il solito nastro\" diventa il codice che quel cliente compra sempre. Ogni correzione insegna qualcosa." },
       { icon: "ShieldCheck", title: "Conferma umana", text: "Le righe incerte sono evidenziate. Nessun ordine entra nel gestionale senza un clic di un operatore." },
-      { icon: "Plug", title: "Il tuo gestionale", text: "Export in XML o CSV per Danea Easyfatt, TeamSystem, Zucchetti e altri, o integrazione via API dove disponibile." },
+      { icon: "Plug", title: "Il tuo gestionale", text: "Export XML per Danea Easyfatt e CSV per ogni gestionale che importa da file (TeamSystem, Zucchetti e altri). Collegamenti diretti solo nel piano Su misura, dopo una verifica." },
       { icon: "BarChart3", title: "Numeri chiari", text: "Ordini processati, minuti risparmiati, righe abbinate al primo colpo. Per capire subito se ripaga." },
       { icon: "Lock", title: "Privacy seria", text: "Archivio dati in UE, contratto da responsabile del trattamento, fornitori AI che non usano i tuoi dati per addestrare i modelli." },
     ],
@@ -126,7 +126,7 @@ export const site: SiteConfig = {
     },
     {
       q: "Funziona con il mio gestionale?",
-      a: "Quasi sempre sì. Se il gestionale ha API ci colleghiamo direttamente; altrimenti generiamo un file XML o CSV nel formato che il gestionale sa importare, così l'operatore carica l'ordine con un clic invece di ricopiarlo. Con Danea Easyfatt, per esempio, si usa l'importazione degli ordini da file.",
+      a: "Sì, se il gestionale importa gli ordini da file. Inordine genera un file XML per Danea Easyfatt e un CSV per gli altri gestionali, così l'operatore carica l'ordine invece di ricopiarlo. Un collegamento diretto via API si valuta nel piano Su misura, solo dopo aver verificato che il gestionale lo permetta.",
     },
     {
       q: "I miei clienti devono cambiare modo di ordinare?",

@@ -80,7 +80,7 @@ export const guides: Guide[] = [
     seoTitle: "Bot delle AI nel robots.txt: quali lasciare aperti",
     title: "I bot delle AI nel robots.txt: quali lasciare aperti",
     description:
-      "GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot e gli altri: a cosa serve ciascun bot e come configurare il robots.txt per essere trovati senza rinunciare al controllo.",
+      "GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot: a cosa serve ciascun bot e come impostare il robots.txt per farsi trovare senza perdere il controllo.",
     updated: "2026-12-06",
     readingMinutes: 5,
     answer:

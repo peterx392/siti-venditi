@@ -53,3 +53,9 @@ Controllato sul nuovo design (HTML generato in locale): un solo H1 leggibile com
 - Visite e pagine di ingresso da Vercel Web Analytics; query e impressioni da Search Console (se verificata).
 - Rich Results Test sulla home: `SoftwareApplication` valido con le nuove offerte.
 - Ricerca di controllo su ChatGPT, Claude e Perplexity con 3 domande dei clienti: il sito viene citato? (oggi non misurato).
+
+## Correzioni applicate il 7 dicembre 2026 (4° giro, sera)
+1. **Dato strutturato della demo** (`lib/schema.ts` → `demoSchema`, `app/(sito)/demo/page.tsx`): `WebApplication` gratuito con `isAccessibleForFree`, come su Inordine e Citato (qui mancava). Chiude il punto "Basso" sulla demo senza dato strutturato. Verifica: validator.schema.org su `/demo`.
+2. **Meta description sotto i 160 caratteri** su `/demo` (187 → 146, campo `site.demo.metaDescription`; l'introduzione visibile resta uguale) e sulla guida agli obblighi dei distributori (170 → 143). Verifica: `<meta name="description">` delle due pagine.
+
+Controllato in locale su tutte le pagine della sitemap: un H1 per pagina, canonical presenti, 404 vera sugli indirizzi inesistenti, nessuna frase che faccia pensare a una certificazione di conformità.

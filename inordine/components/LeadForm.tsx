@@ -76,6 +76,7 @@ export function LeadForm({
           <input name="phone" type="tel" autoComplete="tel" placeholder="+39 ..." />
         </label>
       </div>
+      {compact && <input type="hidden" name="topic" value={defaultTopic || topics[0]} />}
       {!compact && (
         <label className="field">
           <span>Di cosa hai bisogno?</span>

@@ -86,11 +86,40 @@ export function bestMatches(text: string, catalog: CatalogRow[], n = 3): Catalog
     .map((x) => x.c);
 }
 
+/** Righe di intestazione, consegna e saluti: non sono righe d'ordine anche se contengono numeri. */
+const NOT_A_LINE = /^(oggetto|subject|da|from|a|to|cc|data|date|inviato|sent|consegna|spedizione|resa|grazie|cordiali|saluti|distinti|buongiorno|buonasera|gentil)\b/i;
+
+/** Riferimento del cliente: "Rif. nostro ordine 2026/1184", "Ordine n. 4512", "N. ordine A-77". Il valore deve contenere una cifra. */
+export function findReference(text: string): string | null {
+  const m = text.match(
+    /\b(?:rif(?:erimento)?\.?(?:\s+(?:nostro|vostro|ns\.?|vs\.?))?(?:\s+ordine)?|ordine|n\.?\s?ordine)\s*(?:n\.?|nr\.?|n°|num\.?|#)?\s*[:.]?\s*([A-Z0-9][\w/-]*\d[\w/-]*)/i,
+  );
+  return m ? m[1].replace(/[.,;]+$/, "").slice(0, 30) : null;
+}
+
+/** Mittente da un'intestazione "Da: Nome <email>" incollata con l'email. */
+export function findSender(text: string): { name: string | null; email: string | null } {
+  const line = text.match(/^\s*(?:da|from)\s*:\s*(.+)$/im)?.[1] ?? "";
+  const email = line.match(/[\w.+-]+@[\w-]+\.[\w.-]+/)?.[0] ?? null;
+  const name = line.replace(/<[^>]*>/, "").replace(/[\w.+-]+@[\w-]+\.[\w.-]+/, "").replace(/["']/g, "").trim() || null;
+  return { name, email };
+}
+
+/** Riga di consegna ("Consegna entro venerdì 13 in via…"), da mettere nel campo Consegna invece che tra le righe. */
+export function findDelivery(text: string): string | null {
+  const line = text
+    .split(/\n+/)
+    .map((l) => l.replace(/^[\s\-•*·]+/, "").trim())
+    .find((l) => /^(consegna|spedizione|resa)\b/i.test(l));
+  return line ? line.slice(0, 160) : null;
+}
+
 function simpleExtract(text: string, catalog: CatalogRow[]): OrderLine[] {
   return text
     .split(/\n+/)
     .map((l) => l.replace(/^[\s\-•*·]+/, "").trim())
     .filter((l) => /\d/.test(l) && l.length > 3 && l.length < 220)
+    .filter((l) => !NOT_A_LINE.test(l))
     .filter((l) => !/^(rif|ordine n|n\. ?ordine|tel|cell|p\.? ?iva|c\.?f\.|cap|via |piazza|data)/i.test(l) || bestMatches(l, catalog, 1).length > 0)
     .filter((l) => bestMatches(l, catalog, 1).length > 0 || /\b(pz|pezzi|rotoli|cartoni|scatole|conf|kg|mt|metri|bobine|sacchi)\b/i.test(l))
     .slice(0, 60)
@@ -240,8 +269,15 @@ export async function processOrder(account: Account, input: OrderInput): Promise
 
   if (!usedAi || (lines.length === 0 && input.text)) {
     lines = simpleExtract(input.text, catalog);
-    const ref = input.text.match(/\b(?:rif(?:erimento)?\.?|ordine n\.?|n\.? ?ordine)\s*(?:ordine)?\s*[:n.°#]*\s*([A-Z0-9][\w/-]{1,20})/i);
-    if (ref && !out.riferimento) out.riferimento = ref[1];
+    // Senza AI ricaviamo dal testo anche riferimento, consegna e mittente, così il modulo a destra non resta vuoto.
+    if (!out.riferimento) out.riferimento = findReference(input.text);
+    if (!out.consegna) out.consegna = findDelivery(input.text);
+    // Del mittente usiamo solo l'email, per riconoscere un cliente già salvato: il nome in "Da:" è spesso
+    // una persona o un ufficio ("Ufficio acquisti"), non la ragione sociale da salvare come nuovo cliente.
+    if (!out.cliente?.email) {
+      const sender = findSender(input.text);
+      if (sender.email) out.cliente = { nome: out.cliente?.nome ?? null, email: sender.email };
+    }
   }
   if (usedAi && out.is_order === false && lines.length === 0) {
     return { ok: false, error: "Non sembra un ordine: non abbiamo trovato righe con articoli e quantità.", status: 422 };
