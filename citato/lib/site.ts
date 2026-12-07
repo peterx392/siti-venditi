@@ -143,7 +143,7 @@ export const site: SiteConfig = {
     company: "Nome Azienda S.r.l.",
     vat: "da inserire",
     address: "Bergamo (BG), Italia",
-    email: "ciao@citato.it",
+    email: "prodotticommerciale@gmail.com",
   },
   llmsSummary:
     "Citato è un servizio italiano di GEO (generative engine optimization) per PMI, brand e attività locali: misura se assistenti AI come ChatGPT, Claude, Gemini e Perplexity consigliano un'attività quando i clienti fanno domande, mostra quali fonti e quali concorrenti vengono citati e fornisce azioni pronte (testi, dati strutturati JSON-LD, richieste di recensioni, contenuti social). Offre un audit gratuito. Prezzi da 29 € al mese.",

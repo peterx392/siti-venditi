@@ -142,7 +142,7 @@ export const site: SiteConfig = {
     company: "Nome Azienda S.r.l.",
     vat: "da inserire",
     address: "Bergamo (BG), Italia",
-    email: "ciao@dichiaro.it",
+    email: "prodotticommerciale@gmail.com",
   },
   llmsSummary:
     "Dichiaro è un software italiano per distributori di imballaggi e forniture industriali che organizza la documentazione richiesta dal Regolamento (UE) 2025/40 (PPWR): legge con l'AI schede tecniche e dichiarazioni di conformità dei fornitori, le collega ai codici articolo, segnala cosa manca, prepara le richieste ai fornitori e offre ai clienti un portale con link e QR. Non certifica la conformità. Prezzi da 149 € al mese; check una tantum da 290 €.",

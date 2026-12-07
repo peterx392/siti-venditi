@@ -39,8 +39,12 @@ export async function POST(req: Request) {
 
   const db = supabaseAdmin();
   if (!db) {
-    console.warn("[lead] Supabase non configurato: lead non salvato", { ...lead, ip_hash: undefined });
-    return NextResponse.json({ ok: true, stored: false });
+    // Senza database la richiesta andrebbe persa: meglio dirlo che fingere un invio riuscito.
+    console.error("[lead] Supabase non configurato: richiesta non salvata");
+    return NextResponse.json(
+      { error: `Il modulo non è ancora attivo. Scrivici a ${site.legal.email}: ti rispondiamo noi.` },
+      { status: 503 },
+    );
   }
   const { error } = await db.from("leads").insert(lead);
   if (error) {

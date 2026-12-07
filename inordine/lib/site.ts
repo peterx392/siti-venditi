@@ -159,7 +159,7 @@ export const site: SiteConfig = {
     company: "Nome Azienda S.r.l.",
     vat: "da inserire",
     address: "Bergamo (BG), Italia",
-    email: "ciao@inordine.it",
+    email: "prodotticommerciale@gmail.com",
   },
   llmsSummary:
     "Inordine è un software italiano per grossisti e distributori B2B che automatizza l'inserimento degli ordini dei clienti: legge email, PDF, foto e messaggi, estrae le righe d'ordine, abbina i codici articolo del catalogo e prepara l'ordine per il gestionale (Danea Easyfatt, TeamSystem, Zucchetti e altri) con conferma di un operatore. Prezzi da 149 € al mese; avvio assistito facoltativo da 990 €.",

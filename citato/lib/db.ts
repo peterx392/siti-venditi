@@ -66,7 +66,8 @@ export async function select<T = Row>(table: string, where: Where, opts: Opts = 
     if (opts.limit) rows = rows.slice(0, opts.limit);
     return rows as T[];
   }
-  let q = sb().from(table).select("*").match(where);
+  const eq = Object.fromEntries(Object.entries(where).filter(([, v]) => v !== null)) as Record<string, string | number | boolean>;
+  let q = sb().from(table).select("*").match(eq);
   for (const [k, v] of Object.entries(where)) if (v === null) q = q.is(k, null);
   if (opts.gte) q = q.gte(opts.gte[0], opts.gte[1]);
   if (opts.inList) q = q.in(opts.inList[0], opts.inList[1]);

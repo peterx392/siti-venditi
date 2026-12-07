@@ -1,6 +1,6 @@
 import { checkLimit, isActive, recordUsage, type Account } from "@/lib/account";
 import { appConfig } from "@/lib/app-config";
-import { select } from "@/lib/db";
+import { dbReady, select } from "@/lib/db";
 import { processOrder } from "@/lib/orders";
 
 export const maxDuration = 60;
@@ -21,6 +21,7 @@ type Postmark = {
 export async function POST(req: Request) {
   const key = new URL(req.url).searchParams.get("chiave");
   if (!key || key.length < 20) return new Response("Chiave mancante", { status: 401 });
+  if (!dbReady()) return new Response("Servizio non ancora configurato", { status: 503 });
   const accounts = await select<Account>("accounts", { product: appConfig.product });
   const account = accounts.find((a) => (a.settings as { inbound_key?: string } | null)?.inbound_key === key);
   if (!account || !isActive(account)) return new Response("Chiave non valida", { status: 401 });

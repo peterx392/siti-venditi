@@ -1,6 +1,6 @@
 import { isActive, type Account } from "@/lib/account";
 import { appConfig } from "@/lib/app-config";
-import { get, select } from "@/lib/db";
+import { dbReady, get, select } from "@/lib/db";
 import type { Profile, Run } from "@/lib/monitor";
 import { advance, createRun } from "@/lib/runs";
 
@@ -13,6 +13,7 @@ export const maxDuration = 300;
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) return new Response("Non autorizzato", { status: 401 });
+  if (!dbReady()) return Response.json({ skipped: "database non configurato" });
   const started = Date.now();
   const budget = 270_000;
   const accounts = (await select<Account>("accounts", { product: appConfig.product })).filter(isActive);

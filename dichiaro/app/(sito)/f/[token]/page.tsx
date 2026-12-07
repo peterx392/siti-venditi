@@ -1,7 +1,7 @@
 import { FileText } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { get, select } from "@/lib/db";
+import { dbReady, get, select } from "@/lib/db";
 import { STATUS_BADGE, STATUS_LABEL, type Article, type DocumentRow } from "@/lib/fascicolo";
 import { KNOWLEDGE_DATE } from "@/lib/ppwr";
 
@@ -9,6 +9,7 @@ export const metadata: Metadata = { title: "Fascicolo PPWR", robots: { index: fa
 
 export default async function FascicoloPubblico({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
+  if (!dbReady()) notFound();
   const article = await get<Article & { account_id: string }>("dc_articles", { share_token: token, share_enabled: true });
   if (!article) notFound();
   const [account, docs] = await Promise.all([
