@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { bs } from "@/lib/bs";
 import { guides } from "@/lib/guides";
 import { site } from "@/lib/site";
 import { Logo } from "./Logo";
@@ -11,8 +12,8 @@ export function Footer() {
         <div className="sv-footer-top">
           <div>
             <Logo />
-            <p className="sv-footer-claim" style={{ marginTop: 28 }}>
-              {site.tagline}.
+            <p className="bs-sign" style={{ marginTop: 28 }}>
+              {bs.sign.plain} <em className="bs-em">{bs.sign.em}</em>
             </p>
           </div>
           <div>

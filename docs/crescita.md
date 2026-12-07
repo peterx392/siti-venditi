@@ -81,6 +81,7 @@ Tassi di lavoro (ipotesi, uguali per i tre finché non ci sono dati): visita →
 
 - 7/12/2026 (sera) · Tutti e tre i siti: secondo nuovo design della giornata, su richiesta di Pietro (più premium, meno "da AI"): Citato "Rassegna" (carta, inchiostro, matita rossa), Inordine "Distinta" (grafite e verde del visto), Dichiaro "Archivio" (verde cartella e kraft); movimento con GSAP e Lenis. App di Citato con la stessa identità. Testi, prezzi, dati strutturati e moduli invariati. Le misure di E1-E4 vanno lette separando prima e dopo il 7/12 sera.
 - 7/12/2026 (sera) · Inordine: revisione dell'ordine riga per riga ("x di n righe a posto", "Prossima da controllare", "Va bene così", riga evidenziata nel testo originale) e lettura di riserva senza righe spazzatura (attivazione: arrivare al primo ordine confermato con meno dubbi). Da misurare con i primi abbonati: minuti tra apertura e conferma dell'ordine.
+- 7/12/2026 (notte) · Tutti e tre i siti e le app: terzo design della giornata, su richiesta di Pietro (stile Bending Spoons con schermate vere dei prodotti). Testi, prezzi, dati strutturati e moduli invariati. Le misure di E1-E6 vanno lette separando prima e dopo l'8/12: il cambio di design può spiegare da solo variazioni di conversione.
 - 7/12/2026 · Citato: testi del sito corretti da "3 ripetizioni" a "ogni mese le stesse domande" (il controllo non ripete la domanda nello stesso giro).
 
 ## Storico degli esperimenti

@@ -1,3 +1,4 @@
+import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource-variable/fraunces";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";

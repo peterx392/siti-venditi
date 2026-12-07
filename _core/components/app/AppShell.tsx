@@ -20,7 +20,7 @@ export function AppShell({ children, email, planName, meter }: Props) {
   const pct = meter.limit > 0 ? Math.min(100, Math.round((meter.used / meter.limit) * 100)) : 0;
 
   return (
-    <div className="app">
+    <div className="app" data-product={appConfig.product}>
       <aside className={`app-side ${open ? "is-open" : ""}`}>
         <div className="app-side-top">
           <Link href="/app" className="brand" aria-label="Panoramica">

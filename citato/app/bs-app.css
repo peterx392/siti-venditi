@@ -1,0 +1,217 @@
+/* ==========================================================================
+   App per abbonati · stesso linguaggio del sito (dicembre 2026, richiesta di Pietro):
+   fondo grigio chiarissimo, superfici bianche, inchiostro quasi nero, una sola famiglia
+   (Geist) con titoli stretti e pesanti, bottoni e voci di menu a pillola, angoli morbidi.
+   Il colore del prodotto resta solo nei dettagli (stati, barre, segni).
+   Contrasti calcolati (WCAG AA): #0c0c0d su #ffffff 19,8:1 · #55575c su #ffffff 7,2:1 ·
+   #55575c su #f4f4f2 6,6:1 · bianco su #0c0c0d 19,8:1 · #7a4f05 su #ffffff 7,1:1.
+   ========================================================================== */
+
+:root:has(.app),
+.app {
+  --bg: #f4f4f2;
+  --bg-tint: #ebebe8;
+  --surface: #ffffff;
+  --surface-hover: #f0f0ee;
+  --input-bg: #ffffff;
+  --fg: #0c0c0d;
+  --fg-muted: #55575c;
+  --fg-subtle: #5f6166;
+  --border: rgb(12 12 13 / 0.1);
+  --border-strong: rgb(12 12 13 / 0.22);
+  --rule: rgb(12 12 13 / 0.1);
+  --rule-strong: rgb(12 12 13 / 0.22);
+  --shadow-rgb: 20 20 24;
+  --panel: #0c0c0d;
+  --grain-opacity: 0;
+  --hero-glow: transparent;
+
+  --ok: #1d6b45;
+  --ok-soft: #dcefe3;
+  --warn: #7a4f05;
+  --warn-soft: #f6e6c2;
+  --err: #a6342b;
+  --err-soft: #f8e3e0;
+
+  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-text: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 650;
+  --display-tracking: -0.035em;
+  --display-stretch: 100%;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --bs-ink: #0c0c0d;
+  --bs-ink-hover: #2b2b2f;
+}
+
+:root:has(.app) body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Colore del prodotto: solo dettagli. */
+:root:has(.app[data-product="inordine"]),
+.app[data-product="inordine"] {
+  --accent: #0f6e66;
+  --accent-strong: #0b5a53;
+  --accent-ink: #0b5c55;
+  --accent-fg: #ffffff;
+  --accent-soft: #e2f0ec;
+}
+
+:root:has(.app[data-product="dichiaro"]),
+.app[data-product="dichiaro"] {
+  --accent: #9a4a1c;
+  --accent-strong: #7e3c16;
+  --accent-ink: #8a4219;
+  --accent-fg: #ffffff;
+  --accent-soft: #f6eae1;
+}
+
+/* Ambra di Citato: troppo chiara per il testo, quindi il testo d'accento usa l'inchiostro ambra scuro (#7a5200, 7,0:1). */
+:root:has(.app[data-product="citato"]),
+.app[data-product="citato"] {
+  --accent: #b77a0d;
+  --accent-strong: #9a6508;
+  --accent-ink: #7a5200;
+  --accent-fg: #ffffff;
+  --accent-soft: #fdf2d9;
+}
+
+.app {
+  background: var(--bg);
+  font-family: var(--font-text);
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* ---------- Titoli ---------- */
+.app .app-title,
+.app .h1,
+.app .h2,
+.app h1,
+.app h2 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  font-stretch: 100%;
+  font-style: normal;
+}
+
+.app .app-title {
+  font-size: clamp(2rem, 1.35rem + 1.7vw, 2.9rem);
+  line-height: 1.02;
+}
+
+.app h2,
+.app .h2 {
+  font-size: clamp(1.35rem, 1.1rem + 0.7vw, 1.7rem);
+  line-height: 1.12;
+}
+
+/* ---------- Menu laterale: bianco, voci a pillola, attiva in nero ---------- */
+.app .app-side {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.app .app-nav-link {
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  color: var(--fg-muted);
+  font-weight: 500;
+}
+
+.app .app-nav-link:hover {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.app .app-nav-link.is-active {
+  background: var(--bs-ink);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.app .app-nav-link:focus-visible {
+  outline: 2px solid var(--bs-ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Bottoni a pillola ---------- */
+.app .btn {
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.app .btn-primary {
+  background: var(--bs-ink);
+  border-color: var(--bs-ink);
+  color: #ffffff;
+}
+
+.app .btn-primary:hover:not(:disabled) {
+  background: var(--bs-ink-hover);
+  border-color: var(--bs-ink-hover);
+}
+
+.app .btn-secondary {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+}
+
+.app .btn-secondary:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--fg);
+}
+
+.app .btn:focus-visible {
+  outline: 2px solid var(--bs-ink);
+  outline-offset: 3px;
+}
+
+/* ---------- Superfici ---------- */
+.app .card,
+.app .setup,
+.app .review-bar,
+.app .table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+
+.app .review-bar {
+  border-left: 4px solid var(--warn);
+}
+
+.app .review-bar.is-done {
+  border-left-color: var(--ok);
+}
+
+.app input,
+.app select,
+.app textarea {
+  border-radius: var(--radius-sm);
+}
+
+.app .badge,
+.app .pill,
+.app button.pill {
+  border-radius: 999px;
+}
+
+/* Numeri grandi dei riquadri: tabulari e stretti come i titoli. */
+.app .kpi-value,
+.app .stat-value {
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
