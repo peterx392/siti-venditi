@@ -31,10 +31,15 @@ Il progetto di ogni app (problemi, soluzioni, schermate) è in `<sito>/docs/prod
 ### Come attivarle
 1. **Supabase**: esegui `supabase/migrations/0001_init.sql` e poi `0002_app.sql` nel SQL Editor. In *Authentication → Email Templates → Magic Link* aggiungi il codice `{{ .Token }}` al testo dell'email (l'accesso usa un codice di 6 cifre).
 2. **Stripe**: crea un endpoint webhook per ogni sito verso `https://<dominio>/api/stripe/webhook` con gli eventi `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`. Attiva il portale clienti in *Settings → Billing → Customer portal*. I prezzi sono definiti nel codice (`lib/app-config.ts`), IVA esclusa.
-3. **Vercel**: per ogni progetto imposta `SESSION_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `ANTHROPIC_API_KEY`. Per Citato anche `CRON_SECRET` e, se vuoi più assistenti, `OPENAI_API_KEY`, `PERPLEXITY_API_KEY`, `GEMINI_API_KEY`.
+3. **Vercel**: per ogni progetto imposta `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (`SESSION_SECRET` e `IP_HASH_SALT` sono facoltative: se mancano vengono derivate dalla chiave service role), `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `ANTHROPIC_API_KEY`. Per Citato anche `CRON_SECRET` e, se vuoi più assistenti, `OPENAI_API_KEY`, `PERPLEXITY_API_KEY`, `GEMINI_API_KEY`.
 
 ### Provarle in locale senza servizi esterni
 `LOCAL_DB=1 npm run build && LOCAL_DB=1 npm start`, poi accedi con qualsiasi email e codice `000000`: l'abbonamento si attiva senza pagamento e i dati finiscono in `.data/`.
 
 ### Costi da tenere d'occhio
 Ogni ordine letto (Inordine) e ogni scheda analizzata (Dichiaro) è una chiamata AI. Un controllo di Citato fa una chiamata con ricerca web per ogni domanda e per ogni assistente: i limiti dei piani in `lib/app-config.ts` tengono il costo sotto il prezzo.
+
+### Stato al 7 dicembre 2026
+- Progetto Supabase `siti-vendita` (eu-central-1) creato, con le migrazioni 0001 e 0002 già applicate e il bucket `fascicoli`.
+- Su Vercel sono già impostate `SUPABASE_URL`, `SUPABASE_ANON_KEY` e `NEXT_PUBLIC_SITE_URL` nei tre progetti.
+- Da fare a mano: `SUPABASE_SERVICE_ROLE_KEY` e `ANTHROPIC_API_KEY` nei tre progetti, `CRON_SECRET` in Citato, SMTP personalizzato e codice `{{ .Token }}` nel modello email di Supabase Auth, Stripe.

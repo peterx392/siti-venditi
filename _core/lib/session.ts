@@ -9,8 +9,13 @@ export type Session = { uid: string; email: string; exp: number };
 const COOKIE = "sessione";
 const MAX_AGE = 60 * 60 * 24 * 30;
 
+/** Chiave di firma: SESSION_SECRET se impostata, altrimenti derivata dalla chiave service role di Supabase (anch'essa segreta). */
 function secret(): string | null {
-  return process.env.SESSION_SECRET || (localMode() ? "solo-sviluppo-locale" : null);
+  if (process.env.SESSION_SECRET) return process.env.SESSION_SECRET;
+  if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return createHmac("sha256", process.env.SUPABASE_SERVICE_ROLE_KEY).update("firma-sessione-v1").digest("base64url");
+  }
+  return localMode() ? "solo-sviluppo-locale" : null;
 }
 
 function sign(body: string, key: string) {
