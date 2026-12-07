@@ -41,11 +41,11 @@ Tassi di lavoro (ipotesi, uguali per i tre finché non ci sono dati): visita →
 - Metrica: visite per prodotto e tasso visita → demo calcolabile dal 21/12. Successo = numeri disponibili per tutti e tre i siti; fallimento = API ancora "not found" (Web Analytics non attivato).
 - Nota: gli eventi personalizzati di Vercel richiedono un piano a pagamento; se il piano non li include, demo e contatti si leggono comunque da Supabase.
 
-**E2 · Dichiaro, contatti uno a uno approvati** (avviato il 7/12/2026; la misura parte dal giorno dell'invio e dura 2 settimane)
+**E2 · Dichiaro, contatti uno a uno approvati** (6 email inviate il 7/12/2026 su richiesta di Pietro; in misura fino al 21/12/2026)
 - Ipotesi: un'email breve e specifica (un fatto letto sul sito del distributore + prova gratuita su 10 schede) ottiene almeno 1 risposta su 6 e 1 chiamata fissata entro 2 settimane dall'invio.
 - Cambiamento: 6 distributori di imballaggi scelti perché personalizzano articoli con il logo del cliente o hanno cataloghi grandi (Propac, Imballaggi 360, Imballaggi e Confezioni, B.P. Pack, Moliterno, Levratti); bozze in Gmail (non inviate) e righe nella scheda "Da approvare" del foglio "Pipeline vendite"; link alla demo con `utm_campaign=e2`.
 - Metrica: risposte, chiamate fissate, prove su 10 schede (foglio Pipeline); visite con `utm_campaign=e2` (Vercel, se attivo). Successo: ≥1 chiamata; fallimento: 0 risposte su 6 → cambiare messaggio o segmento (piccoli fabbricanti).
-- Condizioni prima dell'invio (Pietro): chiave AI attiva in produzione (la demo nel link la usa) e verifica della base giuridica per l'email commerciale B2B (art. 130 Codice privacy). Pagina o prezzo non toccati: nessun conflitto con E1.
+- Inviate il 7/12/2026 dopo la conferma di Pietro; `ANTHROPIC_API_KEY` risulta impostata nel progetto Vercel dichiaro (produzione). Chi risponde "no" va segnato "Non ricontattare" nella scheda Pipeline. Un solo sollecito, non prima del 14/12. Pagina o prezzo non toccati: nessun conflitto con E1.
 
 ## Cambiamenti collegati (non esperimenti)
 - 7/12/2026 · Inordine: guida "Primi passi" e catalogo/ordine d'esempio per arrivare al primo ordine confermato senza preparare un CSV (attivazione). Da misurare quando ci saranno abbonati: tempo tra abbonamento e primo ordine confermato.
@@ -57,11 +57,11 @@ Tassi di lavoro (ipotesi, uguali per i tre finché non ci sono dati): visita →
 | Data | Esperimento | Ipotesi | Cosa è cambiato | Metrica | Risultato |
 |---|---|---|---|---|---|
 | 2026-12-07 | E1 Misura | con visite ed eventi si trova la leva più debole | Vercel Analytics + 2 eventi sui tre siti | visite e tasso visita → demo per prodotto | in misura fino al 21/12/2026 (bloccato: Web Analytics non attivo) |
-| 2026-12-07 | E2 Contatti Dichiaro | 1 risposta su 6 email mirate | 6 bozze Gmail + foglio "Da approvare" | risposte e chiamate in 2 settimane dall'invio | in attesa dell'invio di Pietro |
+| 2026-12-07 | E2 Contatti Dichiaro | 1 risposta su 6 email mirate | 6 email inviate il 7/12, contatti nella scheda Pipeline | risposte e chiamate in 2 settimane | in misura fino al 21/12/2026 |
 
 ## Cosa serve da Pietro (in ordine di effetto)
 1. Inserire in Vercel `ANTHROPIC_API_KEY` e `SUPABASE_SERVICE_ROLE_KEY` nei tre progetti; collegare Stripe (chiavi, webhook, portale clienti).
 2. Attivare Web Analytics nei progetti Vercel inordine, dichiaro, citato (Project → Analytics → Enable).
 3. Verificare i siti in Google Search Console e inviare le sitemap.
-4. Rivedere e inviare le 6 bozze Dichiaro in Gmail (scheda "Da approvare"), dopo il punto 1 e dopo aver verificato la base giuridica per l'email commerciale; segnare le risposte nella scheda Pipeline.
+4. Rispondere alle email di E2 (inviate il 7/12) e segnare risposte e chiamate nella scheda Pipeline; un solo sollecito dal 14/12.
 5. Fare 10 interviste a distributori (`inordine/docs/ux/traccia-intervista.md` per Inordine, `dichiaro/docs/ux/traccia-intervista.md` per Dichiaro) e segnare ogni contatto nel foglio "Pipeline vendite".
