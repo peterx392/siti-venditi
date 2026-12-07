@@ -7,8 +7,10 @@ export async function POST(req: Request) {
   const b = (await req.json().catch(() => ({}))) as { name?: string; email?: string; contact?: string };
   const name = String(b.name ?? "").trim().slice(0, 120);
   if (!name) return Response.json({ error: "Serve il nome del fornitore." }, { status: 400 });
-  await insert("dc_suppliers", { account_id: auth.account.id, name, email: b.email?.trim() || null, contact: b.contact?.trim() || null });
-  return Response.json({ ok: true });
+  const email = b.email?.trim() || null;
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return Response.json({ error: "L'indirizzo email non sembra valido." }, { status: 400 });
+  const [row] = await insert<{ id: string }>("dc_suppliers", { account_id: auth.account.id, name, email, contact: b.contact?.trim() || null });
+  return Response.json({ ok: true, id: row?.id });
 }
 
 export async function PATCH(req: Request) {
@@ -16,7 +18,9 @@ export async function PATCH(req: Request) {
   if ("error" in auth) return auth.error;
   const b = (await req.json().catch(() => ({}))) as { id?: string; email?: string; contact?: string };
   if (!b.id) return Response.json({ error: "Manca il fornitore." }, { status: 400 });
-  await update("dc_suppliers", { id: b.id, account_id: auth.account.id }, { email: b.email?.trim() || null, contact: b.contact?.trim() || null });
+  const email = b.email?.trim() || null;
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return Response.json({ error: "L'indirizzo email non sembra valido." }, { status: 400 });
+  await update("dc_suppliers", { id: b.id, account_id: auth.account.id }, { email, contact: b.contact?.trim() || null });
   return Response.json({ ok: true });
 }
 

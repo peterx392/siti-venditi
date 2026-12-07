@@ -25,6 +25,7 @@ export default async function Fornitori() {
         }))}
         requests={requests.map((r) => ({
           ...r,
+          supplierId: r.supplier_id,
           supplierName: suppliers.find((s) => s.id === r.supplier_id)?.name ?? "Fornitore non indicato",
           supplierEmail: suppliers.find((s) => s.id === r.supplier_id)?.email ?? "",
           codes: r.article_ids.map((id) => code.get(id)).filter(Boolean) as string[],

@@ -6,7 +6,7 @@ import { useState } from "react";
 import type { RequestRow } from "@/lib/fascicolo-types";
 
 type S = { id: string; name: string; email: string | null; contact: string | null; gaps: number; total: number };
-type R = RequestRow & { supplierName: string; supplierEmail: string; codes: string[] };
+type R = RequestRow & { supplierId: string | null; supplierName: string; supplierEmail: string; codes: string[] };
 
 const LABEL = { bozza: "Bozza", inviata: "Inviata", ricevuta: "Ricevuta" } as const;
 const BADGE = { bozza: "badge-neutral", inviata: "badge-warn", ricevuta: "badge-ok" } as const;
@@ -18,9 +18,28 @@ export function Suppliers({ suppliers, requests }: { suppliers: S[]; requests: R
   const [draft, setDraft] = useState({ subject: "", body: "" });
   const [form, setForm] = useState({ name: "", email: "", contact: "" });
 
+  const [msg, setMsg] = useState<string | null>(null);
+  const [fix, setFix] = useState({ name: "", email: "" });
+
   async function call(url: string, method: string, body?: object) {
-    await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    const res = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    const data = (await res.json().catch(() => ({}))) as { error?: string; id?: string };
+    setMsg(res.ok ? null : data.error ?? "Operazione non riuscita. Riprova.");
     router.refresh();
+    return res.ok ? data : null;
+  }
+
+  /** Salva l'email del destinatario di una richiesta; se manca anche il fornitore lo crea e lo collega. */
+  async function saveRecipient(r: R) {
+    if (!fix.email.trim()) return setMsg("Scrivi l'indirizzo email del fornitore.");
+    if (r.supplierId) {
+      await call("/api/app/fornitori", "PATCH", { id: r.supplierId, email: fix.email });
+    } else {
+      if (!fix.name.trim()) return setMsg("Scrivi il nome del fornitore.");
+      const created = await call("/api/app/fornitori", "POST", { name: fix.name, email: fix.email });
+      if (created?.id) await call("/api/app/richieste", "PATCH", { id: r.id, supplierId: created.id });
+    }
+    setFix({ name: "", email: "" });
   }
 
   function mailto(r: R, reminder = false) {
@@ -35,6 +54,8 @@ export function Suppliers({ suppliers, requests }: { suppliers: S[]; requests: R
         <button type="button" className={`tab ${tab === "richieste" ? "is-active" : ""}`} onClick={() => setTab("richieste")}>Richieste <span className="muted">{requests.length}</span></button>
         <button type="button" className={`tab ${tab === "fornitori" ? "is-active" : ""}`} onClick={() => setTab("fornitori")}>Fornitori <span className="muted">{suppliers.length}</span></button>
       </nav>
+
+      {msg && <p className="form-error" role="alert">{msg}</p>}
 
       {tab === "richieste" &&
         (requests.length === 0 ? (
@@ -72,6 +93,24 @@ export function Suppliers({ suppliers, requests }: { suppliers: S[]; requests: R
                       <summary className="small strong">{r.subject}</summary>
                       <pre className="raw-text">{r.body}</pre>
                     </details>
+                  )}
+                  {r.status !== "ricevuta" && !r.supplierEmail && (
+                    <form
+                      className="alert alert-warn stack-sm"
+                      onSubmit={(e) => { e.preventDefault(); saveRecipient(r); }}
+                    >
+                      <p style={{ margin: 0 }}>
+                        <strong>Manca l&apos;email del destinatario.</strong>{" "}
+                        {r.supplierId ? `Scrivi l'indirizzo di ${r.supplierName}: la richiesta si aprirà già indirizzata.` : "Indica a chi va mandata: salviamo il fornitore e la richiesta si aprirà già indirizzata."}
+                      </p>
+                      <div className="row-actions" style={{ alignItems: "flex-end" }}>
+                        {!r.supplierId && (
+                          <label className="field" style={{ flex: "1 1 180px" }}>Fornitore<input required value={fix.name} onChange={(e) => setFix({ ...fix, name: e.target.value })} /></label>
+                        )}
+                        <label className="field" style={{ flex: "1 1 220px" }}>Email<input type="email" required value={fix.email} onChange={(e) => setFix({ ...fix, email: e.target.value })} /></label>
+                        <button className="btn btn-secondary btn-sm">Salva destinatario</button>
+                      </div>
+                    </form>
                   )}
                   <div className="row-actions">
                     {r.status !== "ricevuta" && (

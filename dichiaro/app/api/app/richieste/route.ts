@@ -29,11 +29,16 @@ export async function POST(req: Request) {
 export async function PATCH(req: Request) {
   const auth = await apiSubscriber();
   if ("error" in auth) return auth.error;
-  const b = (await req.json().catch(() => ({}))) as { id?: string; status?: string; subject?: string; body?: string };
+  const b = (await req.json().catch(() => ({}))) as { id?: string; status?: string; subject?: string; body?: string; supplierId?: string };
   if (!b.id) return Response.json({ error: "Manca la richiesta." }, { status: 400 });
   const patch: Record<string, unknown> = {};
   if (b.subject !== undefined) patch.subject = b.subject.slice(0, 200);
   if (b.body !== undefined) patch.body = b.body.slice(0, 6000);
+  if (b.supplierId) {
+    const sup = await get<Supplier>("dc_suppliers", { id: b.supplierId, account_id: auth.account.id });
+    if (!sup) return Response.json({ error: "Fornitore non trovato." }, { status: 404 });
+    patch.supplier_id = sup.id;
+  }
   if (b.status === "inviata") Object.assign(patch, { status: "inviata", sent_at: new Date().toISOString() });
   if (b.status === "ricevuta") Object.assign(patch, { status: "ricevuta", received_at: new Date().toISOString() });
   if (b.status === "bozza") Object.assign(patch, { status: "bozza", sent_at: null, received_at: null });
