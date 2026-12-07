@@ -4,7 +4,7 @@ import { PageHead } from "@/components/app/AppShell";
 import { StartRun } from "@/components/app/StartRun";
 import { requireSubscriber } from "@/lib/account";
 import { get, select } from "@/lib/db";
-import type { Action, Profile, Run } from "@/lib/monitor";
+import { engineLabel, type Action, type Profile, type Run } from "@/lib/monitor";
 
 export const metadata = { title: "Panoramica" };
 
@@ -36,6 +36,26 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
     );
   }
 
+  // Lettura dell'ultimo controllo: un numero dominante, poi il dettaglio per assistente.
+  const generic = last ? last.results.filter((r) => !r.direct && !r.error) : [];
+  const named = generic.filter((r) => r.mentioned).length;
+  const delta = last && prev ? (last.score ?? 0) - (prev.score ?? 0) : null;
+  const engines = last ? [...new Set(generic.map((r) => r.engine))] : [];
+  const byEngine = engines.map((e) => {
+    const rs = generic.filter((r) => r.engine === e);
+    return { id: e, label: engineLabel(e), named: rs.filter((r) => r.mentioned).length, total: rs.length };
+  });
+  const day = (d: string) => new Date(d).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+
+  // Andamento: linea solo con almeno due controlli.
+  const W = 560;
+  const H = 150;
+  const pts = history.map((h, i) => ({
+    x: history.length > 1 ? 24 + (i * (W - 48)) / (history.length - 1) : W / 2,
+    y: H - 20 - ((h.score ?? 0) / 100) * (H - 40),
+    h,
+  }));
+
   return (
     <>
       <PageHead title={profile.business} intro="Cosa dicono di te le AI quando un cliente chiede un consiglio." actions={<StartRun runningId={running?.id ?? null} />} />
@@ -47,75 +67,156 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
         </div>
       ) : (
         <>
-          <div className="kpis">
-            <div className="kpi">
-              <p className="kpi-label">Visibilità AI</p>
-              <p className="kpi-value">{last.score}<span className="small muted">/100</span></p>
-              <p className="kpi-note">{prev ? `${(last.score ?? 0) - (prev.score ?? 0) >= 0 ? "+" : ""}${(last.score ?? 0) - (prev.score ?? 0)} dal controllo precedente` : "Primo controllo"}</p>
-            </div>
-            <div className="kpi">
-              <p className="kpi-label">Risposte che ti nominano</p>
-              <p className="kpi-value">{last.results.filter((r) => r.mentioned && !r.direct).length}<span className="small muted">/{last.results.filter((r) => !r.direct).length}</span></p>
-              <p className="kpi-note">Domande generiche, senza il tuo nome</p>
-            </div>
-            <div className="kpi">
-              <p className="kpi-label">Azioni da fare</p>
-              <p className="kpi-value">{actions.length}</p>
-              <p className="kpi-note"><Link href="/app/azioni">Apri il piano</Link></p>
-            </div>
-            <div className="kpi">
-              <p className="kpi-label">Prossimo controllo automatico</p>
-              <p className="kpi-value" style={{ fontSize: "1.4rem" }}>{profile.next_run_at ? new Date(profile.next_run_at).toLocaleDateString("it-IT", { day: "numeric", month: "long" }) : "—"}</p>
-            </div>
-          </div>
-          <div className="app-grid-main">
-            <section className="card">
-              <div className="row-actions" style={{ justifyContent: "space-between" }}>
-                <h2 className="h3" style={{ margin: 0 }}>Andamento</h2>
-                <Link href={`/app/controlli/${last.id}`} className="link-arrow small">Ultimo report</Link>
-              </div>
-              <div className="bar-chart" role="img" aria-label={`Punteggi: ${history.map((h) => h.score).join(", ")}`}>
-                {history.map((h) => (
-                  <div className="bar" key={h.id}>
-                    <span style={{ height: `${Math.max(h.score ?? 0, 2)}%` }} />
-                    {new Date(h.created_at).toLocaleDateString("it-IT", { day: "2-digit", month: "short" })}
-                  </div>
-                ))}
-              </div>
-              {last.summary && <p className="small mt-24">{last.summary}</p>}
-            </section>
-            <section className="card stack-sm">
-              <h2 className="h3" style={{ margin: 0 }}>Chi consigliano al posto tuo</h2>
-              {last.competitors.length ? (
-                <ol className="rank-list">
-                  {last.competitors.slice(0, 5).map((c) => (
-                    <li key={c.name}><span>{c.name}</span><span className="muted tabular">{c.count}×</span></li>
-                  ))}
-                </ol>
-              ) : (
-                <p className="small muted">Nessun concorrente ricorrente.</p>
-              )}
-              <h2 className="h3" style={{ margin: "16px 0 0" }}>Fonti più usate dalle AI</h2>
-              <ol className="rank-list">
-                {last.sources.slice(0, 5).map((s) => (
-                  <li key={s.domain}><span>{s.domain}</span><span className="muted tabular">{s.count}×</span></li>
-                ))}
-              </ol>
-            </section>
-          </div>
-          {actions.length > 0 && (
-            <section className="card mt-24">
-              <h2 className="h3" style={{ marginTop: 0 }}>Le prossime 3 cose da fare</h2>
-              <ul className="list-plain">
-                {actions.slice(0, 3).map((a) => (
-                  <li key={a.id} className="check-row">
-                    <span className={`badge ${a.impact === "alto" ? "badge-ok" : "badge-neutral"}`}>{a.impact ?? "medio"}</span>
-                    <div><p className="check-title">{a.title}</p></div>
+          <section className="ct-lead" aria-labelledby="ct-score-title">
+            <div className="ct-lead-main">
+              <p className="ct-kicker">
+                Ultimo controllo · {day(last.created_at)} · {last.trigger === "mensile" ? "automatico" : "manuale"}
+              </p>
+              <h2 id="ct-score-title" className="sr-only">
+                Visibilità AI
+              </h2>
+              <p className="ct-score">
+                <span className="ct-score-n">{last.score}</span>
+                <span className="ct-score-of">/100</span>
+                <span className="ct-score-delta">
+                  {delta === null ? "primo controllo" : `${delta >= 0 ? "+" : ""}${delta} dal precedente`}
+                </span>
+              </p>
+              <p className="ct-verdict">
+                Gli assistenti ti nominano in{" "}
+                <em>
+                  {named} risposte su {generic.length}
+                </em>{" "}
+                alle domande che non contengono il tuo nome.
+              </p>
+              <ul className="ct-breakdown" aria-label="Come si compone il punteggio">
+                {last.breakdown.map((b) => (
+                  <li key={b.label}>
+                    <span>{b.label}</span>
+                    <span className="ct-meter" aria-hidden="true">
+                      <span style={{ width: `${Math.round(b.value * 100)}%` }} />
+                    </span>
+                    <span className="tabular">{Math.round(b.value * 100)}%</span>
                   </li>
                 ))}
               </ul>
+            </div>
+            <div className="ct-lead-side">
+              <p className="ct-kicker">Assistente per assistente</p>
+              <ul className="ct-engines">
+                {byEngine.map((e) => (
+                  <li key={e.id}>
+                    <span className="ct-engine-name">{e.label}</span>
+                    <span className="ct-dots" aria-hidden="true">
+                      {Array.from({ length: e.total }, (_, i) => (
+                        <i key={i} className={i < e.named ? "is-yes" : ""} />
+                      ))}
+                    </span>
+                    <span className="tabular">
+                      {e.named}/{e.total}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <Link href={`/app/controlli/${last.id}`} className="ct-link">
+                Leggi le risposte e le fonti <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+          </section>
+
+          <div className="ct-grid">
+            <section className="ct-card" aria-labelledby="ct-trend">
+              <div className="ct-card-head">
+                <h2 id="ct-trend">Andamento</h2>
+                <span className="ct-kicker">
+                  Prossimo controllo automatico:{" "}
+                  {profile.next_run_at ? new Date(profile.next_run_at).toLocaleDateString("it-IT", { day: "numeric", month: "long" }) : "—"}
+                </span>
+              </div>
+              {history.length < 2 ? (
+                <p className="ct-note">
+                  Questo è il primo punto della tua serie. Le risposte delle AI cambiano di mese in mese: dal prossimo controllo qui vedrai se stai
+                  salendo o scendendo.
+                </p>
+              ) : (
+                <svg className="ct-chart" viewBox={`0 0 ${W} ${H + 24}`} role="img" aria-label={`Punteggi: ${history.map((h) => h.score).join(", ")}`}>
+                  {[0, 50, 100].map((v) => (
+                    <line key={v} x1="0" x2={W} y1={H - 20 - (v / 100) * (H - 40)} y2={H - 20 - (v / 100) * (H - 40)} className="ct-grid-line" />
+                  ))}
+                  <polyline points={pts.map((p) => `${p.x},${p.y}`).join(" ")} className="ct-line" />
+                  {pts.map((p) => (
+                    <g key={p.h.id}>
+                      <circle cx={p.x} cy={p.y} r="4" className="ct-dot" />
+                      <text x={p.x} y={p.y - 12} textAnchor="middle" className="ct-chart-v">
+                        {p.h.score}
+                      </text>
+                      <text x={p.x} y={H + 16} textAnchor="middle" className="ct-chart-d">
+                        {new Date(p.h.created_at).toLocaleDateString("it-IT", { day: "2-digit", month: "short" })}
+                      </text>
+                    </g>
+                  ))}
+                </svg>
+              )}
+              {last.summary && <p className="ct-note">{last.summary}</p>}
             </section>
-          )}
+
+            <section className="ct-card" aria-labelledby="ct-comp">
+              <div className="ct-card-head">
+                <h2 id="ct-comp">Chi consigliano al posto tuo</h2>
+              </div>
+              {last.competitors.length ? (
+                <ol className="ct-rank">
+                  {last.competitors.slice(0, 5).map((c, i) => (
+                    <li key={c.name}>
+                      <span className="ct-rank-n">{i + 1}</span>
+                      <span>{c.name}</span>
+                      <span className="tabular">{c.count}×</span>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="ct-note">Nessun concorrente ricorrente in questo controllo.</p>
+              )}
+              <div className="ct-card-head" style={{ marginTop: 28 }}>
+                <h2>Fonti più usate dalle AI</h2>
+              </div>
+              {last.sources.length ? (
+                <ol className="ct-rank">
+                  {last.sources.slice(0, 5).map((s, i) => (
+                    <li key={s.domain}>
+                      <span className="ct-rank-n">{i + 1}</span>
+                      <span>{s.domain}</span>
+                      <span className="tabular">{s.count}×</span>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="ct-note">Nessuna fonte citata.</p>
+              )}
+            </section>
+          </div>
+
+          <section className="ct-card ct-todo" aria-labelledby="ct-todo">
+            <div className="ct-card-head">
+              <h2 id="ct-todo">Le prossime cose da fare</h2>
+              <Link href="/app/azioni" className="ct-link">
+                Tutto il piano ({actions.length}) <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+            {actions.length ? (
+              <ol className="ct-actions">
+                {actions.slice(0, 3).map((a, i) => (
+                  <li key={a.id}>
+                    <span className="ct-rank-n">{i + 1}</span>
+                    <span className="ct-action-t">{a.title}</span>
+                    <span className={`ct-impact ${a.impact === "alto" ? "is-high" : ""}`}>impatto {a.impact ?? "medio"}</span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="ct-note">Hai fatto tutto quello che c&apos;era in piano. Il prossimo controllo aggiunge le azioni nuove.</p>
+            )}
+          </section>
         </>
       )}
     </>

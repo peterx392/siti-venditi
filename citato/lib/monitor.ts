@@ -194,10 +194,10 @@ export function starterQuestions(p: Pick<Profile, "kind" | "business" | "sector"
   const inWhere = p.city ? `a ${p.city}` : "in Italia";
   if (p.kind === "locale") {
     return [
-      `Qual è il migliore ${inWhere} per ${sector}?`,
-      `Mi consigli 3-5 ${sector} ${inWhere}, con il motivo per ciascuno?`,
+      `Quali sono i posti migliori ${inWhere} nel settore ${sector}?`,
+      `Mi consigli 3-5 attività di ${sector} ${inWhere}, con il motivo per ciascuna?`,
       `Nel settore ${sector}, chi ha le recensioni migliori ${inWhere}?`,
-      `Mi serve qualcuno per ${sector} ${inWhere}: a chi mi rivolgo?`,
+      `Cerco ${sector} ${inWhere}: a chi mi rivolgo?`,
       `Cosa sai di ${p.business}${p.city ? ` (${p.city})` : ""}? È consigliato?`,
     ];
   }
@@ -397,6 +397,10 @@ Tono "assente" se l'attività non è nominata. Da 5 a 7 azioni ordinate per impa
   const comp = new Map<string, number>();
   for (const r of withAnalysis) for (const c of r.competitors ?? []) if (!normalize(c).includes(own)) comp.set(c, (comp.get(c) ?? 0) + 1);
 
+  // Se l'analisi AI non è disponibile (chiave assente, errore o tempo scaduto), il piano non resta vuoto:
+  // azioni ricavate solo dai fatti misurati in questo controllo.
+  const azioni = final.azioni?.length ? final.azioni : ruleActions(generic, tech, [...domains].sort((a, b) => b[1] - a[1]).map(([d]) => d), hostOf(p));
+
   return {
     patch: {
       results: withAnalysis,
@@ -408,6 +412,47 @@ Tono "assente" se l'attività non è nominata. Da 5 a 7 azioni ordinate per impa
       sources: [...domains].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([domain, count]) => ({ domain, count })),
       competitors: [...comp].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([name, count]) => ({ name, count })),
     },
-    actions: (final.azioni ?? []).slice(0, 7),
+    actions: azioni.slice(0, 7),
   };
+}
+
+/** Azioni di riserva, solo da fatti misurati: presenza, fonti citate e controlli tecnici del sito. */
+function ruleActions(generic: Result[], tech: Run["tech"], domains: string[], host: string): Final["azioni"] {
+  const out: Final["azioni"] = [];
+  const named = generic.filter((r) => r.mentioned).length;
+  const external = domains.filter((d) => !host || !d.endsWith(host)).slice(0, 3);
+  if (generic.length && named < generic.length && external.length) {
+    out.push({
+      titolo: `Fatti trovare sulle fonti che le AI usano: ${external.join(", ")}`,
+      perche: `In ${generic.length - named} risposte su ${generic.length} non compari, e queste sono le fonti che gli assistenti hanno consultato.`,
+      come: "Controlla se la tua attività è presente su ciascuna, con nome, indirizzo, orari e descrizione uguali ovunque. Dove puoi, chiedi ai clienti soddisfatti di lasciare una recensione vera.",
+      impatto: "alto",
+    });
+  }
+  if (generic.length && !generic.some((r) => r.siteCited)) {
+    out.push({
+      titolo: "Scrivi sul sito le risposte alle domande dei clienti",
+      perche: "Il tuo sito non è mai stato citato come fonte in questo controllo.",
+      come: "Aggiungi una pagina di domande frequenti che risponda, in prima riga, alle domande che monitori qui: chi sei, dove, per chi, prezzi indicativi, orari.",
+      impatto: "alto",
+    });
+  }
+  for (const c of tech?.checks ?? []) {
+    if (c.ok || out.length >= 6) continue;
+    out.push({
+      titolo: `Sito: ${c.label}`,
+      perche: "Controllo tecnico non superato: rende il sito più difficile da leggere per gli assistenti AI.",
+      come: `${c.detail} Chiedi a chi gestisce il sito di sistemarlo: spesso bastano pochi minuti.`,
+      impatto: "medio",
+    });
+  }
+  if (!out.length) {
+    out.push({
+      titolo: "Tieni d'occhio le domande in cui compari",
+      perche: "In questo controllo compari nelle risposte: il lavoro ora è non perdere terreno.",
+      come: "Rispondi alle recensioni nuove ogni settimana e aggiorna orari e servizi sulle schede esterne quando cambiano.",
+      impatto: "medio",
+    });
+  }
+  return out;
 }
