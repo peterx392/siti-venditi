@@ -1,0 +1,282 @@
+/* Certificati ai clienti (Clienti, Fornitori e documenti, pagina pubblica /d/…). Solo token del tema. */
+
+.link-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+  text-decoration: none;
+  margin-bottom: var(--space-3);
+}
+.link-back:hover {
+  color: var(--fg);
+}
+
+.cert-sub {
+  display: block;
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.cert-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cert-callout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-5);
+  margin-bottom: var(--space-5);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  border-radius: var(--radius-lg);
+  color: var(--accent-ink);
+}
+.cert-callout .h3 {
+  margin: 0 0 4px;
+  color: var(--fg);
+}
+.cert-callout p {
+  margin: 0;
+  color: var(--fg-muted);
+}
+
+/* Barra di invio della scheda cliente: cosa parte e il pulsante, sempre a portata. */
+.cert-bar {
+  position: sticky;
+  top: var(--space-3);
+  z-index: 5;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.cert-bar.is-empty {
+  border-left-color: var(--border-strong);
+}
+.cert-bar-count {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+}
+.cert-bar-count strong {
+  font-variant-numeric: tabular-nums;
+}
+.cert-bar-opts {
+  display: grid;
+  gap: 6px;
+}
+.cert-seg {
+  flex-wrap: nowrap;
+}
+.cert-seg button {
+  padding: 6px 12px;
+  min-height: 34px;
+  white-space: nowrap;
+}
+
+.cert-draft {
+  border-left: 4px solid var(--accent);
+}
+.cert-body {
+  min-height: 260px;
+  font-family: var(--font-text);
+  line-height: 1.55;
+}
+
+.cert-table td {
+  vertical-align: top;
+}
+.cert-table tr.is-muted td {
+  color: var(--fg-muted);
+}
+.cert-table input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  margin-top: 2px;
+}
+
+.cert-doc,
+.cert-doc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--accent-ink);
+}
+.cert-doc {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  transition: background-color 160ms var(--ease-out);
+}
+.cert-doc:hover {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+.cert-doc.badge-warn,
+.cert-doc.badge-err {
+  border-color: transparent;
+}
+
+.cert-select,
+.cert-input {
+  font: inherit;
+  font-size: var(--text-xs);
+  padding: 5px 8px;
+  min-height: 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+  max-width: 100%;
+}
+.cert-select {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+  min-width: 176px;
+}
+.cert-select.is-warn {
+  border-color: color-mix(in srgb, var(--warn) 55%, transparent);
+  background: var(--warn-soft);
+  margin-top: 0;
+}
+.cert-input:focus-visible,
+.cert-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.cert-badge {
+  margin-left: 6px;
+}
+
+.cert-upload .cert-input {
+  width: 100%;
+  min-width: 110px;
+}
+.cert-file {
+  max-width: 220px;
+  overflow-wrap: anywhere;
+}
+
+.cert-asks > li,
+.cert-history > li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+.cert-asks > li:last-child,
+.cert-history > li:last-child {
+  border-bottom: 0;
+}
+
+.cert-step {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-fg, #fff);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  vertical-align: 2px;
+}
+
+.cert-public > li {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border);
+}
+.cert-public > li > p {
+  margin: 0 0 6px;
+}
+.cert-public .row-actions {
+  padding: 4px 0;
+}
+
+.cert-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cert-ok svg {
+  color: var(--ok);
+}
+
+@media (max-width: 900px) {
+  /* Su telefono ogni prodotto è una scheda: casella a sinistra, tutto il resto in colonna. */
+  .cert-table thead,
+  .cert-upload thead {
+    display: none;
+  }
+  .cert-table tr {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 8px 10px;
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cert-table td,
+  .cert-upload td {
+    border: 0;
+    padding: 0;
+  }
+  .cert-table td:first-child {
+    grid-row: 1 / span 4;
+  }
+  .cert-table td:not(:first-child) {
+    grid-column: 2;
+  }
+  .cert-upload tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cert-upload td:first-child {
+    grid-column: 1 / -1;
+  }
+  .cert-file {
+    max-width: none;
+  }
+  .cert-callout,
+  .cert-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cert-bar {
+    position: static;
+  }
+}
+
+@media print {
+  .cert-bar,
+  .cert-draft {
+    display: none;
+  }
+}
+
+.shared-foot {
+  padding: var(--space-6) 0 var(--space-8);
+  border-top: 1px solid var(--border);
+}

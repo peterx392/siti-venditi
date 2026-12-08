@@ -70,6 +70,7 @@ export const site: SiteConfig = {
       { icon: "Search", title: "Abbinamento intelligente", text: "\"Il solito nastro\" diventa il codice che quel cliente compra sempre. Ogni correzione insegna qualcosa." },
       { icon: "ShieldCheck", title: "Conferma umana", text: "Le righe incerte sono evidenziate. Nessun ordine entra nel gestionale senza un clic di un operatore." },
       { icon: "Plug", title: "Il tuo gestionale", text: "Export XML per Danea Easyfatt e CSV per ogni gestionale che importa da file (TeamSystem, Zucchetti e altri). Collegamenti diretti solo nel piano Su misura, dopo una verifica." },
+      { icon: "FileCheck2", title: "Certificazioni ai clienti", text: "Dallo storico ordini di ogni cliente Inordine trova da quale fornitore arrivava ogni prodotto e prepara la mail con schede tecniche, schede di sicurezza e dichiarazioni. Tu controlli e la mandi." },
       { icon: "BarChart3", title: "Numeri chiari", text: "Ordini processati, minuti risparmiati, righe abbinate al primo colpo. Per capire subito se ripaga." },
       { icon: "Lock", title: "Privacy seria", text: "Archivio dati in UE, contratto da responsabile del trattamento, fornitori AI che non usano i tuoi dati per addestrare i modelli." },
     ],
@@ -84,7 +85,7 @@ export const site: SiteConfig = {
         price: "149 €",
         period: "/mese",
         description: "Per chi riceve qualche ordine al giorno e vuole togliersi il lavoro più noioso.",
-        features: ["Fino a 300 ordini al mese", "Catalogo fino a 5.000 articoli", "Memoria delle correzioni per cliente", "Export CSV o XML per il gestionale", "Supporto via email"],
+        features: ["Fino a 300 ordini al mese", "Catalogo fino a 5.000 articoli", "Memoria delle correzioni per cliente", "Certificazioni dei prodotti ai clienti in un clic", "Export CSV o XML per il gestionale", "Supporto via email"],
         cta: "Inizia il pilota",
         checkoutEnv: "NEXT_PUBLIC_CHECKOUT_START",
       },
@@ -97,6 +98,7 @@ export const site: SiteConfig = {
           "Fino a 1.000 ordini al mese",
           "Indirizzo email a cui inoltrare gli ordini",
           "Memoria delle correzioni per cliente",
+          "Certificazioni dei prodotti ai clienti in un clic",
           "Export CSV o XML per il gestionale",
           "Supporto prioritario",
         ],
@@ -133,6 +135,10 @@ export const site: SiteConfig = {
       a: "No. Continuano a mandare email, PDF o foto come fanno oggi. È proprio questo il punto.",
     },
     {
+      q: "Posso mandare ai clienti le certificazioni dei prodotti che gli ho venduto?",
+      a: "Sì. Importi da chi compri cosa (l'export acquisti del gestionale) e carichi schede tecniche, schede di sicurezza, dichiarazioni di conformità e certificati. Per ogni cliente Inordine prende i prodotti degli ordini confermati, abbina il fornitore dell'ultimo acquisto prima della vendita e prepara la mail con un link ai documenti e lo ZIP da allegare. Segnala anche chi deve ricevere una revisione nuova, per esempio una scheda di sicurezza aggiornata, che per il regolamento REACH va data a chi ha ricevuto il prodotto nei 12 mesi precedenti. La mail la controlli e la mandi tu.",
+    },
+    {
       q: "Quanto ci vuole per partire?",
       a: "Da soli bastano pochi minuti: carichi il catalogo in CSV e incolli il primo ordine. Con l'avvio assistito colleghiamo noi la casella e tariamo l'abbinamento sui tuoi ordini reali in una o due settimane.",
     },
@@ -164,5 +170,5 @@ export const site: SiteConfig = {
     email: "prodotticommerciale@gmail.com",
   },
   llmsSummary:
-    "Inordine è un software italiano per grossisti e distributori B2B che automatizza l'inserimento degli ordini dei clienti: legge email, PDF, foto e messaggi, estrae le righe d'ordine, abbina i codici articolo del catalogo e prepara l'ordine per il gestionale (Danea Easyfatt, TeamSystem, Zucchetti e altri) con conferma di un operatore. Prezzi da 149 € al mese; avvio assistito facoltativo da 990 €.",
+    "Inordine è un software italiano per grossisti e distributori B2B che automatizza l'inserimento degli ordini dei clienti: legge email, PDF, foto e messaggi, estrae le righe d'ordine, abbina i codici articolo del catalogo e prepara l'ordine per il gestionale (Danea Easyfatt, TeamSystem, Zucchetti e altri) con conferma di un operatore. Prepara anche, per ogni cliente, la mail con le certificazioni dei prodotti venduti (schede tecniche, schede di sicurezza, dichiarazioni di conformità), abbinando ogni prodotto al fornitore da cui è stato comprato. Prezzi da 149 € al mese; avvio assistito facoltativo da 990 €.",
 };

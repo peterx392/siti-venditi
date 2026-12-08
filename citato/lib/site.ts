@@ -21,6 +21,7 @@ export const site: SiteConfig = {
   locale: "it_IT",
   category: "BusinessApplication",
   header: { cta: "Fai l'audit gratuito", ctaHref: "/demo", secondary: "Parla con noi" },
+  extraNav: [{ href: "/casi-studio", label: "Casi studio" }],
   hero: {
     eyebrow: "Per PMI, brand e attività locali",
     title: "I tuoi clienti chiedono all'AI.",
@@ -58,9 +59,9 @@ export const site: SiteConfig = {
       { icon: "Bot", title: "Più assistenti AI", text: "Claude, ChatGPT, Gemini e Perplexity: ogni AI pesca da fonti diverse, quindi le misuriamo separatamente." },
       { icon: "Gauge", title: "Punteggio di visibilità", text: "Presenza, posizione, fonte, tono e copertura in un numero da 0 a 100, più un punteggio di prontezza tecnica del sito." },
       { icon: "Link", title: "Le fonti che contano", text: "Quali siti citano le AI nel tuo settore e nella tua città: è lì che devi farti nominare." },
-      { icon: "FileText", title: "Testi e dati pronti", text: "FAQ, paragrafi \"risposta prima\" e codice JSON-LD da incollare nel sito, scritti per il tuo caso." },
-      { icon: "Star", title: "Recensioni", text: "Messaggi per chiedere recensioni ai clienti e bozze di risposta nel tono della tua attività." },
-      { icon: "Megaphone", title: "Social", text: "Idee e copioni per Reels, TikTok e LinkedIn ricavati dalle domande vere che i clienti fanno all'AI." },
+      { icon: "FileText", title: "Testi e dati pronti", text: "Codice JSON-LD dell'attività già compilato, FAQ con la risposta nella prima frase, descrizione della scheda Google e bio dei social nei limiti di ogni piattaforma." },
+      { icon: "Star", title: "Recensioni", text: "Messaggi per chiederle a tutti i clienti nel rispetto delle regole di Google e della legge PMI 2026, invio da WhatsApp o email, risposte già scritte anche alle critiche." },
+      { icon: "Megaphone", title: "Social e scheda Google", text: "Checklist da consulente per la scheda Google e per la ricerca di Instagram, TikTok, Facebook e LinkedIn, più idee video ricavate dalle domande vere dei clienti." },
     ],
   },
   pricing: {
@@ -73,7 +74,7 @@ export const site: SiteConfig = {
         price: "29 €",
         period: "/mese",
         description: "Per ristoranti, negozi, studi e artigiani che vogliono essere consigliati nella loro città.",
-        features: ["15 domande monitorate", "Controllo automatico ogni mese", "Concorrenti e fonti citate", "Piano d'azione in italiano"],
+        features: ["15 domande monitorate", "Controllo automatico ogni mese", "Concorrenti e fonti citate", "Piano d'azione in italiano", "Kit visibilità: Google, recensioni, social e sito"],
         cta: "Attiva Locale",
         highlighted: true,
         badge: "Per attività locali",
@@ -84,7 +85,7 @@ export const site: SiteConfig = {
         price: "79 €",
         period: "/mese",
         description: "Per e-commerce e marchi consumer che competono a livello nazionale.",
-        features: ["40 domande monitorate", "Assistenti AI con ricerca web", "Concorrenti e fonti citate", "Controllo tecnico del sito"],
+        features: ["40 domande monitorate", "Assistenti AI con ricerca web", "Concorrenti e fonti citate", "Controllo tecnico del sito", "Kit visibilità: Google, recensioni, social e sito"],
         cta: "Attiva Brand",
         checkoutEnv: "NEXT_PUBLIC_CHECKOUT_BRAND",
       },
@@ -93,7 +94,7 @@ export const site: SiteConfig = {
         price: "199 €",
         period: "/mese",
         description: "Per aziende B2B, distributori e servizi professionali con cicli di vendita lunghi.",
-        features: ["100 domande monitorate", "Assistenti AI con ricerca web", "Analisi delle fonti di settore", "Report stampabile per la direzione"],
+        features: ["100 domande monitorate", "Assistenti AI con ricerca web", "Analisi delle fonti di settore", "Report stampabile per la direzione", "Kit visibilità: Google, recensioni, social e sito"],
         cta: "Parliamone",
         checkoutEnv: "NEXT_PUBLIC_CHECKOUT_B2B",
       },
@@ -119,6 +120,14 @@ export const site: SiteConfig = {
     {
       q: "Serve rifare il sito?",
       a: "Quasi mai. Di solito bastano dati strutturati, qualche pagina scritta per rispondere alle domande dei clienti, un file robots.txt che non blocchi i bot delle AI e un lavoro costante su recensioni e fonti esterne.",
+    },
+    {
+      q: "Conviene davvero curare recensioni e presenza online?",
+      a: "Gli studi dicono di sì. Ad Harvard Michael Luca ha misurato che una stella in più su Yelp porta il 5-9% di ricavi in più ai ristoranti indipendenti; a Berkeley mezza stella in più fa riempire la sala nell'ora di punta nel 49% delle sere invece del 30%. Nella pagina Casi studio trovi queste e altre ricerche, con il contesto e le fonti.",
+    },
+    {
+      q: "Cosa c'è nel Kit visibilità?",
+      a: "Le cose che farebbe un consulente SEO locale e social, divise in sei aree: dati dell'attività con il codice JSON-LD pronto, scheda Google, recensioni (messaggi per chiederle e risposte già scritte), social (nome, bio e idee video), sito (controllo tecnico in tempo reale con cosa sistemare) e directory. Ogni voce dice perché conta e come si fa. È incluso in tutti i piani.",
     },
     {
       q: "Funziona anche per un'attività locale piccola?",
@@ -150,5 +159,5 @@ export const site: SiteConfig = {
     email: "prodotticommerciale@gmail.com",
   },
   llmsSummary:
-    "Citato è un servizio italiano di GEO (generative engine optimization) per PMI, brand e attività locali: misura se assistenti AI come ChatGPT, Claude, Gemini e Perplexity consigliano un'attività quando i clienti fanno domande, mostra quali fonti e quali concorrenti vengono citati e fornisce azioni pronte (testi, dati strutturati JSON-LD, richieste di recensioni, contenuti social). Offre un audit gratuito. Prezzi da 29 € al mese.",
+    "Citato è un servizio italiano di GEO (generative engine optimization) per PMI, brand e attività locali: misura se assistenti AI come ChatGPT, Claude, Gemini e Perplexity consigliano un'attività quando i clienti fanno domande, mostra quali fonti e quali concorrenti vengono citati e fornisce azioni pronte. Include un Kit visibilità con checklist per la scheda Google, le recensioni (messaggi conformi alle regole di Google e alla legge PMI 2026, risposte già scritte), i social (Instagram, TikTok, Facebook, LinkedIn), il codice JSON-LD dell'attività, un controllo tecnico del sito con 19 verifiche e un elenco di directory. Pubblica una pagina di casi studio con ricerche indipendenti su visibilità online e ricavi. Offre un audit gratuito. Prezzi da 29 € al mese.",
 };

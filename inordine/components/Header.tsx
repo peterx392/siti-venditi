@@ -7,10 +7,12 @@ import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 import { Logo } from "./Logo";
 
+// Voci comuni ai tre siti, più quelle proprie di un sito (site.extraNav, es. i casi studio di Citato).
 const nav = [
   { href: "/#come-funziona", label: "Come funziona" },
   { href: "/demo", label: "Demo" },
   { href: "/#prezzi", label: "Prezzi" },
+  ...(site.extraNav ?? []),
   { href: "/guide", label: "Guide" },
 ];
 

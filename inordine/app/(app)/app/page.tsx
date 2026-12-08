@@ -1,4 +1,4 @@
-import { ArrowRight, Inbox, Upload } from "lucide-react";
+import { ArrowRight, FileCheck2, Inbox, Upload } from "lucide-react";
 import Link from "next/link";
 import { PageHead } from "@/components/app/AppShell";
 import { SampleCatalogButton } from "@/components/app/SampleCatalogButton";
@@ -6,6 +6,7 @@ import { SetupGuide, type SetupStep } from "@/components/app/SetupGuide";
 import { TrackOnce } from "@/components/app/Track";
 import { requireSubscriber } from "@/lib/account";
 import { catalog as sampleCatalog, catalogCodes as sampleCodes } from "@/lib/catalog";
+import { daysAgo, loadCert, summarize } from "@/lib/certificati-data";
 import { count, select } from "@/lib/db";
 import { STATUS_BADGE, STATUS_LABEL, type Order } from "@/lib/orders";
 
@@ -27,6 +28,9 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
     count("io_orders", { account_id: account.id }, { inList: ["status", ["confermato", "esportato"]] }),
     select<{ code: string }>("io_catalog", { account_id: account.id }, { limit: 60 }),
   ]);
+  // Certificazioni ai clienti: quanti clienti hanno documenti mai ricevuti (solo se l'archivio documenti è avviato).
+  const cert = confirmedTotal > 0 ? await loadCert(account.id) : null;
+  const certQueue = cert && cert.docs.length ? cert.customers.filter((c) => summarize(account, cert, c, daysAgo(365)).pendingProducts > 0).length : 0;
   const usingSample = catalogSize === sampleCatalog.length && someCodes.every((c) => sampleCodes.has(c.code));
   const firstToCheck = recent.find((o) => o.status === "da_verificare");
 
@@ -136,6 +140,27 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
               </p>
             </div>
           </div>
+
+          {cert && (cert.docs.length === 0 || certQueue > 0) && (
+            <section className="cert-callout">
+              <FileCheck2 size={22} aria-hidden="true" />
+              <div>
+                <h2 className="h3">
+                  {cert.docs.length === 0
+                    ? "Manda ai clienti le certificazioni di quello che hanno comprato"
+                    : `${certQueue} ${certQueue === 1 ? "cliente ha" : "clienti hanno"} documenti da ricevere`}
+                </h2>
+                <p className="small">
+                  {cert.docs.length === 0
+                    ? "Dagli ordini confermati Inordine sa cosa hai venduto a chi: carica gli acquisti e i documenti dei prodotti e prepara la mail per ogni cliente."
+                    : "Prodotti nuovi o documenti appena aggiornati, per acquisti degli ultimi 12 mesi. La mail è già scritta."}
+                </p>
+              </div>
+              <Link href={cert.docs.length === 0 ? "/app/documenti" : "/app/clienti"} className="btn btn-secondary btn-sm">
+                {cert.docs.length === 0 ? "Inizia" : "Vedi i clienti"} <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </section>
+          )}
 
           <section className="card">
             <div className="row-actions" style={{ justifyContent: "space-between" }}>

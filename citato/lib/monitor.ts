@@ -319,7 +319,7 @@ export async function finish(run: Run, p: Profile): Promise<{ patch: Partial<Run
   let tech: Run["tech"] = null;
   if (p.website) {
     try {
-      tech = await technicalAudit(await safeUrl(p.website));
+      tech = await technicalAudit(await safeUrl(p.website), p.kind);
     } catch {
       tech = null;
     }

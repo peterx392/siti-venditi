@@ -8,6 +8,7 @@ import { siteUrl } from "@/lib/url";
 import "./globals.css";
 import "./theme.css";
 import "./app.css";
+import "./certificati.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),

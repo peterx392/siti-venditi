@@ -66,7 +66,7 @@ export const bs: BsConfig = {
     {
       kicker: "Fornitori",
       title: "Le richieste partono già scritte",
-      text: "Per ogni documento mancante Dichiaro prepara l'email al fornitore e tiene traccia di chi ha risposto e di chi va sollecitato.",
+      text: "Un clic e Dichiaro prepara una email per ogni fornitore con tutti i documenti che mancano, e tiene traccia di chi ha risposto e di chi va sollecitato.",
       facts: [
         { value: "1 clic", label: "per aprire la richiesta nella tua email" },
         { value: "0", label: "fogli Excel da aggiornare a mano" },
@@ -76,8 +76,8 @@ export const bs: BsConfig = {
     },
     {
       kicker: "Clienti",
-      title: "Un link per ogni fascicolo",
-      text: "Nel piano Distributore Pro i tuoi clienti scaricano la documentazione da una pagina in sola lettura, senza telefonarti.",
+      title: "Un link per ogni cliente",
+      text: "Nel piano Distributore Pro scegli gli imballaggi che vendi a un cliente: un solo link in sola lettura con lo stato di tutti, sempre aggiornato.",
       facts: [
         { value: "2.000", label: "articoli nel piano Distributore Pro" },
         { value: "600", label: "schede analizzate al mese" },

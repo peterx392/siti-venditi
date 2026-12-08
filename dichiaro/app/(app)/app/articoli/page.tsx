@@ -1,3 +1,4 @@
+import { Link2 } from "lucide-react";
 import Link from "next/link";
 import { PageHead } from "@/components/app/AppShell";
 import { ArticleImport } from "@/components/app/ArticleImport";
@@ -22,7 +23,20 @@ export default async function Articoli({ searchParams }: { searchParams: Promise
 
   return (
     <>
-      <PageHead title="Articoli" intro="Un fascicolo per ogni imballaggio che vendi, con i documenti e quello che manca." actions={<ArticleImport />} />
+      <PageHead
+        title="Articoli"
+        intro="Un fascicolo per ogni imballaggio che vendi, con i documenti e quello che manca."
+        actions={
+          <>
+            {articles.length > 0 && (
+              <Link href="/app/articoli/pacchetto" className="btn btn-secondary btn-sm">
+                <Link2 size={16} aria-hidden="true" /> Link per un cliente
+              </Link>
+            )}
+            <ArticleImport />
+          </>
+        }
+      />
       <div className="row-actions" style={{ justifyContent: "space-between", marginBottom: 16 }}>
         <nav className="tabs" style={{ marginBottom: 0, borderBottom: 0 }} aria-label="Filtra">
           {[

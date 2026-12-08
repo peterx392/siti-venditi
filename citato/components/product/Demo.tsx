@@ -12,7 +12,7 @@ type Result = {
   score: number;
   techScore: number | null;
   breakdown: { label: string; weight: number; value: number }[];
-  checks: { id: string; label: string; ok: boolean; detail: string }[];
+  checks: { id: string; label: string; ok: boolean; detail: string; fix?: string }[];
   answers: {
     question: string;
     text: string;
@@ -304,6 +304,12 @@ export function Demo() {
                       <span className="strong">{c.label}</span>
                       <br />
                       <span className="muted">{c.detail}</span>
+                      {!c.ok && c.fix && (
+                        <>
+                          <br />
+                          <span className="small">Come sistemare: {c.fix}</span>
+                        </>
+                      )}
                     </span>
                   </li>
                 ))}

@@ -86,6 +86,17 @@ export const bs: BsConfig = {
       color: "#BFD8FF",
       link: { href: "/guide/danea-easyfatt-importare-ordini", label: "Ordini in Easyfatt" },
     },
+    {
+      kicker: "Certificazioni",
+      title: "Ogni cliente riceve i documenti di quello che ha comprato",
+      text: "Dagli ordini confermati Inordine sa cosa hai venduto a chi; dagli acquisti sa da quale fornitore arrivava. Prepara la mail con schede tecniche, schede di sicurezza e dichiarazioni, e ti dice chi deve ricevere una revisione nuova.",
+      facts: [
+        { value: "1", label: "clic per la mail con tutti i documenti del cliente" },
+        { value: "12", label: "mesi: chi riceve una scheda di sicurezza aggiornata (REACH art. 31)" },
+      ],
+      img: shot("certificati", "Schermata di Inordine: i prodotti venduti a un cliente con fornitore e documenti da mandare", "left top"),
+      color: "#E3DBFF",
+    },
   ],
   sign: { plain: "Niente da ricopiare.", em: "Davvero." },
 };

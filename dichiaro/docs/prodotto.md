@@ -18,13 +18,15 @@
 | 4 | Fornitori e richieste: l'AI scrive la richiesta, tu la mandi, l'app traccia stato e solleciti |
 | 5 | Link pubblico del fascicolo per il cliente (sola lettura, revocabile) |
 | 6 | Registro "verificato al" con la data di ogni regola e un'area novità |
+| 4 bis | "Prepara tutte le richieste": una bozza per fornitore con tutti i vuoti dei suoi articoli, in un clic |
+| 5 bis | Link unico per cliente: una pagina con lo stato di tutti i suoi imballaggi |
 | 7 | Panoramica: percentuale di completezza, articoli con vuoti, richieste aperte. Stato dell'archivio stampabile: voci che mancano più spesso e fornitori in ritardo |
 
 ## Cosa NON fa
 - Non certifica la conformità: organizza e verifica i documenti. La responsabilità resta dell'operatore economico.
 
 ## Schermate
-- Panoramica (con "Primi passi" finché non sono fatti: prima scheda, ruolo, richiesta al fornitore, link al cliente; scheda d'esempio in `/app/analizza?esempio=1`) · Articoli · Fascicolo (dettaglio) · Analizza scheda · Fornitori e richieste · Stato dell'archivio (stampabile, dall'8/12/2026) · Impostazioni e abbonamento · Pagina pubblica /f/[codice]
+- Panoramica (con "Primi passi" finché non sono fatti: prima scheda, ruolo, richiesta al fornitore, link al cliente; scheda d'esempio in `/app/analizza?esempio=1`) · Articoli · Fascicolo (dettaglio) · Analizza le schede (tante insieme o una sola) · Link per un cliente (`/app/articoli/pacchetto`, pagina pubblica `/f/pacchetto`) · Fornitori e richieste · Stato dell'archivio (stampabile, dall'8/12/2026) · Impostazioni e abbonamento · Pagina pubblica /f/[codice]
 
 ## Piani e limiti
 - Distributore 149 €/mese: 300 articoli · Distributore Pro 349 €/mese: 2.000 articoli e link per i clienti. Check PPWR (290 € una tantum) resta un servizio su contatto.

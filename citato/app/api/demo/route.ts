@@ -133,7 +133,7 @@ export async function POST(req: Request) {
   }
 
   const questions = questionsFor(profile, brand, sector, city);
-  const [techResult, answers] = await Promise.all([url ? technicalAudit(url) : Promise.resolve(null), Promise.all(questions.map((q) => ask(ai, q)))]);
+  const [techResult, answers] = await Promise.all([url ? technicalAudit(url, profile) : Promise.resolve(null), Promise.all(questions.map((q) => ask(ai, q)))]);
   const tech = techResult ?? { score: 0, checks: [] as Awaited<ReturnType<typeof technicalAudit>>["checks"] };
 
   const host = url ? url.hostname.replace(/^www\./, "") : "";

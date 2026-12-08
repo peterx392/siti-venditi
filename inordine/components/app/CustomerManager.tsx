@@ -5,9 +5,31 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 type A = { id: string; phrase: string; code: string };
-type C = { id: string; name: string; email: string | null; orders: number; aliases: A[] };
 
-export function CustomerManager({ customers, general }: { customers: C[]; general: A[] }) {
+/** Lista di correzioni salvate (memoria degli abbinamenti), con il pulsante per dimenticarne una. */
+export function AliasList({ list }: { list: A[] }) {
+  const router = useRouter();
+  async function del(id: string) {
+    await fetch(`/api/app/clienti?alias=${id}`, { method: "DELETE" });
+    router.refresh();
+  }
+  if (list.length === 0) return <p className="small muted">Nessuna correzione salvata.</p>;
+  return (
+    <ul className="alias-list">
+      {list.map((a) => (
+        <li key={a.id}>
+          <span className="small">&ldquo;{a.phrase}&rdquo;</span>
+          <span className="mono small">→ {a.code}</span>
+          <button type="button" className="icon-btn" aria-label="Dimentica questa correzione" onClick={() => del(a.id)}>
+            <X size={14} />
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function CustomerManager({ empty, general }: { empty: boolean; general: A[] }) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -23,34 +45,21 @@ export function CustomerManager({ customers, general }: { customers: C[]; genera
     router.refresh();
   }
 
-  async function del(q: string) {
-    await fetch(`/api/app/clienti?${q}`, { method: "DELETE" });
-    router.refresh();
-  }
-
-  const Aliases = ({ list }: { list: A[] }) =>
-    list.length === 0 ? (
-      <p className="small muted">Nessuna correzione salvata.</p>
-    ) : (
-      <ul className="alias-list">
-        {list.map((a) => (
-          <li key={a.id}>
-            <span className="small">&ldquo;{a.phrase}&rdquo;</span>
-            <span className="mono small">→ {a.code}</span>
-            <button type="button" className="icon-btn" aria-label="Dimentica questa correzione" onClick={() => del(`alias=${a.id}`)}>
-              <X size={14} />
-            </button>
-          </li>
-        ))}
-      </ul>
-    );
-
   return (
-    <div className="stack">
+    <div className="stack mt-32">
+      {empty && (
+        <div className="app-empty">
+          <h2 className="h3">Ancora nessun cliente</h2>
+          <p>I clienti si creano da soli quando confermi un ordine con un cliente nuovo. Puoi anche aggiungerli qui.</p>
+        </div>
+      )}
       <form className="card row-actions" onSubmit={add} style={{ alignItems: "flex-end" }}>
-        <label className="field" style={{ flex: "1 1 220px" }}>Nome cliente<input required value={name} onChange={(e) => setName(e.target.value)} /></label>
         <label className="field" style={{ flex: "1 1 220px" }}>
-          Email da cui ordina
+          Nome cliente
+          <input required value={name} onChange={(e) => setName(e.target.value)} />
+        </label>
+        <label className="field" style={{ flex: "1 1 220px" }}>
+          Email (ordini e documenti)
           <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         </label>
         <button className="btn btn-secondary">
@@ -58,34 +67,10 @@ export function CustomerManager({ customers, general }: { customers: C[]; genera
         </button>
         {error && <p className="form-error" style={{ flexBasis: "100%" }}>{error}</p>}
       </form>
-
-      {customers.length === 0 ? (
-        <div className="app-empty">
-          <h2 className="h3">Ancora nessun cliente</h2>
-          <p>I clienti si creano da soli quando Inordine li riconosce in un ordine. Puoi anche aggiungerli qui.</p>
-        </div>
-      ) : (
-        <div className="app-grid-2">
-          {customers.map((c) => (
-            <section key={c.id} className="card stack-sm">
-              <div className="row-actions" style={{ justifyContent: "space-between" }}>
-                <div>
-                  <h2 className="h3" style={{ margin: 0 }}>{c.name}</h2>
-                  <p className="small muted" style={{ margin: 0 }}>{c.email ?? "email non indicata"} · {c.orders} ordini</p>
-                </div>
-                <button type="button" className="btn btn-ghost btn-sm" onClick={() => confirm(`Eliminare ${c.name} e le sue correzioni?`) && del(`cliente=${c.id}`)}>
-                  Elimina
-                </button>
-              </div>
-              <Aliases list={c.aliases} />
-            </section>
-          ))}
-        </div>
-      )}
       {general.length > 0 && (
         <section className="card">
-          <h2 className="h3" style={{ marginTop: 0 }}>Correzioni valide per tutti</h2>
-          <Aliases list={general} />
+          <h2 className="h3" style={{ marginTop: 0 }}>Correzioni valide per tutti i clienti</h2>
+          <AliasList list={general} />
         </section>
       )}
     </div>

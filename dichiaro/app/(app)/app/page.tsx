@@ -38,17 +38,17 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
   // Primi passi (setup assistant): ogni passo si segna da solo dai dati dell'account.
   const steps: SetupStep[] = [
     {
-      title: "Analizza la prima scheda tecnica",
+      title: "Analizza le schede tecniche",
       done: articles.length > 0,
       body: (
         <p>
-          Carica la scheda o la dichiarazione del fornitore di un articolo che vendi spesso. Dichiaro crea il fascicolo, legge componenti e documenti e segna
-          cosa manca. Non hai una scheda a portata di mano? Prova con quella d&apos;esempio.
+          Trascina le schede e le dichiarazioni dei fornitori, anche tutte insieme: Dichiaro riconosce l&apos;articolo dal nome del file, crea i fascicoli e
+          segna cosa manca. Non hai una scheda a portata di mano? Prova con quella d&apos;esempio.
         </p>
       ),
       actions: (
         <>
-          <Link href="/app/analizza" className="btn btn-primary">Analizza una scheda</Link>
+          <Link href="/app/analizza" className="btn btn-primary">Carica le schede</Link>
           <Link href="/app/analizza?esempio=1" className="btn btn-ghost">Prova con una scheda d&apos;esempio</Link>
         </>
       ),
@@ -65,23 +65,23 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
       actions: target ? <Link href={`/app/articoli/${target.id}`} className="btn btn-primary">Apri il fascicolo {target.code}</Link> : undefined,
     },
     {
-      title: "Prepara la richiesta al fornitore",
+      title: "Chiedi ai fornitori quello che manca",
       done: requests.length > 0,
       body: (
         <p>
-          Dal fascicolo, &quot;Chiedi al fornitore&quot; prepara l&apos;email con i documenti mancanti. La mandi tu; Dichiaro tiene il conto delle risposte e
-          dei solleciti.
+          Un clic prepara una email per ogni fornitore con tutti i suoi articoli e i documenti mancanti. Le mandi tu dal tuo programma di posta; Dichiaro
+          tiene il conto delle risposte e dei solleciti.
         </p>
       ),
-      actions: target ? <Link href={`/app/articoli/${target.id}`} className="btn btn-primary">Vai al fascicolo</Link> : undefined,
+      actions: articles.length ? <Link href="/app/fornitori" className="btn btn-primary">Prepara le richieste</Link> : undefined,
     },
     ...(canShare
       ? [
           {
-            title: "Condividi un fascicolo con un cliente",
+            title: "Manda a un cliente lo stato dei suoi imballaggi",
             done: articles.some((a) => a.share_enabled),
-            body: <p>Accendi &quot;Condividi il fascicolo&quot;: il cliente vede checklist e documenti da un link in sola lettura, che puoi spegnere quando vuoi.</p>,
-            actions: target ? <Link href={`/app/articoli/${target.id}`} className="btn btn-primary">Apri il fascicolo {target.code}</Link> : undefined,
+            body: <p>Scegli gli articoli che vendi a un cliente: un solo link in sola lettura con lo stato di tutti e la mail già scritta. Puoi spegnere la condivisione di un articolo quando vuoi.</p>,
+            actions: articles.length ? <Link href="/app/articoli/pacchetto" className="btn btn-primary">Crea il link per un cliente</Link> : undefined,
           },
         ]
       : []),
@@ -94,7 +94,7 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
         intro="Quanto è pronto il tuo archivio PPWR, cosa manca e chi deve rispondere."
         actions={
           <Link href="/app/analizza" className="btn btn-primary">
-            <FileSearch size={18} aria-hidden="true" /> Analizza una scheda
+            <FileSearch size={18} aria-hidden="true" /> Analizza le schede
           </Link>
         }
       />

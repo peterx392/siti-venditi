@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHead } from "@/components/app/AppShell";
 import { PrintButton } from "@/components/app/PrintButton";
@@ -61,9 +62,16 @@ export default async function Report({ params }: { params: Promise<{ id: string 
           {run.tech && (
             <section className="card">
               <h2 className="h3" style={{ marginTop: 0 }}>Sito · {run.tech.score}/100</h2>
+              <p className="field-hint">
+                <Link href="/app/kit?area=sito">Ricontrolla il sito dopo le modifiche</Link>
+              </p>
               <ul className="list-plain small">
                 {run.tech.checks.map((c) => (
-                  <li key={c.id}><span className={`badge ${c.ok ? "badge-ok" : "badge-warn"}`}>{c.ok ? "OK" : "Da sistemare"}</span> {c.label}<div className="field-hint">{c.detail}</div></li>
+                  <li key={c.id}>
+                    <span className={`badge ${c.ok ? "badge-ok" : "badge-warn"}`}>{c.ok ? "OK" : "Da sistemare"}</span> {c.label}
+                    <div className="field-hint">{c.detail}</div>
+                    {!c.ok && c.fix && <div className="small mt-4">Come sistemare: {c.fix}</div>}
+                  </li>
                 ))}
               </ul>
             </section>

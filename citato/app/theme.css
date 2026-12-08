@@ -1476,3 +1476,211 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Casi studio (pagina /casi-studio): una rassegna di ricerche, numeri grandi e fonti in chiaro ---------- */
+.cs-head {
+  max-width: 900px;
+  margin-bottom: var(--space-8);
+}
+
+.cs-title em {
+  font-style: italic;
+  color: var(--accent-ink);
+}
+
+.cs-toc {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.cs-toc a {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-top: 2px solid var(--fg);
+  color: var(--fg);
+  font-weight: 560;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease-out);
+}
+
+.cs-toc a:hover {
+  background: var(--surface-hover);
+}
+
+.cs-toc-k,
+.cs-kicker,
+.cs-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.cs-chapter {
+  padding-top: var(--space-8);
+  margin-top: var(--space-8);
+  border-top: 1px solid var(--border-strong);
+  scroll-margin-top: 96px;
+}
+
+.cs-chapter-head {
+  max-width: 760px;
+  margin-bottom: var(--space-6);
+}
+
+.cs-kicker {
+  margin: 0 0 var(--space-2);
+  color: var(--accent-ink);
+}
+
+.cs-intro {
+  color: var(--fg-muted);
+  font-size: var(--text-md);
+  line-height: 1.6;
+}
+
+.cs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.cs-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 96px;
+}
+
+.cs-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.cs-figure {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-claim {
+  margin: var(--space-3) 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  color: var(--fg);
+}
+
+.cs-card figcaption {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--space-3);
+}
+
+.cs-context {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.cs-caveat {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: 2px solid var(--warn);
+  background: var(--warn-soft);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.cs-lesson {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.cs-lesson span {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.cs-sources {
+  margin: auto 0 0;
+  padding: var(--space-3) 0 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-1);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-xs);
+}
+
+.cs-sources a {
+  color: var(--fg-muted);
+  text-underline-offset: 2px;
+}
+
+.cs-sources a:hover {
+  color: var(--accent-ink);
+}
+
+.cs-lessons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-lessons li {
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--fg);
+}
+
+.cs-lessons p {
+  color: var(--fg-muted);
+  line-height: 1.6;
+}
+
+.cs-n {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-ink);
+}
+
+@media (max-width: 900px) {
+  .cs-grid,
+  .cs-lessons,
+  .cs-toc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cs-card {
+    padding: var(--space-5);
+  }
+}

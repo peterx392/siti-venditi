@@ -54,11 +54,11 @@ export const site: SiteConfig = {
     title: "Il lavoro di compliance, senza il lavoro di archivio",
     intro: "Dichiaro non sostituisce il consulente ambientale: gli toglie il lavoro di raccolta e lo fa lavorare su un fascicolo ordinato.",
     items: [
-      { icon: "ScanText", title: "Lettura delle schede tecniche", text: "Materiali, componenti, grammature, contatto alimentare, dichiarazioni sulle sostanze: estratti e messi in campi ordinati." },
+      { icon: "ScanText", title: "Tante schede in una volta", text: "Trascini tutte le schede dei fornitori: Dichiaro riconosce l'articolo dal nome del file, le legge una dopo l'altra ed estrae materiali, componenti, contatto alimentare e sostanze." },
       { icon: "Layers", title: "Fascicolo per articolo", text: "Dichiarazione del fornitore, documentazione tecnica, scadenze e storico versioni, collegati ai tuoi codici." },
       { icon: "ListChecks", title: "Mappa dei vuoti", text: "Quanti articoli sono coperti, quali no, cosa manca a ciascuno. Il quadro che serve quando un cliente o un'autorità chiede." },
-      { icon: "Mail", title: "Richieste ai fornitori", text: "Email precompilate e promemoria automatici per farti mandare i documenti mancanti." },
-      { icon: "QrCode", title: "Portale clienti", text: "Un link o un QR per articolo: i tuoi clienti scaricano dichiarazioni e schede senza scriverti." },
+      { icon: "Mail", title: "Richieste ai fornitori in un clic", text: "Una email per fornitore con tutti i suoi articoli e le voci che mancano, già scritta. Vedi chi ha risposto e chi va sollecitato." },
+      { icon: "QrCode", title: "Un link per ogni cliente", text: "Scegli gli imballaggi che vendi a un cliente: un solo link con lo stato di tutti, sempre aggiornato, e la mail già scritta. Oppure un link o un QR per articolo." },
       { icon: "Bell", title: "Aggiornamenti normativi", text: "Quando escono decreti, linee guida o atti di esecuzione, ti diciamo quali articoli sono interessati." },
     ],
   },
@@ -92,7 +92,7 @@ export const site: SiteConfig = {
         price: "349 €",
         period: "/mese",
         description: "Per cataloghi ampi e per chi vuole offrire la documentazione ai clienti come servizio.",
-        features: ["Fino a 2.000 articoli", "Portale clienti con link e QR", "Checklist per i clienti che marchiano", "Avvisi sugli aggiornamenti normativi", "Supporto prioritario"],
+        features: ["Fino a 2.000 articoli", "Un link per cliente con tutti i suoi imballaggi", "Portale clienti con link e QR per articolo", "Checklist per i clienti che marchiano", "Avvisi sugli aggiornamenti normativi", "Supporto prioritario"],
         cta: "Mandaci 10 schede tecniche",
         checkoutEnv: "NEXT_PUBLIC_CHECKOUT_PRO",
       },
@@ -118,6 +118,14 @@ export const site: SiteConfig = {
     {
       q: "Dichiaro certifica che i miei imballaggi sono conformi?",
       a: "No. Dichiaro organizza i documenti, estrae i dati e segnala cosa manca o va verificato. La valutazione di conformità e la firma della dichiarazione restano responsabilità del fabbricante, eventualmente con un consulente o un laboratorio.",
+    },
+    {
+      q: "Posso caricare tante schede tecniche insieme?",
+      a: "Sì. Trascini tutti i PDF o le foto: Dichiaro riconosce l'articolo dal codice scritto nel nome del file (per esempio SCH-6040.pdf va all'articolo 6040), puoi correggere l'abbinamento prima di partire e le schede vengono lette una dopo l'altra. Ogni scheda conta come un'analisi del piano.",
+    },
+    {
+      q: "Come mando a un cliente lo stato di tutti gli imballaggi che gli vendo?",
+      a: "Nel piano Distributore Pro scegli gli articoli che vendi a quel cliente e Dichiaro crea un solo link in sola lettura con lo stato di ogni fascicolo, più il testo della mail da aprire nel tuo programma di posta. Il link si aggiorna da solo quando arrivano nuovi documenti.",
     },
     {
       q: "Devo cambiare gestionale?",
@@ -149,5 +157,5 @@ export const site: SiteConfig = {
     email: "prodotticommerciale@gmail.com",
   },
   llmsSummary:
-    "Dichiaro è un software italiano per distributori di imballaggi e forniture industriali che organizza la documentazione richiesta dal Regolamento (UE) 2025/40 (PPWR): legge con l'AI schede tecniche e dichiarazioni di conformità dei fornitori, le collega ai codici articolo, segnala cosa manca, prepara le richieste ai fornitori e offre ai clienti un portale con link e QR. Non certifica la conformità. Prezzi da 149 € al mese; check una tantum da 290 €.",
+    "Dichiaro è un software italiano per distributori di imballaggi e forniture industriali che organizza la documentazione richiesta dal Regolamento (UE) 2025/40 (PPWR): legge con l'AI schede tecniche e dichiarazioni di conformità dei fornitori, le collega ai codici articolo, segnala cosa manca, analizza molte schede in una volta, prepara in un clic le richieste ai fornitori per tutti i documenti mancanti e offre ai clienti un link unico con lo stato degli imballaggi che acquistano, oltre a link e QR per articolo. Non certifica la conformità. Prezzi da 149 € al mese; check una tantum da 290 €.",
 };

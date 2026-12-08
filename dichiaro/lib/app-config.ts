@@ -37,7 +37,7 @@ export const appConfig = {
       cents: 34900,
       priceLabel: "349 €",
       summary: "Per cataloghi grandi e clienti che chiedono i documenti.",
-      bullets: ["Fino a 2.000 articoli", "600 schede analizzate al mese", "Link del fascicolo per i clienti", "Tutto il piano Distributore"],
+      bullets: ["Fino a 2.000 articoli", "600 schede analizzate al mese", "Un link per cliente con tutti i suoi imballaggi", "Tutto il piano Distributore"],
       recommended: "Consigliato per cataloghi grandi",
       limits: { analyses: 600 },
       caps: { articles: 2000, share: true },
@@ -46,7 +46,7 @@ export const appConfig = {
   nav: [
     { href: "/app", label: "Panoramica", icon: LayoutDashboard },
     { href: "/app/articoli", label: "Articoli", icon: FolderOpen },
-    { href: "/app/analizza", label: "Analizza una scheda", icon: FileSearch },
+    { href: "/app/analizza", label: "Analizza le schede", icon: FileSearch },
     { href: "/app/fornitori", label: "Fornitori e richieste", icon: Send },
     { href: "/app/resoconto", label: "Stato dell'archivio", icon: ClipboardCheck },
     { href: "/app/impostazioni", label: "Impostazioni", icon: Settings },

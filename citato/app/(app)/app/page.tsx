@@ -6,6 +6,7 @@ import { StartRun } from "@/components/app/StartRun";
 import { TrackOnce } from "@/components/app/Track";
 import { requireSubscriber } from "@/lib/account";
 import { count, get, select } from "@/lib/db";
+import { kitOf, progress } from "@/lib/kit";
 import { activeEngines, engineLabel, type Action, type Profile, type Result, type Run } from "@/lib/monitor";
 
 export const metadata = { title: "Panoramica" };
@@ -163,6 +164,7 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
       {benvenuto && <p className="alert alert-info">Abbonamento attivo. Avvia il primo controllo: ci vogliono un paio di minuti.</p>}
       {events}
       {guide}
+      <KitCard kit={progress(profile.kind, profile.sector, kitOf(account.settings).done)} />
       {!last ? null : (
         <>
           <section className="ct-lead" aria-labelledby="ct-score-title">
@@ -375,5 +377,41 @@ export default async function Panoramica({ searchParams }: { searchParams: Promi
         </>
       )}
     </>
+  );
+}
+
+/** Avanzamento del Kit visibilità: i compiti che non dipendono dal controllo mensile. */
+function KitCard({ kit }: { kit: ReturnType<typeof progress> }) {
+  const pct = kit.total ? Math.round((kit.done / kit.total) * 100) : 0;
+  return (
+    <section className="kit-progress" aria-labelledby="kit-card-t">
+      <div>
+        <p className="ct-kicker" id="kit-card-t">
+          Kit visibilità
+        </p>
+        <p className="kit-progress-n">
+          <span className="tabular">{kit.done}</span>
+          <span className="muted"> di {kit.total} fatti</span>
+        </p>
+        <div className="meter-bar">
+          <span style={{ width: `${pct}%` }} />
+        </div>
+        <Link href="/app/kit" className="btn btn-secondary btn-sm mt-24">
+          Apri il kit <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </div>
+      {kit.next.length > 0 && (
+        <div>
+          <p className="ct-kicker">Da fare per primi: scheda Google, recensioni, social e sito</p>
+          <ol className="kit-next">
+            {kit.next.map((i) => (
+              <li key={i.id}>
+                <Link href={`/app/kit?area=${i.area}`}>{i.title}</Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </section>
   );
 }

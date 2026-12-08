@@ -190,4 +190,75 @@ export const guides: Guide[] = [
       { title: "Shopify App Store: Danea Easyfatt Import/Export", url: "https://apps.shopify.com/danea-easyfatt-import-export" },
     ],
   },
+  {
+    slug: "schede-sicurezza-certificazioni-clienti-distributore",
+    seoTitle: "Schede di sicurezza e certificati ai clienti",
+    title: "Schede di sicurezza e certificazioni ai clienti: cosa deve mandare un distributore",
+    description:
+      "Quali documenti dei prodotti un grossista deve dare ai clienti, quando vanno aggiornati e come prepararli per cliente senza cercarli a mano.",
+    updated: "2026-12-08",
+    readingMinutes: 6,
+    answer:
+      "Un distributore deve dare ai clienti la scheda di sicurezza delle sostanze e miscele pericolose al più tardi alla prima fornitura, gratuitamente, e mandare la versione aggiornata a chi ha ricevuto il prodotto nei 12 mesi precedenti (REACH, art. 31). Per i materiali a contatto con alimenti la dichiarazione di conformità accompagna il prodotto lungo la filiera. Per farlo senza errori servono due elenchi: cosa hai venduto a chi e da quale fornitore arrivava.",
+    takeaways: [
+      "Scheda di sicurezza: gratis, al più tardi alla prima consegna, e la revisione va a chi ha comprato negli ultimi 12 mesi.",
+      "Il fornitore giusto è quello da cui arrivava la merce venduta: di solito l'ultimo acquisto prima della vendita.",
+      "Lo storico ordini del cliente e l'export acquisti del gestionale bastano per sapere quali documenti mandare.",
+      "Un link per cliente con i soli documenti suoi evita allegati pesanti e versioni sbagliate.",
+    ],
+    sections: [
+      {
+        heading: "Quali documenti chiedono i clienti",
+        body: ["Dipende dal settore, ma le richieste ricorrenti sono quasi sempre le stesse:"],
+        list: [
+          "Scheda tecnica: caratteristiche e prestazioni del prodotto.",
+          "Scheda di sicurezza (SDS) per sostanze e miscele pericolose: è un obbligo del regolamento REACH, non una cortesia.",
+          "Dichiarazione di conformità: CE/UE per i prodotti marcati, dichiarazione di prestazione (DoP) per i prodotti da costruzione, dichiarazione MOCA per i materiali a contatto con alimenti.",
+          "Certificati: ISO del produttore, FSC o PEFC, rapporti di prova e analisi.",
+        ],
+      },
+      {
+        heading: "Le regole sulle schede di sicurezza",
+        body: [
+          "Il regolamento REACH (CE 1907/2006, art. 31) chiede di fornire la scheda di sicurezza gratuitamente, su carta o in formato elettronico, al più tardi alla data della prima fornitura della sostanza o miscela.",
+          "Quando la scheda viene aggiornata, per esempio per nuove informazioni sui pericoli, la versione nuova va messa a disposizione di tutti i destinatari a cui il prodotto è stato fornito nei 12 mesi precedenti. Per un distributore è la parte più difficile: bisogna sapere chi ha comprato quel prodotto nell'ultimo anno.",
+        ],
+      },
+      {
+        heading: "Materiali a contatto con alimenti",
+        body: [
+          "Per i materiali e oggetti destinati al contatto con alimenti soggetti a misure specifiche, il regolamento CE 1935/2004 (art. 16) prevede una dichiarazione scritta di conformità; per la plastica il regolamento UE 10/2011 (art. 15 e allegato IV) ne definisce il contenuto. Chi distribuisce imballaggi o utensili per l'alimentare se la sente chiedere a ogni nuovo cliente.",
+        ],
+      },
+      {
+        heading: "Come organizzarsi senza cercare i PDF a mano",
+        body: ["Il lavoro diventa veloce quando i documenti sono legati ai codici articolo e ai fornitori, non sparsi nelle email:"],
+        list: [
+          "Esporta dal gestionale le righe di acquisto (codice, fornitore, data): è la tabella da chi hai comprato cosa.",
+          "Salva i documenti con il codice articolo nel nome del file e la data di scadenza o revisione.",
+          "Per ogni cliente parti dagli ordini confermati: ogni prodotto venduto prende il fornitore dell'ultimo acquisto prima della vendita.",
+          "Manda un link con i soli documenti di quel cliente e tieni traccia di cosa hai mandato e quando: alla revisione successiva sai subito a chi rimandarla.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Devo mandare la scheda di sicurezza anche se il cliente non la chiede?",
+        a: "Per le sostanze e miscele pericolose sì: va fornita al più tardi alla prima consegna, senza costi. Per alcune miscele non classificate come pericolose ma che contengono sostanze pericolose sopra certe soglie va data se il cliente la chiede (art. 31, par. 3); per le altre sostanze valgono le informazioni previste dall'art. 32.",
+      },
+      {
+        q: "Posso mandare un link invece degli allegati?",
+        a: "Il regolamento ammette il formato elettronico. Un link con i documenti del cliente evita allegati pesanti; tieni comunque traccia della data di invio e conserva le versioni mandate.",
+      },
+      {
+        q: "Devo dire al cliente chi è il produttore?",
+        a: "Non sempre: molti distributori preferiscono non indicarlo nella mail. Le schede di sicurezza e le dichiarazioni riportano comunque i dati di chi le emette.",
+      },
+    ],
+    sources: [
+      { title: "Regolamento (CE) 1907/2006 (REACH), testo consolidato su EUR-Lex", url: "https://eur-lex.europa.eu/eli/reg/2006/1907/oj" },
+      { title: "Regolamento (CE) 1935/2004 sui materiali a contatto con alimenti", url: "https://eur-lex.europa.eu/eli/reg/2004/1935/oj" },
+      { title: "Regolamento (UE) 10/2011 sui materiali di plastica a contatto con alimenti", url: "https://eur-lex.europa.eu/eli/reg/2011/10/oj" },
+    ],
+  },
 ];

@@ -22,9 +22,9 @@ export const bs: BsConfig = {
     word("#ffe17a", "Punteggio", "Gauge", "da 0 a 100"),
   ],
   stats: [
-    { num: "43", word: "%", label: "delle ricerche Google con risposta AI finisce senza clic (Semrush)" },
-    { num: "82-84", word: "%", label: "delle citazioni delle AI arriva da fonti esterne al brand (Muck Rack)" },
-    { num: "40-60", word: "%", label: "di variazione mensile delle citazioni (Profound): va misurata ogni mese" },
+    { num: "5-9", word: "%", label: "di ricavi in più per ogni stella in più su Yelp, nei ristoranti indipendenti (Harvard Business School)" },
+    { num: "45", word: "%", label: "dei consumatori usa già l'AI per farsi consigliare attività locali, dal 6% del 2025 (BrightLocal 2026)" },
+    { num: "8", word: "%", label: "di clic sui risultati quando Google mostra la risposta AI, contro il 15% senza (Pew Research 2025)" },
   ],
   wall: [
     shot("panoramica", "Panoramica di Citato per un'attività d'esempio: punteggio di visibilità nelle AI"),
@@ -83,6 +83,18 @@ export const bs: BsConfig = {
       ],
       img: shot("controllo", "Schermata di Citato: report di un controllo, domanda per domanda, con i concorrenti citati", "left top"),
       color: "#DDE29A",
+    },
+    {
+      kicker: "Kit visibilità",
+      title: "Il lavoro del consulente, in compiti chiari",
+      text: "Scheda Google, recensioni, social, sito e directory: ogni voce dice perché conta e come si fa, con i testi già scritti e il controllo del sito in tempo reale.",
+      facts: [
+        { value: "19", label: "verifiche tecniche del sito, con cosa sistemare" },
+        { value: "6", label: "aree: dati, Google, recensioni, social, sito, directory" },
+      ],
+      img: shot("kit", "Schermata di Citato: il Kit visibilità con la checklist della scheda Google", "left top"),
+      color: "#C9F0D8",
+      link: { href: "/casi-studio", label: "Perché conviene: i casi studio" },
     },
   ],
   sign: { plain: "Quando chiedono all'AI.", em: "Il tuo nome." },

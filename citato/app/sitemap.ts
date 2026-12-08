@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), lastModified: d("2026-12-07"), changeFrequency: "weekly", priority: 1 },
     { url: absoluteUrl("/demo"), lastModified: d("2026-12-07"), changeFrequency: "monthly", priority: 0.9 },
+    { url: absoluteUrl("/casi-studio"), lastModified: d("2026-12-08"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/guide"), lastModified: d(latestGuide.slice(0, 10)), changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/contatti"), lastModified: d("2026-12-06"), changeFrequency: "yearly", priority: 0.6 },
     { url: absoluteUrl("/privacy"), lastModified: d("2026-12-07"), changeFrequency: "yearly", priority: 0.2 },

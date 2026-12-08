@@ -17,13 +17,14 @@
 | 4 | Piano d'azione: 5-8 azioni concrete con spunta "fatto" |
 | 5 | Storico dei punteggi e controllo automatico mensile; "Cosa è cambiato dal controllo precedente" in Panoramica (risposte guadagnate e perse, concorrenti nuovi) |
 | 6 | Report di una pagina, stampabile, scritto semplice |
+| 7 | Kit visibilità: il lavoro di un consulente SEO locale e social in voci chiare (perché, come, fonte), con dati strutturati, messaggi per le recensioni e testi dei profili già scritti |
 
 ## Onestà del metodo
 - Le risposte delle AI cambiano: misuriamo e mostriamo le risposte reali, senza promettere posizioni.
 - Gli assistenti misurati sono quelli con chiave API configurata (Claude sempre; ChatGPT, Perplexity, Gemini se attivi).
 
 ## Schermate
-- Panoramica · Domande · Controlli (storico e dettaglio) · Piano d'azione · Fonti · Profilo attività · Impostazioni e abbonamento
+- Panoramica · Domande · Controlli (storico e dettaglio) · Piano d'azione · Kit visibilità (`/app/kit`, 6 aree) · Fonti · Profilo attività · Impostazioni e abbonamento
 
 ## Piani e limiti
 - Locale 29 €/mese: 15 domande · Brand 79 €/mese: 40 domande · B2B Pro 199 €/mese: 100 domande. Controlli manuali: 2 al mese (Locale), 4 (Brand), 8 (B2B Pro), come in `lib/app-config.ts` (corretto il 7/12/2026: prima qui c'era 4/10/20).
@@ -37,3 +38,8 @@
 - Panoramica con "Primi passi" (profilo, domande, primo controllo, prima azione fatta) come Inordine e Dichiaro.
 - Riquadro "Cosa è cambiato dal controllo precedente" (esperimento E7 in docs/crescita.md).
 - Sito e app con l'identità "Rassegna" sulla base Bending Spoons: titoli in Instrument Serif, evidenziatore giallo, blu inchiostro.
+
+## Aggiornamenti dell'8 dicembre 2026 (pomeriggio)
+- Kit visibilità in tutti i piani, con riquadro in Panoramica (fatte / totali e i tre passi con più effetto). Limiti: 120 testi scritti con l'AI e 40 controlli del sito al mese; senza AI i testi usano modelli con "[da completare: …]" invece di inventare.
+- Pagina `/casi-studio`: solo ricerche pubblicate e verificabili, numeri con il loro contesto; quando si cambia un numero si aggiorna `EVIDENCE_CHECKED` in `lib/evidence.ts`.
+- Il controllo tecnico del sito ha 19 verifiche pesate e dice come sistemare ogni problema.

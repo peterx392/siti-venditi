@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowDown, Check, Download, LoaderCircle, Plus, RotateCcw, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, Download, FileCheck2, LoaderCircle, Plus, RotateCcw, Trash2, X } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Order, OrderLine } from "@/lib/orders";
@@ -20,7 +21,19 @@ function findInSource(source: string, phrase: string): [number, number] | null {
   return at < 0 ? null : [at, at + p.length];
 }
 
-export function OrderReview({ order, catalog, customers }: { order: Order; catalog: Item[]; customers: { id: string; name: string }[] }) {
+export function OrderReview({
+  order,
+  catalog,
+  customers,
+  nextId = null,
+  waiting = 0,
+}: {
+  order: Order;
+  catalog: Item[];
+  customers: { id: string; name: string }[];
+  nextId?: string | null;
+  waiting?: number;
+}) {
   const router = useRouter();
   const byCode = useMemo(() => new Map(catalog.map((c) => [c.code, c])), [catalog]);
   const [lines, setLines] = useState<OrderLine[]>(order.lines);
@@ -336,12 +349,22 @@ export function OrderReview({ order, catalog, customers }: { order: Order; catal
             </button>
           ) : (
             <div className="stack-sm">
-              <a className="btn btn-primary btn-block" href={`/api/app/ordini/${order.id}/export`} onClick={() => setTimeout(() => router.refresh(), 800)}>
+              {nextId && (
+                <Link className="btn btn-primary btn-block" href={`/app/ordini/${nextId}`}>
+                  Prossimo da verificare ({waiting}) <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+              )}
+              <a className={`btn ${nextId ? "btn-secondary" : "btn-primary"} btn-block`} href={`/api/app/ordini/${order.id}/export`} onClick={() => setTimeout(() => router.refresh(), 800)}>
                 <Download size={18} aria-hidden="true" /> Scarica CSV
               </a>
               <a className="btn btn-secondary btn-block" href={`/api/app/ordini/${order.id}/export?formato=easyfatt`} onClick={() => setTimeout(() => router.refresh(), 800)}>
                 Scarica XML per Easyfatt
               </a>
+              {order.customer_id && (
+                <Link className="btn btn-ghost btn-sm" href={`/app/clienti/${order.customer_id}`}>
+                  <FileCheck2 size={16} aria-hidden="true" /> Documenti per questo cliente
+                </Link>
+              )}
               <button type="button" className="btn btn-ghost btn-sm" onClick={() => send("reopen")}>
                 <RotateCcw size={16} aria-hidden="true" /> Riapri per modificare
               </button>

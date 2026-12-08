@@ -29,6 +29,8 @@ export type SiteConfig = {
   metaDescription: string;
   keywords: string[];
   locale: "it_IT";
+  /** Pagine proprie del sito da aggiungere a menu e footer (oltre a quelle comuni). */
+  extraNav?: { href: string; label: string }[];
   /** Etichette dei pulsanti dell'header: al massimo due CTA coerenti in tutto il sito. */
   header: { cta: string; ctaHref: string; secondary: string };
   hero: {

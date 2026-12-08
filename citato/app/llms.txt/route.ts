@@ -16,6 +16,7 @@ export function GET() {
     `- [Home](${absoluteUrl("/")}): ${site.description}`,
     `- [Demo gratuita](${absoluteUrl("/demo")}): ${site.demo.intro}`,
     `- [Prezzi](${absoluteUrl("/#prezzi")}): ${site.pricing.plans.map((p) => `${p.name} ${p.price}${p.period}`).join("; ")}`,
+    `- [Casi studio](${absoluteUrl("/casi-studio")}): ricerche indipendenti (Harvard, UC Berkeley, Cornell, Northwestern, Pew Research, BrightLocal, ISTAT) su quanto recensioni e visibilità online incidono su ricavi e scelte dei clienti, con contesto e fonti.`,
     `- [Contatti](${absoluteUrl("/contatti")}): ${site.contact.intro}`,
     "",
     "## Guide",

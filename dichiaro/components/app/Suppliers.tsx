@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Mail, Plus, Send, Trash2 } from "lucide-react";
+import { Check, LoaderCircle, Mail, Plus, Send, Trash2, Wand2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { RequestRow } from "@/lib/fascicolo-types";
@@ -48,8 +48,52 @@ export function Suppliers({ suppliers, requests }: { suppliers: S[]; requests: R
     return `mailto:${encodeURIComponent(r.supplierEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
+  // Fornitori con articoli incompleti non ancora coperti da una richiesta aperta (bozza o inviata).
+  const withGaps = suppliers.filter(
+    (s) => s.gaps > requests.filter((r) => r.supplierId === s.id && r.status !== "ricevuta").reduce((n, r) => n + r.codes.length, 0),
+  );
+  const [bulk, setBulk] = useState<{ busy: boolean; done: string | null }>({ busy: false, done: null });
+
+  /** Una bozza per ogni fornitore con articoli incompleti, in un clic (salta gli articoli già chiesti). */
+  async function askAll() {
+    setBulk({ busy: true, done: null });
+    const res = await fetch("/api/app/richieste", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ all: true }) });
+    const d = (await res.json().catch(() => ({}))) as { error?: string; created?: number; articles?: number; orphan?: number };
+    if (!res.ok) {
+      setBulk({ busy: false, done: null });
+      return setMsg(d.error ?? "Non riuscito.");
+    }
+    setMsg(null);
+    setBulk({
+      busy: false,
+      done: `${d.created} ${d.created === 1 ? "richiesta pronta" : "richieste pronte"} per ${d.articles} articoli: le trovi qui sotto, aprile una alla volta nel tuo programma di posta.${d.orphan ? ` ${d.orphan} articoli incompleti non hanno un fornitore: indicalo nel fascicolo.` : ""}`,
+    });
+    setTab("richieste");
+    router.refresh();
+  }
+
   return (
     <>
+      {withGaps.length > 0 && (
+        <section className="bulk-ask">
+          <div>
+            <p className="strong" style={{ margin: 0 }}>
+              {withGaps.length} {withGaps.length === 1 ? "fornitore ha" : "fornitori hanno"} articoli con documenti mancanti ancora da chiedere
+            </p>
+            <p className="small muted" style={{ margin: "2px 0 0" }}>
+              Una richiesta per fornitore con tutti i suoi articoli e le voci che mancano, già scritta.
+            </p>
+          </div>
+          <button type="button" className="btn btn-primary" disabled={bulk.busy} onClick={askAll}>
+            {bulk.busy ? <LoaderCircle size={18} className="spin" aria-hidden="true" /> : <Wand2 size={18} aria-hidden="true" />} Prepara tutte le richieste
+          </button>
+        </section>
+      )}
+      {bulk.done && (
+        <p className="alert alert-info" role="status">
+          {bulk.done}
+        </p>
+      )}
       <nav className="tabs" aria-label="Sezioni">
         <button type="button" className={`tab ${tab === "richieste" ? "is-active" : ""}`} onClick={() => setTab("richieste")}>Richieste <span className="muted">{requests.length}</span></button>
         <button type="button" className={`tab ${tab === "fornitori" ? "is-active" : ""}`} onClick={() => setTab("fornitori")}>Fornitori <span className="muted">{suppliers.length}</span></button>

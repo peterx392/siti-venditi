@@ -14,6 +14,11 @@ export function Footer() {
           <Link href="/#come-funziona">Come funziona</Link>
           <Link href="/demo">Demo gratuita</Link>
           <Link href="/#prezzi">Prezzi</Link>
+          {(site.extraNav ?? []).map((n) => (
+            <Link key={n.href} href={n.href}>
+              {n.label}
+            </Link>
+          ))}
           <Link href="/#faq">Domande frequenti</Link>
           <Link href="/accedi">Accedi</Link>
         </div>
