@@ -68,10 +68,11 @@ export function AppShell({ children, email, planName, meter }: Props) {
   );
 }
 
-export function PageHead({ title, intro, actions }: { title: string; intro?: string; actions?: ReactNode }) {
+export function PageHead({ title, intro, actions, eyebrow }: { title: ReactNode; intro?: string; actions?: ReactNode; eyebrow?: string }) {
   return (
     <header className="app-head">
       <div>
+        {eyebrow && <span className="app-eyebrow">{eyebrow}</span>}
         <h1 className="app-title">{title}</h1>
         {intro && <p className="muted app-intro">{intro}</p>}
       </div>

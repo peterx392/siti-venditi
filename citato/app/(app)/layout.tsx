@@ -3,6 +3,10 @@ import type { ReactNode } from "react";
 import { AppShell } from "@/components/app/AppShell";
 import { planOf, requireSubscriber, usage } from "@/lib/account";
 import { appConfig } from "@/lib/app-config";
+import "@fontsource-variable/instrument-sans/wght.css";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource/fragment-mono/400.css";
 import "../bs-app.css";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };

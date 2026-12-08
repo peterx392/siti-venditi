@@ -22,11 +22,13 @@ const shift = ({ y, m }: Month, d: number): Month => ({ y: y + Math.floor((m + d
 const start = ({ y, m }: Month) => new Date(Date.UTC(y, m, 1)).toISOString();
 const label = (mo: Month) => new Date(Date.UTC(mo.y, mo.m, 1)).toLocaleDateString("it-IT", { month: "long", year: "numeric", timeZone: "UTC" });
 
-function parseMonth(s: string | undefined, now: Month): Month {
+function parseMonth(s: string | undefined, now: Month, first: Month): Month {
   const m = s?.match(/^(\d{4})-(\d{2})$/);
   if (!m) return now;
   const mo = { y: Number(m[1]), m: Number(m[2]) - 1 };
   if (mo.m < 0 || mo.m > 11 || key(mo) > key(now)) return now;
+  // Prima dell'apertura dell'account non c'è niente da mostrare: si parte dal mese di attivazione.
+  if (key(mo) < key(first)) return first;
   return mo;
 }
 
@@ -75,7 +77,9 @@ export default async function Resoconto({ searchParams }: { searchParams: Promis
   const { account } = await requireSubscriber("/app/resoconto");
   const today = new Date();
   const now: Month = { y: today.getUTCFullYear(), m: today.getUTCMonth() };
-  const mo = parseMonth((await searchParams).mese, now);
+  const opened = new Date(account.created_at || today.toISOString());
+  const first: Month = Number.isNaN(opened.getTime()) ? now : { y: opened.getUTCFullYear(), m: opened.getUTCMonth() };
+  const mo = parseMonth((await searchParams).mese, now, first);
   const prev = shift(mo, -1);
   const next = shift(mo, 1);
   const [orders, aliases] = await Promise.all([
@@ -119,9 +123,11 @@ export default async function Resoconto({ searchParams }: { searchParams: Promis
       />
 
       <nav className="report-months no-print" aria-label="Scegli il mese">
-        <Link href={`/app/resoconto?mese=${key(prev)}`} className="btn btn-ghost btn-sm">
-          <ChevronLeft size={16} aria-hidden="true" /> {label(prev)}
-        </Link>
+        {key(mo) > key(first) && (
+          <Link href={`/app/resoconto?mese=${key(prev)}`} className="btn btn-ghost btn-sm">
+            <ChevronLeft size={16} aria-hidden="true" /> {label(prev)}
+          </Link>
+        )}
         {key(mo) < key(now) && (
           <Link href={`/app/resoconto?mese=${key(next)}`} className="btn btn-ghost btn-sm">
             {label(next)} <ChevronRight size={16} aria-hidden="true" />
